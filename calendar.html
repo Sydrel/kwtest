@@ -12,6 +12,7 @@
   <style>
     ::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #09090b;
@@ -21,15 +22,78 @@
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #8A6814;
+      background: #C59B27;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes goldGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 16px 2px rgba(197, 155, 39, 0.32);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-modal-pop {
+      animation: modalPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-gold-glow {
+      animation: goldGlowPulse 2.8s ease-in-out infinite;
+    }
+
+    .calendar-day-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calendar-day-btn:not(:disabled):hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .calendar-day-btn:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    .time-slot-btn, .vehicle-card-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .time-slot-btn:not(:disabled):hover, .vehicle-card-btn:hover {
+      transform: translateY(-2px);
+    }
+    .time-slot-btn:not(:disabled):active, .vehicle-card-btn:active {
+      transform: scale(0.98);
     }
   </style>
 </head>
-<body class="bg-black text-white min-h-screen px-3 py-4 sm:px-6 md:py-5 flex flex-col items-center justify-center font-sans antialiased">
+<body class="bg-black text-white min-h-screen px-2.5 py-3 sm:px-5 md:px-7 md:py-5 flex flex-col items-center justify-start font-sans antialiased selection:bg-[#C59B27] selection:text-black">
 
   <!-- Services Alert Notification Popup Modal -->
   <div id="servicesAlertModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-300">
-    <div class="bg-zinc-950 border border-[#C59B27]/60 rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative">
+    <div class="animate-modal-pop bg-zinc-950 border border-[#C59B27]/60 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative">
       <button type="button" onclick="closeServicesAlert()" class="absolute top-4 right-4 text-zinc-400 hover:text-[#C59B27] text-lg font-bold transition">
         &times;
       </button>
@@ -46,7 +110,7 @@
         </div>
       </div>
 
-      <div class="bg-black border border-zinc-800 p-3.5 sm:p-4 rounded-lg my-4 text-center space-y-2">
+      <div class="bg-black border border-zinc-800 p-3.5 sm:p-4 rounded-xl my-4 text-center space-y-2">
         <p class="text-xs sm:text-sm font-semibold text-zinc-200 leading-relaxed">
           Enjoy two premium detailing services every month for one unbeatable price. No surprises. Just exceptional value and twice the luxury!
         </p>
@@ -55,7 +119,7 @@
         </p>
       </div>
 
-      <button type="button" onclick="closeServicesAlert()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-lg text-xs sm:text-sm transition shadow-lg shadow-red-950/50">
+      <button type="button" onclick="closeServicesAlert()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm transition shadow-lg shadow-red-950/50">
         Got It, Continue
       </button>
     </div>
@@ -65,7 +129,7 @@
   <!-- MODAL 1: PERSONALIZED VEHICLE CARE PROFILE (MAX 4 CARS)  -->
   <!-- ======================================================== -->
   <div id="vehicleProfileModal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-zinc-950 border border-[#C59B27]/70 rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4">
+    <div class="animate-modal-pop bg-zinc-950 border border-[#C59B27]/70 rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4">
       <div class="flex items-start justify-between gap-3 border-b border-zinc-800 pb-3">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-[#C59B27]">Member Garage &amp; Care Notes</span>
@@ -92,7 +156,7 @@
       <div id="savedVehiclesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
       <!-- Add New Vehicle Form -->
-      <div id="addVehicleFormBox" class="hidden p-3.5 bg-black border border-[#C59B27]/50 rounded-xl space-y-3">
+      <div id="addVehicleFormBox" class="hidden animate-fade-up p-3.5 bg-black border border-[#C59B27]/50 rounded-xl space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-[#C59B27] uppercase tracking-wider">Add Vehicle to Garage (Max 4)</span>
           <button type="button" onclick="toggleAddVehicleForm(false)" class="text-xs text-zinc-400 hover:text-white">&times; Close</button>
@@ -166,7 +230,7 @@
   <!-- MODAL 2: PRIVATE LIVE ORDER VIEW & ORDER HISTORY         -->
   <!-- ======================================================== -->
   <div id="liveOrderModal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-zinc-950 border border-[#C59B27]/70 rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4">
+    <div class="animate-modal-pop bg-zinc-950 border border-[#C59B27]/70 rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
         <div>
           <div class="flex items-center gap-2">
@@ -274,576 +338,623 @@
     </div>
   </div>
 
-  <!-- Compact Logo Header -->
-  <header class="mb-3.5 max-w-2xl w-full flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-3.5 px-1">
-    <img src="https://i.imgur.com/9Q025WO.png" alt="KW Commercial Fleet Washing & Mobile Detailing LLC Logo" class="h-11 sm:h-12 w-auto flex-shrink-0 object-contain filter drop-shadow-[0_0_10px_rgba(197,155,39,0.25)]">
-    <div class="text-center sm:text-left min-w-0 flex-1">
-      <h1 class="text-xs sm:text-sm md:text-[15px] font-bold text-white tracking-wide uppercase leading-tight">
-        KW COMMERCIAL FLEET WASHING <span class="text-red-600">&amp;</span> <span class="text-[#C59B27]">MOBILE DETAILING LLC</span>
-      </h1>
-      <p class="text-[10px] sm:text-[11px] text-zinc-400 mt-0.5 leading-tight">
-        Professional Mobile Service Direct to Your Location <span class="text-[#8A6814] mx-1">|</span> <span class="text-[#C59B27] font-medium whitespace-nowrap">Mon–Sat: 5AM–6PM</span>
-      </p>
+  <!-- Full-Width Responsive Header with Side-by-Side Live View Order & Promos -->
+  <header class="mb-3 max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-2.5 px-1 animate-fade-up">
+    <div class="flex flex-col sm:flex-row items-center gap-2.5 text-center sm:text-left">
+      <img src="https://i.imgur.com/9Q025WO.png" alt="KW Commercial Fleet Washing & Mobile Detailing LLC Logo" class="h-11 sm:h-13 w-auto flex-shrink-0 object-contain filter drop-shadow-[0_0_12px_rgba(197,155,39,0.28)]">
+      <div>
+        <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-white tracking-wide uppercase leading-tight">
+          KW COMMERCIAL FLEET WASHING <span class="text-red-600">&amp;</span> <span class="text-[#C59B27]">MOBILE DETAILING LLC</span>
+        </h1>
+        <p class="text-[10px] sm:text-xs text-zinc-400 mt-0.5 leading-tight">
+          Mobile Luxury Detailing Direct to Your Door <span class="text-[#8A6814] mx-1">|</span> <span class="text-[#C59B27] font-semibold">Mon–Sat: 5:00 AM – 6:00 PM</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Header Action Bar: Live Status + Side-by-Side Live View Order & Promos -->
+    <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-2 bg-zinc-950 border border-zinc-800/90 px-3 py-1.5 rounded-xl shadow-lg">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="relative flex h-2 w-2 flex-shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <div class="text-left min-w-0">
+          <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider leading-none">Live Scheduling</p>
+          <p id="bannerMemberStatus" class="text-[10px] text-zinc-400 mt-0.5 truncate max-w-[130px] sm:max-w-[190px]">
+            VIP garage &amp; booking
+          </p>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Live View Order + Promos Buttons -->
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button type="button" onclick="handleHeaderLiveOrderClick()" class="inline-flex items-center gap-1 bg-red-600/15 hover:bg-red-600/25 text-red-400 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-red-600/50 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span id="headerLiveOrderBtnText">Live Order</span>
+        </button>
+
+        <button type="button" onclick="openServicesAlert()" class="bg-[#C59B27]/15 hover:bg-[#C59B27]/25 text-[#C59B27] px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#C59B27]/40 transition">
+          Promos
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main 2-Step Wizard Container -->
-  <div class="max-w-2xl w-full bg-zinc-950 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl shadow-2xl border border-[#8A6814]/40">
-    
-    <!-- System Notification Banner -->
-    <div id="topBannerBar" class="mb-4 p-2.5 bg-black border border-emerald-500/30 rounded-lg flex flex-wrap items-center justify-between gap-2 shadow-md">
-      <div class="flex items-start gap-2.5 flex-1 min-w-[200px]">
-        <span class="flex-shrink-0 mt-0.5 relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-        </span>
-        <div>
-          <p class="text-xs font-bold text-emerald-400 tracking-wide uppercase">System Online &mdash; Live Booking</p>
-          <p id="bannerMemberStatus" class="text-[11px] text-zinc-400 leading-snug mt-0.5">
-            Instant scheduling, personalized vehicle care profiles &amp; VIP tracking active.
-          </p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 flex-shrink-0">
-        <button type="button" onclick="openServicesAlert()" class="bg-[#C59B27]/10 hover:bg-[#C59B27]/20 text-[#C59B27] px-2.5 py-1 rounded text-[11px] font-bold border border-[#C59B27]/40 transition">
-          Services Alert
+  <!-- Main Responsive Container (Expands to Split-Screen on Desktop) -->
+  <main class="max-w-6xl w-full bg-zinc-950 p-3 sm:p-5 lg:p-6 rounded-2xl shadow-2xl border border-[#8A6814]/40 animate-fade-up">
+
+    <!-- Compact Mobile & iPad Step Tabs (Slim Single-Row Bar to Save Vertical Space) -->
+    <div id="stepProgressWrapper" class="mb-3 lg:hidden">
+      <div class="grid grid-cols-2 gap-1.5 bg-black p-1 rounded-xl border border-zinc-800">
+        <button type="button" id="stepIndicator1" onclick="goToStep(1)" class="py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow">
+          <span>1. Date &amp; Time</span>
+        </button>
+
+        <button type="button" id="stepIndicator2" onclick="if(selectedDateStr && selectedTimeSlotStr) goToStep(2)" class="py-1.5 px-2.5 rounded-lg text-zinc-400 text-[11px] font-bold transition flex items-center justify-center gap-1.5 opacity-50 cursor-not-allowed">
+          <span>2. Plan &amp; Pay</span>
         </button>
       </div>
     </div>
 
-    <!-- 2-Step Progress Indicator -->
-    <div id="stepProgressWrapper" class="mb-4">
-      <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" id="stepIndicator1" onclick="goToStep(1)" class="flex flex-col items-center p-2.5 rounded-lg border border-[#C59B27] bg-black transition text-center shadow-md">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#C59B27]">Step 1</span>
-          <span class="text-xs font-bold text-white mt-0.5">Select Date &amp; Time</span>
-        </button>
+    <!-- Desktop 12-Column Split Grid / Mobile & iPad Compact Flow -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
 
-        <button type="button" id="stepIndicator2" onclick="if(selectedDateStr && selectedTimeSlotStr) goToStep(2)" class="flex flex-col items-center p-2.5 rounded-lg border border-zinc-800 bg-black/60 opacity-50 transition text-center">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Step 2</span>
-          <span class="text-xs font-bold text-zinc-300 mt-0.5">Account &amp; Checkout</span>
-        </button>
-      </div>
-    </div>
+      <!-- ==================================================== -->
+      <!-- LEFT COLUMN (7 COLS ON DESKTOP): INTERACTIVE CALENDAR -->
+      <!-- ==================================================== -->
+      <section id="step1Container" class="lg:col-span-7 bg-black p-3.5 sm:p-4 rounded-2xl border border-zinc-800/90 space-y-3 shadow-xl">
 
-    <!-- ========================================== -->
-    <!-- STEP 1: COMBINED CALENDAR & TIME SLOTS     -->
-    <!-- ========================================== -->
-    <div id="step1Container" class="bg-black p-4 sm:p-5 rounded-xl border border-zinc-800/90 space-y-4">
-      <div class="border-b border-zinc-900 pb-2.5">
-        <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#C59B27]"></span> Step 1: Choose Service Date &amp; Arrival Window
-        </h2>
-        <p class="text-xs text-zinc-400 mt-0.5">Pick an available date on the calendar, then choose your 3-hour arrival window.</p>
-      </div>
-
-      <!-- Month Navigation & Calendar Grid -->
-      <div class="space-y-2.5">
-        <div class="flex justify-between items-center">
-          <button type="button" id="prevMonth" class="bg-zinc-950 hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded text-xs font-bold border border-[#8A6814]/40 transition">&larr; Prev</button>
-          <h3 id="monthYearDisplay" class="text-sm sm:text-base font-bold text-[#C59B27] tracking-wide"></h3>
-          <button type="button" id="nextMonth" class="bg-zinc-950 hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded text-xs font-bold border border-[#8A6814]/40 transition">Next &rarr;</button>
-        </div>
-
-        <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-[#C59B27]/80">
-          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-        </div>
-
-        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5 text-center"></div>
-      </div>
-
-      <!-- Inline Arrival Time Window Picker -->
-      <div id="inlineTimeSlotSection" class="pt-3 border-t border-zinc-900 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-white flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#C59B27]"></span> Arrival Time Window
-          </span>
-          <span id="step1DateBadge" class="text-[11px] text-zinc-400">Select a date above first</span>
-        </div>
-
-        <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 opacity-45 pointer-events-none transition">
-          <button type="button" data-time="05:00 AM - 08:00 AM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-lg border border-zinc-800 text-xs sm:text-sm font-semibold text-center transition">
-            05:00 AM - 08:00 AM
-          </button>
-          <button type="button" data-time="08:30 AM - 11:30 AM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-lg border border-zinc-800 text-xs sm:text-sm font-semibold text-center transition">
-            08:30 AM - 11:30 AM
-          </button>
-          <button type="button" data-time="12:00 PM - 03:00 PM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-lg border border-zinc-800 text-xs sm:text-sm font-semibold text-center transition">
-            12:00 PM - 03:00 PM
-          </button>
-          <button type="button" data-time="03:00 PM - 06:00 PM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-lg border border-zinc-800 text-xs sm:text-sm font-semibold text-center transition">
-            03:00 PM - 06:00 PM
-          </button>
-        </div>
-      </div>
-
-      <div class="pt-2.5 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-        <div class="text-xs text-zinc-400">
-          Schedule: <span id="selectedDateDisplay" class="text-[#C59B27] font-bold">None selected</span>
-        </div>
-        <button type="button" id="step1NextBtn" onclick="goToStep(2)" disabled class="w-full sm:w-auto bg-red-600 hover:bg-red-700 disabled:bg-zinc-900 disabled:text-zinc-600 disabled:cursor-not-allowed text-white font-bold py-2.5 px-5 rounded-lg text-xs transition shadow-lg">
-          Next: Account &amp; Checkout &rarr;
-        </button>
-      </div>
-    </div>
-
-    <!-- ========================================================== -->
-    <!-- STEP 2: CLEAN, STREAMLINED ACCOUNT & CHECKOUT              -->
-    <!-- ========================================================== -->
-    <div id="step2Container" class="hidden w-full">
-
-      <!-- Selected Date & Time Summary Strip -->
-      <div class="mb-3.5 px-3 py-2 bg-black border border-[#8A6814]/50 rounded-lg flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs min-w-0">
-          <span class="w-2 h-2 rounded-full bg-[#C59B27] flex-shrink-0"></span>
-          <span id="summaryDateTimeText" class="text-[#C59B27] font-bold truncate"></span>
-        </div>
-        <button type="button" onclick="goToStep(1)" class="text-[11px] text-zinc-300 hover:text-white underline font-semibold flex-shrink-0">
-          Change
-        </button>
-      </div>
-
-      <!-- ======================================================== -->
-      <!-- STEP 2A: ACCOUNT GATE (CREATE ACCOUNT OR SIGN IN FIRST)  -->
-      <!-- ======================================================== -->
-      <div id="step2AuthGate" class="bg-black border border-[#C59B27]/50 rounded-xl p-4 sm:p-5 space-y-4">
-        <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-[#C59B27]">Step 2 &bull; Client Membership Access</span>
-          <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Sign In or Create Your KW Client Account</h2>
-          <p class="text-xs text-zinc-400 mt-1">
-            Access your <strong class="text-white">Vehicle Care Profile</strong> modal (up to 4 cars), <strong class="text-[#C59B27]">Black Label VIP Status</strong>, and <strong class="text-white">Live Order View</strong> modal.
-          </p>
-        </div>
-
-        <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-lg grid grid-cols-2 gap-1.5">
-          <button type="button" id="stepAuthSignInTab" onclick="switchStepAuthMode('signin')" class="py-2 px-3 rounded-md text-xs font-bold bg-[#C59B27] text-black transition">
-            Sign In
-          </button>
-          <button type="button" id="stepAuthSignUpTab" onclick="switchStepAuthMode('signup')" class="py-2 px-3 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition">
-            Create Account
-          </button>
-        </div>
-
-        <form id="step2AuthForm" onsubmit="handleStep2AuthSubmit(event)" class="space-y-3">
-          <div id="step2SignUpExtraFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-medium mb-1 text-zinc-300">Full Name</label>
-              <input type="text" id="authFullName" placeholder="Full Name" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C59B27]">
+        <!-- Calendar Top Header + Quick Jump Controls -->
+        <div class="flex items-center justify-between gap-2 border-b border-zinc-900 pb-2.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-[#C59B27]/15 border border-[#C59B27]/40 text-[9px] font-bold uppercase tracking-wider text-[#C59B27]">Step 1</span>
+              <h2 class="text-xs sm:text-sm md:text-base font-bold text-white">Choose Date &amp; Arrival Window</h2>
             </div>
-            <div>
-              <label class="block text-xs font-medium mb-1 text-zinc-300">Mobile Phone Number</label>
-              <input type="tel" id="authPhone" placeholder="(555) 123-4567" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C59B27]">
-            </div>
+            <p class="text-[11px] text-zinc-400 mt-0.5 hidden sm:block">Select an open date below to unlock available 3-hour arrival windows.</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-medium mb-1 text-zinc-300">Email Address</label>
-              <input type="email" id="authEmail" required placeholder="client@email.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C59B27]">
-            </div>
-            <div>
-              <label class="block text-xs font-medium mb-1 text-zinc-300">Password</label>
-              <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C59B27]">
-            </div>
+          <button type="button" onclick="jumpToNextAvailableDate()" class="inline-flex items-center gap-1 bg-zinc-900 hover:bg-zinc-800 text-[#C59B27] border border-[#C59B27]/40 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex-shrink-0">
+            <span>Next Open</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- Month Navigation Bar -->
+        <div class="flex items-center justify-between bg-zinc-950 px-2.5 py-1.5 rounded-xl border border-zinc-900">
+          <button type="button" id="prevMonth" class="bg-black hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#8A6814]/40 transition flex items-center gap-1">
+            <span>&larr;</span>
+            <span class="hidden sm:inline">Prev</span>
+          </button>
+
+          <div class="text-center">
+            <h3 id="monthYearDisplay" class="text-sm sm:text-base font-extrabold text-[#C59B27] tracking-wide"></h3>
+            <p class="text-[10px] text-zinc-500">Closed Sundays &bull; Up to 4 appointments daily</p>
           </div>
 
-          <div id="step2AuthMessage" class="hidden p-2.5 rounded-lg border text-xs font-medium"></div>
+          <button type="button" id="nextMonth" class="bg-black hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#8A6814]/40 transition flex items-center gap-1">
+            <span class="hidden sm:inline">Next</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
 
-          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
-            <button type="button" onclick="goToStep(1)" class="sm:w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-2.5 px-4 rounded-lg text-xs border border-zinc-800 transition">
-              &larr; Back
+        <!-- Compact Availability Legend -->
+        <div class="flex items-center justify-between px-1 text-[10px] sm:text-[11px] text-zinc-400">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Open
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-[#C59B27]"></span> Limited
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span> Selected
+            </span>
+          </div>
+          <span class="text-[10px] text-zinc-500">Tap an open day</span>
+        </div>
+
+        <!-- Day-of-Week Headers -->
+        <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] sm:text-xs font-bold text-[#C59B27]/90 uppercase tracking-wider">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <!-- Interactive Calendar Days Grid -->
+        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center"></div>
+
+        <!-- Arrival Time Window Selector -->
+        <div id="inlineTimeSlotSection" class="pt-3 border-t border-zinc-900 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#C59B27]"></span> Arrival Time Window
+            </span>
+            <span id="step1DateBadge" class="text-[11px] text-zinc-400">Select a date above first</span>
+          </div>
+
+          <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 opacity-45 pointer-events-none transition-opacity duration-300">
+            <button type="button" data-time="05:00 AM - 08:00 AM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs font-bold">05:00 AM - 08:00 AM</span>
+                <span class="slot-subtext text-[10px] text-zinc-500">Early Morning Arrival</span>
+              </div>
+              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
             </button>
-            <button type="submit" id="step2AuthSubmitBtn" class="sm:w-2/3 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs sm:text-sm transition shadow-lg shadow-red-950/50">
-              Sign In &amp; Continue to Checkout
+
+            <button type="button" data-time="08:30 AM - 11:30 AM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs font-bold">08:30 AM - 11:30 AM</span>
+                <span class="slot-subtext text-[10px] text-zinc-500">Mid-Morning Window</span>
+              </div>
+              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
+            </button>
+
+            <button type="button" data-time="12:00 PM - 03:00 PM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs font-bold">12:00 PM - 03:00 PM</span>
+                <span class="slot-subtext text-[10px] text-zinc-500">Afternoon Window</span>
+              </div>
+              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
+            </button>
+
+            <button type="button" data-time="03:00 PM - 06:00 PM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs font-bold">03:00 PM - 06:00 PM</span>
+                <span class="slot-subtext text-[10px] text-zinc-500">Late Afternoon Window</span>
+              </div>
+              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
             </button>
           </div>
-        </form>
-      </div>
+        </div>
 
-      <!-- ======================================================== -->
-      <!-- STEP 2B: STREAMLINED CHECKOUT (CLEAN & SCANNABLE)        -->
-      <!-- ======================================================== -->
-      <div id="bookingFormWrapper" class="hidden space-y-3">
+        <!-- Mobile/Tablet Compact Continue Bar -->
+        <div class="pt-2.5 border-t border-zinc-900 flex items-center justify-between gap-2 lg:hidden">
+          <div class="text-[11px] text-zinc-400 truncate">
+            Schedule: <span id="selectedDateDisplay" class="text-[#C59B27] font-bold">None selected</span>
+          </div>
+          <button type="button" id="step1NextBtn" onclick="goToStep(2)" disabled class="bg-red-600 hover:bg-red-700 disabled:bg-zinc-900 disabled:text-zinc-600 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-lg flex-shrink-0">
+            Next &rarr;
+          </button>
+        </div>
+      </section>
 
-        <!-- Compact Member Header + 2 Modal Buttons -->
-        <div class="p-3 bg-black border border-[#C59B27]/50 rounded-xl space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0 flex-wrap">
-              <span id="memberProfileName" class="text-xs sm:text-sm font-bold text-white truncate">Member</span>
-              <span id="vipStatusBadge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-700">
-                Standard
-              </span>
-              <span id="loyaltyProgressBadge" class="px-2 py-0.5 rounded-full bg-zinc-950 border border-[#8A6814]/50 text-[9px] font-bold text-[#C59B27]">
-                0 / 5 Reward
-              </span>
+      <!-- ==================================================== -->
+      <!-- RIGHT COLUMN (5 COLS ON DESKTOP): ACCOUNT & CHECKOUT -->
+      <!-- ==================================================== -->
+      <section id="step2Container" class="hidden lg:block lg:col-span-5 lg:sticky lg:top-4 w-full space-y-2.5 animate-fade-up">
+
+        <!-- Live Selected Schedule Card -->
+        <div id="scheduleStatusCard" class="p-3 bg-black border border-[#8A6814]/60 rounded-2xl flex items-center justify-between gap-2 shadow-lg transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/40 text-[#C59B27] flex items-center justify-center flex-shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
             </div>
-            <button type="button" onclick="signOutClientAccount()" class="text-[11px] text-zinc-400 hover:text-red-400 font-semibold flex-shrink-0">
+            <div class="min-w-0">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 block">Selected Appointment</span>
+              <span id="summaryDateTimeText" class="text-xs text-[#C59B27] font-extrabold truncate block">Pick a date &amp; time on the left</span>
+            </div>
+          </div>
+          <button type="button" onclick="goToStep(1)" class="lg:hidden text-[11px] text-zinc-300 hover:text-white underline font-semibold flex-shrink-0">
+            Change
+          </button>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- STEP 2A: ACCOUNT GATE (CREATE ACCOUNT OR SIGN IN FIRST)  -->
+        <!-- ======================================================== -->
+        <div id="step2AuthGate" class="bg-black border border-[#C59B27]/50 rounded-2xl p-4 space-y-3.5 shadow-xl">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#C59B27]">Step 2 &bull; Client Membership Access</span>
+            <h2 class="text-sm sm:text-base font-bold text-white mt-0.5">Sign In or Create Account</h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5">
+              Unlock your <strong class="text-white">4-Car Garage</strong>, <strong class="text-[#C59B27]">Black Label VIP Status</strong>, and <strong class="text-white">Live Order Tracker</strong>.
+            </p>
+          </div>
+
+          <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-xl grid grid-cols-2 gap-1.5">
+            <button type="button" id="stepAuthSignInTab" onclick="switchStepAuthMode('signin')" class="py-1.5 px-3 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition">
+              Sign In
+            </button>
+            <button type="button" id="stepAuthSignUpTab" onclick="switchStepAuthMode('signup')" class="py-1.5 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+              Create Account
+            </button>
+          </div>
+
+          <form id="step2AuthForm" onsubmit="handleStep2AuthSubmit(event)" class="space-y-2.5">
+            <div id="step2SignUpExtraFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Full Name</label>
+                <input type="text" id="authFullName" placeholder="Full Name" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Mobile Phone</label>
+                <input type="tel" id="authPhone" placeholder="(555) 123-4567" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Email Address</label>
+                <input type="email" id="authEmail" required placeholder="client@email.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Password</label>
+                <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
+              </div>
+            </div>
+
+            <div id="step2AuthMessage" class="hidden p-2.5 rounded-lg border text-xs font-medium"></div>
+
+            <div class="pt-1 flex gap-2">
+              <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-2 px-3 rounded-xl text-xs border border-zinc-800 transition">
+                &larr; Back
+              </button>
+              <button type="submit" id="step2AuthSubmitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-lg shadow-red-950/50">
+                Sign In &amp; Continue
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- STEP 2B: STREAMLINED CHECKOUT (CLEAN & SCANNABLE)        -->
+        <!-- ======================================================== -->
+        <div id="bookingFormWrapper" class="hidden space-y-2.5 animate-fade-up">
+
+          <!-- Compact Member Header + Garage Button (Live Order is in top header beside Promos) -->
+          <div class="p-3 bg-black border border-[#C59B27]/50 rounded-2xl flex items-center justify-between gap-2 shadow-lg">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="memberProfileName" class="text-xs font-bold text-white truncate">Member</span>
+                <span id="vipStatusBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-700">
+                  Standard
+                </span>
+                <span id="loyaltyProgressBadge" class="px-1.5 py-0.5 rounded-full bg-zinc-950 border border-[#8A6814]/50 text-[9px] font-bold text-[#C59B27]">
+                  0 / 5 Reward
+                </span>
+              </div>
+              <button type="button" onclick="openVehicleProfileModal()" class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-[#C59B27]/60 text-[11px] font-bold text-white transition">
+                <span id="selectedVehiclePillIcon" class="hidden flex-shrink-0"></span>
+                <span id="selectedVehiclePillText" class="truncate max-w-[175px]">Garage (0/4)</span>
+                <span class="text-[#C59B27]">&rarr;</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="signOutClientAccount()" class="text-[11px] text-zinc-400 hover:text-red-400 font-semibold flex-shrink-0 self-start">
               Sign Out
             </button>
           </div>
 
-          <!-- Two Modal Buttons -->
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openVehicleProfileModal()" class="p-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-[#C59B27]/60 text-left transition flex items-center justify-between gap-1.5">
-              <div class="min-w-0 flex-1">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-[#C59B27] block">Vehicle Profile</span>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <span id="selectedVehiclePillIcon" class="hidden flex-shrink-0"></span>
-                  <span id="selectedVehiclePillText" class="text-[11px] font-bold text-white truncate block">Garage (0/4)</span>
-                </div>
-              </div>
-              <span class="text-[10px] font-black text-[#C59B27] flex-shrink-0">&rarr;</span>
-            </button>
+          <form id="bookingForm" class="space-y-2.5">
 
-            <button type="button" onclick="openLiveOrderModal()" class="p-2.5 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-red-600/60 text-left transition flex items-center justify-between gap-1.5">
-              <div class="min-w-0 flex-1">
-                <span class="text-[9px] font-bold uppercase tracking-wider text-red-400 block">Live View Order</span>
-                <span id="liveOrderPillText" class="text-[11px] font-bold text-white truncate block mt-0.5">Orders (0)</span>
-              </div>
-              <span class="text-[10px] font-black text-red-400 flex-shrink-0">&rarr;</span>
-            </button>
-          </div>
-        </div>
-
-        <form id="bookingForm" class="space-y-3">
-
-          <!-- 1. Service & Location Card -->
-          <div class="p-3.5 bg-black border border-zinc-800 rounded-xl space-y-3">
-            <!-- Booking Type Toggle -->
-            <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-lg grid grid-cols-2 gap-1">
-              <button type="button" id="modeSubscriptionBtn" onclick="setBookingMode('subscription')" class="py-1.5 px-2 rounded-md text-xs font-bold bg-[#C59B27] text-black transition">
-                Monthly Plan
-              </button>
-              <button type="button" id="modeAddonsOnlyBtn" onclick="setBookingMode('addons_only')" class="py-1.5 px-2 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition">
-                Add-Ons Only
-              </button>
-            </div>
-
-            <!-- Plan Dropdown (Subscription Mode) -->
-            <div id="subscriptionPlanSection" class="space-y-2">
-              <div>
-                <label class="block text-xs font-semibold mb-1 text-zinc-300">Membership Plan &amp; Vehicle Size</label>
-                <select id="servicePackageCombined" onchange="calculateTotalPrice()" class="w-full bg-zinc-950 border border-[#8A6814]/50 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C59B27] font-semibold transition">
-                  <optgroup label="KW Signature Wash 365">
-                    <option value="KW Signature Wash 365 - Coupe" data-plan="KW Signature Wash 365" data-vehicle="Coupe" data-price="220" data-is-subscription="true" selected>KW Signature Wash 365 - Coupe ($220/mo)</option>
-                    <option value="KW Signature Wash 365 - Sedan" data-plan="KW Signature Wash 365" data-vehicle="Sedan" data-price="240" data-is-subscription="true">KW Signature Wash 365 - Sedan ($240/mo)</option>
-                    <option value="KW Signature Wash 365 - Midsize SUV / Crossover" data-plan="KW Signature Wash 365" data-vehicle="Midsize SUV / Crossover" data-price="260" data-is-subscription="true">KW Signature Wash 365 - Midsize SUV / Crossover ($260/mo)</option>
-                    <option value="KW Signature Wash 365 - Pickup Truck" data-plan="KW Signature Wash 365" data-vehicle="Pickup Truck" data-price="280" data-is-subscription="true">KW Signature Wash 365 - Pickup Truck ($280/mo)</option>
-                    <option value="KW Signature Wash 365 - Large SUV" data-plan="KW Signature Wash 365" data-vehicle="Large SUV" data-price="300" data-is-subscription="true">KW Signature Wash 365 - Large SUV ($300/mo)</option>
-                  </optgroup>
-
-                  <optgroup label="365 AutoCare">
-                    <option value="365 AutoCare - Coupe" data-plan="365 AutoCare" data-vehicle="Coupe" data-price="280" data-is-subscription="true">365 AutoCare - Coupe ($280/mo)</option>
-                    <option value="365 AutoCare - Sedan" data-plan="365 AutoCare" data-vehicle="Sedan" data-price="310" data-is-subscription="true">365 AutoCare - Sedan ($310/mo)</option>
-                    <option value="365 AutoCare - Midsize SUV / Crossover" data-plan="365 AutoCare" data-vehicle="Midsize SUV / Crossover" data-price="340" data-is-subscription="true">365 AutoCare - Midsize SUV / Crossover ($340/mo)</option>
-                    <option value="365 AutoCare - Pickup Truck" data-plan="365 AutoCare" data-vehicle="Pickup Truck" data-price="370" data-is-subscription="true">365 AutoCare - Pickup Truck ($370/mo)</option>
-                    <option value="365 AutoCare - Large SUV" data-plan="365 AutoCare" data-vehicle="Large SUV" data-price="400" data-is-subscription="true">365 AutoCare - Large SUV ($400/mo)</option>
-                  </optgroup>
-
-                  <optgroup label="Black Label 365 (Unlocks Black Label VIP Status)">
-                    <option value="Black Label 365 ($449) - Coupe" data-plan="Black Label 365 ($449)" data-vehicle="Coupe" data-price="449" data-is-subscription="true">Black Label 365 - Coupe ($449/mo)</option>
-                    <option value="Black Label 365 ($499) - Sedan" data-plan="Black Label 365 ($499)" data-vehicle="Sedan" data-price="499" data-is-subscription="true">Black Label 365 - Sedan ($499/mo)</option>
-                    <option value="Black Label 365 ($549) - Midsize SUV" data-plan="Black Label 365 ($549)" data-vehicle="Midsize SUV / Crossover" data-price="549" data-is-subscription="true">Black Label 365 - Midsize SUV / Crossover ($549/mo)</option>
-                    <option value="Black Label 365 ($599) - Pickup Truck" data-plan="Black Label 365 ($599)" data-vehicle="Pickup Truck" data-price="599" data-is-subscription="true">Black Label 365 - Pickup Truck ($599/mo)</option>
-                    <option value="Black Label 365 ($649) - Large SUV" data-plan="Black Label 365 ($649)" data-vehicle="Large SUV" data-price="649" data-is-subscription="true">Black Label 365 - Large SUV ($649/mo)</option>
-                    <option value="Black Label 365 ($700) - Premium Fleet / Executive" data-plan="Black Label 365 ($700)" data-vehicle="Executive Vehicle" data-price="700" data-is-subscription="true">Black Label 365 - Premium Fleet / Executive ($700/mo)</option>
-                  </optgroup>
-                </select>
-              </div>
-
-              <!-- Compact Executive Premium Membership & Expandable Terms Line -->
-              <div class="flex items-center justify-between text-[11px] text-zinc-400 px-0.5">
-                <span><strong class="text-[#C59B27]">Executive Premium Membership &ndash; $50 Monthly</strong> &bull; Renews every 30 days</span>
-                <button type="button" onclick="document.getElementById('subscriptionDisclaimer').classList.toggle('hidden')" class="text-[#C59B27] underline font-semibold flex-shrink-0 ml-2">
-                  Terms
+            <!-- 1. Membership Plan + Visual Clickable Vehicle Type Cards -->
+            <div class="p-3.5 bg-black border border-zinc-800 rounded-2xl space-y-3">
+              <!-- Booking Type Toggle -->
+              <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-xl grid grid-cols-2 gap-1">
+                <button type="button" id="modeSubscriptionBtn" onclick="setBookingMode('subscription')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition">
+                  Monthly Plan
+                </button>
+                <button type="button" id="modeAddonsOnlyBtn" onclick="setBookingMode('addons_only')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+                  Add-Ons Only
                 </button>
               </div>
 
-              <div id="subscriptionDisclaimer" class="hidden p-3 bg-zinc-950 border border-[#8A6814]/40 rounded-lg text-[11px] text-zinc-300 leading-relaxed space-y-1.5">
-                <p class="font-bold text-[#C59B27]">Executive Premium Membership &ndash; $50 Monthly</p>
-                <p class="font-semibold text-white">Exclusive Privileges. Superior Value. Exceptional Service Standards.</p>
-                <p class="text-zinc-400">Elevate your vehicle care experience with exclusive membership privileges, including two (2) complimentary premium services with every qualifying paid detailing appointment, delivering substantial savings and enhanced service value.</p>
-                <p class="text-zinc-400"><strong class="text-white">Recurring Billing Authorization:</strong> By enrolling, you authorize <strong class="text-white">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong> to charge $50 upon enrollment and every 30 days thereafter. Additional services are billed separately. Membership may be canceled anytime before the next renewal.</p>
-                <p class="font-semibold text-[#C59B27] pt-0.5">Distinguished Service. Exclusive Benefits. Exceptional Value.</p>
-              </div>
-            </div>
-
-            <!-- Existing Member Add-Ons Only Notice -->
-            <div id="addonsOnlyNotice" class="hidden px-2.5 py-2 bg-zinc-950 border border-[#C59B27]/40 rounded-lg text-[11px] text-zinc-300">
-              <strong class="text-[#C59B27]">Active Subscriber Add-Ons:</strong> $0 plan fee &amp; $0 membership fee. Pay only the price of your selected add-ons below.
-            </div>
-
-            <!-- Mobile Service Address -->
-            <div class="relative">
-              <label class="block text-xs font-semibold mb-1 text-zinc-300">Mobile Service Address</label>
-              <input type="text" id="serviceAddress" required placeholder="Start typing street address..." autocomplete="off" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C59B27] transition">
-              <ul id="addressSuggestions" class="absolute left-0 right-0 top-full mt-1 bg-zinc-950 border border-[#8A6814]/50 rounded-lg shadow-2xl max-h-48 overflow-y-auto z-50 hidden divide-y divide-zinc-800/60"></ul>
-            </div>
-
-            <!-- Compact Pre-Filled Contact Summary + Toggleable Edit Fields -->
-            <div class="pt-1 border-t border-zinc-900">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-zinc-400 truncate">
-                  Contact: <strong id="compactContactSummary" class="text-zinc-200">Loading...</strong>
-                </span>
-                <button type="button" onclick="document.getElementById('contactFieldsDrawer').classList.toggle('hidden')" class="text-[11px] text-[#C59B27] hover:underline font-semibold flex-shrink-0 ml-2">
-                  Edit Info
-                </button>
-              </div>
-              <div id="contactFieldsDrawer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
+              <!-- Plan Tier + Visual Vehicle Type Cards (Subscription Mode) -->
+              <div id="subscriptionPlanSection" class="space-y-2.5">
                 <div>
-                  <label class="block text-[11px] text-zinc-400 mb-1">Full Name</label>
-                  <input type="text" id="clientName" required oninput="updateCompactContactSummary()" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
+                  <label class="block text-xs font-semibold mb-1 text-zinc-300">1. Choose Membership Plan</label>
+                  <select id="planTierSelect" onchange="handlePlanOrVehicleChange()" class="w-full bg-zinc-950 border border-[#8A6814]/50 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#C59B27] font-bold transition">
+                    <option value="KW Signature Wash 365" selected>KW Signature Wash 365 (2x Monthly Luxury Wash)</option>
+                    <option value="365 AutoCare">365 AutoCare (2x Monthly Interior &amp; Exterior Detail)</option>
+                    <option value="Black Label 365">Black Label 365 (Unlocks Black Label VIP Status)</option>
+                  </select>
                 </div>
+
+                <!-- Clickable Visual Vehicle Type Cards (Coupe, Sedan, Midsize SUV / Crossover, Pickup Truck, Large SUV) -->
                 <div>
-                  <label class="block text-[11px] text-zinc-400 mb-1">Phone Number</label>
-                  <input type="tel" id="phone" required placeholder="(555) 123-4567" oninput="updateCompactContactSummary()" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-xs font-semibold text-zinc-300">2. Tap Your Vehicle Type</label>
+                    <span id="selectedVehicleTypePriceBadge" class="text-[11px] font-bold text-[#C59B27]">Coupe &bull; $220/mo</span>
+                  </div>
+                  <div id="visualVehicleTypeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
                 </div>
-                <div>
-                  <label class="block text-[11px] text-zinc-400 mb-1">Email</label>
-                  <input type="email" id="email" required readonly class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-xs text-zinc-400 cursor-not-allowed">
+
+                <!-- Compact Executive Premium Membership & Expandable Terms Line -->
+                <div class="flex items-center justify-between text-[11px] text-zinc-400 px-0.5 pt-0.5">
+                  <span><strong class="text-[#C59B27]">Executive Membership &ndash; $50/mo</strong> &bull; 30-day cycle</span>
+                  <button type="button" onclick="document.getElementById('subscriptionDisclaimer').classList.toggle('hidden')" class="text-[#C59B27] underline font-semibold flex-shrink-0 ml-2">
+                    Terms
+                  </button>
+                </div>
+
+                <div id="subscriptionDisclaimer" class="hidden p-3 bg-zinc-950 border border-[#8A6814]/40 rounded-xl text-[11px] text-zinc-300 leading-relaxed space-y-1.5">
+                  <p class="font-bold text-[#C59B27]">Executive Premium Membership &ndash; $50 Monthly</p>
+                  <p class="font-semibold text-white">Exclusive Privileges. Superior Value. Exceptional Service Standards.</p>
+                  <p class="text-zinc-400">Elevate your vehicle care experience with exclusive membership privileges, including two (2) complimentary premium services with every qualifying paid detailing appointment, delivering substantial savings and enhanced service value.</p>
+                  <p class="text-zinc-400"><strong class="text-white">Recurring Billing Authorization:</strong> By enrolling, you authorize <strong class="text-white">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong> to charge $50 upon enrollment and every 30 days thereafter. Additional services are billed separately. Membership may be canceled anytime before the next renewal.</p>
+                  <p class="font-semibold text-[#C59B27] pt-0.5">Distinguished Service. Exclusive Benefits. Exceptional Value.</p>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- 2. Collapsible Add-Ons Accordions (Keeps Step 2 Clean) -->
-          <div class="space-y-2">
-            <!-- Accordion A: Standard Add-On Services -->
-            <div class="bg-black border border-zinc-800 rounded-xl overflow-hidden">
-              <button type="button" onclick="toggleAccordion('standardAddonsBody', 'standardAddonsArrow')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-zinc-950 transition">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs font-bold text-white">+ Standard Add-On Services</span>
-                  <span id="addonDiscountPill" class="hidden text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50">
-                    25% OFF
+              <!-- Existing Member Add-Ons Only Notice -->
+              <div id="addonsOnlyNotice" class="hidden px-2.5 py-2 bg-zinc-950 border border-[#C59B27]/40 rounded-xl text-[11px] text-zinc-300">
+                <strong class="text-[#C59B27]">Active Subscriber Add-Ons:</strong> $0 plan fee &amp; $0 membership fee. Pay only the price of your selected add-ons below.
+              </div>
+
+              <!-- Mobile Service Address -->
+              <div class="relative">
+                <label class="block text-xs font-semibold mb-1 text-zinc-300">Mobile Service Address</label>
+                <input type="text" id="serviceAddress" required placeholder="Start typing street address..." autocomplete="off" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#C59B27] transition">
+                <ul id="addressSuggestions" class="absolute left-0 right-0 top-full mt-1 bg-zinc-950 border border-[#8A6814]/50 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 hidden divide-y divide-zinc-800/60"></ul>
+              </div>
+
+              <!-- Compact Pre-Filled Contact Summary + Toggleable Edit Fields -->
+              <div class="pt-1 border-t border-zinc-900">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-zinc-400 truncate">
+                    Contact: <strong id="compactContactSummary" class="text-zinc-200">Loading...</strong>
                   </span>
+                  <button type="button" onclick="document.getElementById('contactFieldsDrawer').classList.toggle('hidden')" class="text-[11px] text-[#C59B27] hover:underline font-semibold flex-shrink-0 ml-2">
+                    Edit Info
+                  </button>
                 </div>
-                <div class="flex items-center gap-2 flex-shrink-0">
-                  <span id="standardAddonsBadge" class="text-[11px] font-semibold text-zinc-400">Optional</span>
-                  <span id="standardAddonsArrow" class="text-xs text-[#C59B27] font-bold transition-transform">+</span>
-                </div>
-              </button>
-
-              <div id="standardAddonsBody" class="hidden px-3.5 pb-3.5 pt-1 border-t border-zinc-900 space-y-2.5 text-xs text-zinc-300 max-h-56 overflow-y-auto">
-                <div>
-                  <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Headlight Restoration</p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Headlight Restoration (Standard)" data-price="145" onchange="calculateTotalPrice()">
-                      <span>Standard ($145)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Headlight Restoration (Premium UV)" data-price="210" onchange="calculateTotalPrice()">
-                      <span>Premium UV ($210)</span>
-                    </label>
+                <div id="contactFieldsDrawer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Full Name</label>
+                    <input type="text" id="clientName" required oninput="updateCompactContactSummary()" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
                   </div>
-                </div>
-
-                <div>
-                  <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Pet Hair Removal</p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Pet Hair Removal (Standard)" data-price="50" onchange="calculateTotalPrice()">
-                      <span>Standard ($50)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Pet Hair Removal (Heavy)" data-price="90" onchange="calculateTotalPrice()">
-                      <span>Heavy ($90)</span>
-                    </label>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="(555) 123-4567" oninput="updateCompactContactSummary()" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
                   </div>
-                </div>
-
-                <div>
-                  <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Seat Shampoo / Extraction</p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Seat Shampoo (Standard)" data-price="100" onchange="calculateTotalPrice()">
-                      <span>Standard ($100)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Seat Shampoo (Deep Extraction)" data-price="140" onchange="calculateTotalPrice()">
-                      <span>Deep ($140)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Engine Bay Cleaning</p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Engine Bay (Standard)" data-price="100" onchange="calculateTotalPrice()">
-                      <span>Standard ($100)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Engine Bay (Showroom Detail)" data-price="150" onchange="calculateTotalPrice()">
-                      <span>Showroom ($150)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Excessive Soil Removal</p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Excessive Soil (Moderate)" data-price="70" onchange="calculateTotalPrice()">
-                      <span>Moderate ($70)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-red-600/50 transition">
-                      <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Excessive Soil (Heavy)" data-price="100" onchange="calculateTotalPrice()">
-                      <span>Heavy ($100)</span>
-                    </label>
+                  <div>
+                    <label class="block text-[11px] text-zinc-400 mb-1">Email</label>
+                    <input type="email" id="email" required readonly class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-xs text-zinc-400 cursor-not-allowed">
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Accordion B: KW Elite Paint Restoration & Ceramic Protection -->
-            <div class="bg-black border border-[#C59B27]/45 rounded-xl overflow-hidden">
-              <button type="button" onclick="toggleAccordion('elitePaintBody', 'elitePaintArrow')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-zinc-950 transition">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs font-bold text-[#C59B27] truncate">+ KW Elite Paint Correction &amp; Ceramic</span>
-                </div>
-                <div class="flex items-center gap-2 flex-shrink-0">
-                  <span id="elitePaintBadge" class="text-[11px] font-semibold text-zinc-400">Elite Tier</span>
-                  <span id="elitePaintArrow" class="text-xs text-[#C59B27] font-bold transition-transform">+</span>
-                </div>
-              </button>
+            <!-- 2. Collapsible Add-Ons Accordions -->
+            <div class="space-y-2">
+              <!-- Accordion A: Standard Add-On Services -->
+              <div class="bg-black border border-zinc-800 rounded-2xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion('standardAddonsBody', 'standardAddonsArrow')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-zinc-950 transition">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xs font-bold text-white">+ Standard Add-On Services</span>
+                    <span id="addonDiscountPill" class="hidden text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50">
+                      25% OFF
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 flex-shrink-0">
+                    <span id="standardAddonsBadge" class="text-[11px] font-semibold text-zinc-400">Optional</span>
+                    <span id="standardAddonsArrow" class="text-xs text-[#C59B27] font-bold transition-transform">+</span>
+                  </div>
+                </button>
 
-              <div id="elitePaintBody" class="hidden px-3.5 pb-3.5 pt-1 border-t border-zinc-900 space-y-2.5 text-xs text-zinc-300 max-h-56 overflow-y-auto">
-                <div>
-                  <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Paint Correction <span class="text-zinc-400 normal-case font-normal">(Luxury/Exotic: Custom Quote)</span></p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Sedan/Coupe)" data-price="399" onchange="calculateTotalPrice()">
-                      <span>1-Step Sedan/Coupe ($399)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Midsize SUV)" data-price="499" onchange="calculateTotalPrice()">
-                      <span>1-Step Midsize SUV ($499)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Large SUV/Pickup)" data-price="599" onchange="calculateTotalPrice()">
-                      <span>1-Step Large SUV/Pickup ($599)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (2-Step - Sedan/Coupe)" data-price="749" onchange="calculateTotalPrice()">
-                      <span>2-Step Sedan/Coupe ($749)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (2-Step - Midsize SUV)" data-price="899" onchange="calculateTotalPrice()">
-                      <span>2-Step Midsize SUV ($899)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (2-Step - Large SUV/Pickup)" data-price="1099" onchange="calculateTotalPrice()">
-                      <span>2-Step Large SUV/Pickup ($1,099)</span>
-                    </label>
+                <div id="standardAddonsBody" class="hidden px-3.5 pb-3.5 pt-1 border-t border-zinc-900 space-y-2.5 text-xs text-zinc-300 max-h-56 overflow-y-auto">
+                  <div>
+                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Headlight Restoration</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Headlight Restoration (Standard)" data-price="145" onchange="calculateTotalPrice()">
+                        <span>Standard ($145)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Headlight Restoration (Premium UV)" data-price="210" onchange="calculateTotalPrice()">
+                        <span>Premium UV ($210)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Pet Hair Removal</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Pet Hair Removal (Standard)" data-price="50" onchange="calculateTotalPrice()">
+                        <span>Standard ($50)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Pet Hair Removal (Heavy)" data-price="90" onchange="calculateTotalPrice()">
+                        <span>Heavy ($90)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Seat Shampoo / Extraction</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Seat Shampoo (Standard)" data-price="100" onchange="calculateTotalPrice()">
+                        <span>Standard ($100)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Seat Shampoo (Deep Extraction)" data-price="140" onchange="calculateTotalPrice()">
+                        <span>Deep ($140)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Engine Bay Cleaning</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Engine Bay (Standard)" data-price="100" onchange="calculateTotalPrice()">
+                        <span>Standard ($100)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Engine Bay (Showroom Detail)" data-price="150" onchange="calculateTotalPrice()">
+                        <span>Showroom ($150)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Excessive Soil Removal</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Excessive Soil (Moderate)" data-price="70" onchange="calculateTotalPrice()">
+                        <span>Moderate ($70)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
+                        <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Excessive Soil (Heavy)" data-price="100" onchange="calculateTotalPrice()">
+                        <span>Heavy ($100)</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
+              </div>
 
-                <div>
-                  <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Ceramic Coating Protection <span class="text-zinc-400 normal-case font-normal">(Luxury/Exotic: $1,899+ / Custom)</span></p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Sedan/Coupe)" data-price="499" onchange="calculateTotalPrice()">
-                      <span>1-2Yr Sedan/Coupe ($499)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Midsize SUV)" data-price="599" onchange="calculateTotalPrice()">
-                      <span>1-2Yr Midsize SUV ($599)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Large SUV/Pickup)" data-price="699" onchange="calculateTotalPrice()">
-                      <span>1-2Yr Large SUV/Pickup ($699)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Ultimate Ceramic Coating (4-5 Year Protection - Sedan/Coupe)" data-price="1299" onchange="calculateTotalPrice()">
-                      <span>4-5Yr Sedan/Coupe ($1,299)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Ultimate Ceramic Coating (4-5 Year Protection - Midsize SUV)" data-price="1499" onchange="calculateTotalPrice()">
-                      <span>4-5Yr Midsize SUV ($1,499)</span>
-                    </label>
-                    <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded border border-zinc-800 hover:border-[#C59B27]/60 transition">
-                      <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Ultimate Ceramic Coating (4-5 Year Protection - Large SUV/Pickup)" data-price="1699" onchange="calculateTotalPrice()">
-                      <span>4-5Yr Large SUV/Pickup ($1,699)</span>
-                    </label>
+              <!-- Accordion B: KW Elite Paint Restoration & Ceramic Protection -->
+              <div class="bg-black border border-[#C59B27]/45 rounded-2xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion('elitePaintBody', 'elitePaintArrow')" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-zinc-950 transition">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xs font-bold text-[#C59B27] truncate">+ KW Elite Paint Correction &amp; Ceramic</span>
+                  </div>
+                  <div class="flex items-center gap-2 flex-shrink-0">
+                    <span id="elitePaintBadge" class="text-[11px] font-semibold text-zinc-400">Elite Tier</span>
+                    <span id="elitePaintArrow" class="text-xs text-[#C59B27] font-bold transition-transform">+</span>
+                  </div>
+                </button>
+
+                <div id="elitePaintBody" class="hidden px-3.5 pb-3.5 pt-1 border-t border-zinc-900 space-y-2.5 text-xs text-zinc-300 max-h-56 overflow-y-auto">
+                  <div>
+                    <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Paint Correction <span class="text-zinc-400 normal-case font-normal">(Luxury/Exotic: Custom Quote)</span></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Sedan/Coupe)" data-price="399" onchange="calculateTotalPrice()">
+                        <span>1-Step Sedan/Coupe ($399)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Midsize SUV)" data-price="499" onchange="calculateTotalPrice()">
+                        <span>1-Step Midsize SUV ($499)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Large SUV/Pickup)" data-price="599" onchange="calculateTotalPrice()">
+                        <span>1-Step Large SUV/Pickup ($599)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (2-Step - Sedan/Coupe)" data-price="749" onchange="calculateTotalPrice()">
+                        <span>2-Step Sedan/Coupe ($749)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (2-Step - Midsize SUV)" data-price="899" onchange="calculateTotalPrice()">
+                        <span>2-Step Midsize SUV ($899)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (2-Step - Large SUV/Pickup)" data-price="1099" onchange="calculateTotalPrice()">
+                        <span>2-Step Large SUV/Pickup ($1,099)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Ceramic Coating Protection <span class="text-zinc-400 normal-case font-normal">(Luxury/Exotic: $1,899+ / Custom)</span></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Sedan/Coupe)" data-price="499" onchange="calculateTotalPrice()">
+                        <span>1-2Yr Sedan/Coupe ($499)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Midsize SUV)" data-price="599" onchange="calculateTotalPrice()">
+                        <span>1-2Yr Midsize SUV ($599)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Large SUV/Pickup)" data-price="699" onchange="calculateTotalPrice()">
+                        <span>1-2Yr Large SUV/Pickup ($699)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Ultimate Ceramic Coating (4-5 Year Protection - Sedan/Coupe)" data-price="1299" onchange="calculateTotalPrice()">
+                        <span>4-5Yr Sedan/Coupe ($1,299)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Ultimate Ceramic Coating (4-5 Year Protection - Midsize SUV)" data-price="1499" onchange="calculateTotalPrice()">
+                        <span>4-5Yr Midsize SUV ($1,499)</span>
+                      </label>
+                      <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
+                        <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Ultimate Ceramic Coating (4-5 Year Protection - Large SUV/Pickup)" data-price="1699" onchange="calculateTotalPrice()">
+                        <span>4-5Yr Large SUV/Pickup ($1,699)</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Loyalty Savings Summary Row -->
-          <div id="loyaltySavingsSummary" class="hidden px-3 py-2 bg-black border border-[#C59B27]/60 rounded-lg flex items-center justify-between text-xs">
-            <span class="text-[#C59B27] font-semibold">5th-Service Loyalty Savings (25% OFF Add-Ons):</span>
-            <span id="loyaltySavingsAmount" class="text-emerald-400 font-bold">-$0</span>
-          </div>
-
-          <input type="hidden" id="serviceDate">
-          <input type="hidden" id="selectedTimeSlotValue">
-
-          <!-- 3. Payment Method & Total Card -->
-          <div class="p-3.5 bg-black border border-zinc-800 rounded-xl space-y-3">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-semibold text-zinc-300">Payment Method</label>
-              <span id="checkoutTotalBreakdown" class="text-[11px] font-bold text-[#C59B27]">Plan $220 + $50/mo Membership = $270</span>
+            <!-- Loyalty Savings Summary Row -->
+            <div id="loyaltySavingsSummary" class="hidden px-3 py-2 bg-black border border-[#C59B27]/60 rounded-xl flex items-center justify-between text-xs">
+              <span class="text-[#C59B27] font-semibold">5th-Service Loyalty Savings (25% OFF Add-Ons):</span>
+              <span id="loyaltySavingsAmount" class="text-emerald-400 font-bold">-$0</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="payOnlineTab" class="py-2 px-3 text-xs font-bold rounded-lg border border-red-600 bg-red-600 text-white transition">
-                Card / Mobile Wallet
-              </button>
-              <button type="button" id="payInPersonTab" class="py-2 px-3 text-xs font-bold rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white hover:border-zinc-700 transition">
-                Pay in Person / Zelle
-              </button>
-            </div>
+            <input type="hidden" id="serviceDate">
+            <input type="hidden" id="selectedTimeSlotValue">
 
-            <div id="cardPaymentSection" class="space-y-2.5">
-              <div id="express-checkout-element"></div>
-
-              <div class="relative flex py-0.5 items-center">
-                <div class="flex-grow border-t border-zinc-800"></div>
-                <span class="flex-shrink mx-3 text-[10px] text-zinc-500 font-bold uppercase tracking-wider">or card</span>
-                <div class="flex-grow border-t border-zinc-800"></div>
+            <!-- 3. Payment Method & Total Card -->
+            <div class="p-3.5 bg-black border border-zinc-800 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-semibold text-zinc-300">Payment Method</label>
+                <span id="checkoutTotalBreakdown" class="text-[11px] font-bold text-[#C59B27] text-right">Plan $220 + $50/mo Membership = $270</span>
               </div>
 
-              <div>
-                <div id="card-element" class="p-3 bg-zinc-950 border border-zinc-800 rounded-lg text-white"></div>
-                <div id="card-errors" class="text-xs text-red-500 mt-1.5 font-medium" role="alert"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="payOnlineTab" class="py-2 px-3 text-xs font-bold rounded-xl border border-red-600 bg-red-600 text-white transition">
+                  Card / Mobile Wallet
+                </button>
+                <button type="button" id="payInPersonTab" class="py-2 px-3 text-xs font-bold rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white hover:border-zinc-700 transition">
+                  Pay in Person / Zelle
+                </button>
+              </div>
+
+              <div id="cardPaymentSection" class="space-y-2.5">
+                <div id="express-checkout-element"></div>
+
+                <div class="relative flex py-0.5 items-center">
+                  <div class="flex-grow border-t border-zinc-800"></div>
+                  <span class="flex-shrink mx-3 text-[10px] text-zinc-500 font-bold uppercase tracking-wider">or debit / credit card</span>
+                  <div class="flex-grow border-t border-zinc-800"></div>
+                </div>
+
+                <div>
+                  <div id="card-element" class="p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-white"></div>
+                  <div id="card-errors" class="text-xs text-red-500 mt-1.5 font-medium" role="alert"></div>
+                </div>
+              </div>
+
+              <div id="inPersonSection" class="hidden p-3 bg-zinc-950 border border-zinc-800 rounded-xl space-y-1.5 text-xs">
+                <p class="text-[#C59B27] font-bold">Pay Upon Completion or via Zelle</p>
+                <p class="text-zinc-300 leading-relaxed text-[11px]">
+                  Pay with <strong class="text-white">Cash</strong>, <strong class="text-white">Card</strong>, or <strong class="text-white">Zelle</strong> to <strong class="text-white">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong> when service finishes.
+                </p>
               </div>
             </div>
 
-            <div id="inPersonSection" class="hidden p-3 bg-zinc-950 border border-zinc-800 rounded-lg space-y-1.5 text-xs">
-              <p class="text-[#C59B27] font-bold">Pay Upon Completion or via Zelle</p>
-              <p class="text-zinc-300 leading-relaxed text-[11px]">
-                Pay with <strong class="text-white">Cash</strong>, <strong class="text-white">Card</strong>, or <strong class="text-white">Zelle</strong> to <strong class="text-white">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong> when service finishes.
-              </p>
+            <!-- Action Buttons -->
+            <div class="flex gap-2">
+              <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-3 px-3 rounded-xl text-xs border border-zinc-800 transition">
+                &larr; Back
+              </button>
+              <button type="submit" id="submitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition duration-200 shadow-lg shadow-red-950/50">
+                Confirm Subscription Booking (<span id="payBtnAmount">$270</span>)
+              </button>
             </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button type="button" onclick="goToStep(1)" class="sm:w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-3 px-4 rounded-lg text-xs border border-zinc-800 transition">
-              &larr; Back
-            </button>
-            <button type="submit" id="submitBtn" class="sm:w-2/3 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg text-xs sm:text-sm transition duration-200 shadow-lg shadow-red-950/50">
-              Confirm Subscription Booking (<span id="payBtnAmount">$270</span>)
-            </button>
-          </div>
-        </form>
-      </div>
+          </form>
+        </div>
+      </section>
     </div>
 
     <!-- Container Footer -->
     <footer class="mt-4 pt-3 border-t border-zinc-900 flex flex-wrap items-center justify-center gap-2.5 text-[11px] text-zinc-500">
       <a id="footerChangelogLink" href="https://fearless-mulberry-c4d.notion.site/v1-0-0-Initial-Production-Release-42120cabc8b18096b686ca1ca4cd01c9?source=copy_link" target="_blank" rel="noopener noreferrer" title="View Release Notes & Hotfixes" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-black border border-emerald-500/30 text-emerald-400 hover:text-emerald-300 hover:border-emerald-400/60 font-mono font-semibold transition">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        v1.0.0
+        v1.1.0
       </a>
       <span class="text-zinc-700">&bull;</span>
       <span>Development by <strong class="text-[#C59B27] font-semibold">Nova Web Forge</strong></span>
     </footer>
-  </div>
+  </main>
 
   <script>
     const CHANGELOG_URL = 'https://fearless-mulberry-c4d.notion.site/v1-0-0-Initial-Production-Release-42120cabc8b18096b686ca1ca4cd01c9?source=copy_link';
@@ -872,7 +983,166 @@
     }
 
     // ========================================================
-    // CAR BRAND LOGO EMBLEM LIBRARY (SELF-CONTAINED SVG ICONS)
+    // CLICKABLE VEHICLE TYPE CARDS & PRICING MATRIX
+    // ========================================================
+    const VEHICLE_TYPES_CONFIG = [
+      {
+        id: 'Coupe',
+        label: 'Coupe',
+        prices: {
+          'KW Signature Wash 365': 220,
+          '365 AutoCare': 280,
+          'Black Label 365': 449
+        },
+        packageNames: {
+          'KW Signature Wash 365': 'KW Signature Wash 365 - Coupe',
+          '365 AutoCare': '365 AutoCare - Coupe',
+          'Black Label 365': 'Black Label 365 ($449) - Coupe'
+        },
+        svg: `<svg viewBox="0 0 80 32" class="w-12 h-5"><path d="M8 22 H14 C14 19, 17 17, 20 17 C23 17, 26 19, 26 22 H54 C54 19, 57 17, 60 17 C63 17, 66 19, 66 22 H72 C74 22, 75 20, 74 18 L69 14 L54 9 C49 7, 36 7, 30 9 L16 14 L8 16 C6 17, 6 22, 8 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 14 L32 9.5 H50 L58 14 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`
+      },
+      {
+        id: 'Sedan',
+        label: 'Sedan',
+        prices: {
+          'KW Signature Wash 365': 240,
+          '365 AutoCare': 310,
+          'Black Label 365': 499
+        },
+        packageNames: {
+          'KW Signature Wash 365': 'KW Signature Wash 365 - Sedan',
+          '365 AutoCare': '365 AutoCare - Sedan',
+          'Black Label 365': 'Black Label 365 ($499) - Sedan'
+        },
+        svg: `<svg viewBox="0 0 80 32" class="w-12 h-5"><path d="M6 22 H13 C13 19, 16 17, 19 17 C22 17, 25 19, 25 22 H55 C55 19, 58 17, 61 17 C64 17, 67 19, 67 22 H74 C76 22, 76 19, 74 17 L68 14 L55 8.5 C49 7, 33 7, 27 8.5 L15 14 L7 16 C5 17, 5 22, 6 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="19" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="61" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="8.5" x2="40" y2="14" stroke="currentColor" stroke-width="1.5"/><path d="M22 14 L29 9.5 H52 L59 14 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`
+      },
+      {
+        id: 'Midsize SUV / Crossover',
+        label: 'Midsize SUV',
+        prices: {
+          'KW Signature Wash 365': 260,
+          '365 AutoCare': 340,
+          'Black Label 365': 549
+        },
+        packageNames: {
+          'KW Signature Wash 365': 'KW Signature Wash 365 - Midsize SUV / Crossover',
+          '365 AutoCare': '365 AutoCare - Midsize SUV / Crossover',
+          'Black Label 365': 'Black Label 365 ($549) - Midsize SUV'
+        },
+        svg: `<svg viewBox="0 0 80 32" class="w-12 h-5"><path d="M7 22 H13 C13 18.5, 16 16.5, 19.5 16.5 C23 16.5, 26 18.5, 26 22 H54 C54 18.5, 57 16.5, 60.5 16.5 C64 16.5, 67 18.5, 67 22 H73 C75 22, 75 18, 73 15 L69 8 C67 6.5, 63 6, 58 6 H30 C25 6, 21 8, 17 12 L8 15 C6 16, 6 22, 7 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="19.5" cy="22" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60.5" cy="22" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 12 L29 7.5 H64 L67 12 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`
+      },
+      {
+        id: 'Pickup Truck',
+        label: 'Pickup Truck',
+        prices: {
+          'KW Signature Wash 365': 280,
+          '365 AutoCare': 370,
+          'Black Label 365': 599
+        },
+        packageNames: {
+          'KW Signature Wash 365': 'KW Signature Wash 365 - Pickup Truck',
+          '365 AutoCare': '365 AutoCare - Pickup Truck',
+          'Black Label 365': 'Black Label 365 ($599) - Pickup Truck'
+        },
+        svg: `<svg viewBox="0 0 80 32" class="w-12 h-5"><path d="M6 22 H13 C13 18.5, 16 16.5, 19.5 16.5 C23 16.5, 26 18.5, 26 22 H54 C54 18.5, 57 16.5, 60.5 16.5 C64 16.5, 67 18.5, 67 22 H74 V13 H47 V7.5 C47 6.5, 45 6, 43 6 H27 C23 6, 20 8, 17 12 L7 14.5 C5.5 15, 5.5 22, 6 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="19.5" cy="22" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60.5" cy="22" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 12 L27 7.5 H44 V12 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`
+      },
+      {
+        id: 'Large SUV',
+        label: 'Large SUV',
+        prices: {
+          'KW Signature Wash 365': 300,
+          '365 AutoCare': 400,
+          'Black Label 365': 649
+        },
+        packageNames: {
+          'KW Signature Wash 365': 'KW Signature Wash 365 - Large SUV',
+          '365 AutoCare': '365 AutoCare - Large SUV',
+          'Black Label 365': 'Black Label 365 ($649) - Large SUV'
+        },
+        svg: `<svg viewBox="0 0 80 32" class="w-12 h-5"><path d="M5 22 H12 C12 18.5, 15 16.5, 18.5 16.5 C22 16.5, 25 18.5, 25 22 H55 C55 18.5, 58 16.5, 61.5 16.5 C65 16.5, 68 18.5, 68 22 H75 V8.5 C75 6.5, 73 5.5, 69 5.5 H28 C23 5.5, 19 8, 15 12 L6 14.5 C4.5 15, 4.5 22, 5 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="18.5" cy="22" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="61.5" cy="22" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 12 L27 7 H71 V12 Z" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="45" y1="7" x2="45" y2="12" stroke="currentColor" stroke-width="1.4"/></svg>`
+      },
+      {
+        id: 'Executive Vehicle',
+        label: 'Executive / Fleet',
+        blackLabelOnly: true,
+        prices: {
+          'Black Label 365': 700
+        },
+        packageNames: {
+          'Black Label 365': 'Black Label 365 ($700) - Premium Fleet / Executive'
+        },
+        svg: `<svg viewBox="0 0 80 32" class="w-12 h-5"><path d="M4 22 H12 C12 18.5, 15 16.5, 18.5 16.5 C22 16.5, 25 18.5, 25 22 H55 C55 18.5, 58 16.5, 61.5 16.5 C65 16.5, 68 18.5, 68 22 H76 V15 L71 12 L62 7 H24 L15 12 L5 15 C4 16, 4 22, 4 22 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="18.5" cy="22" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="61.5" cy="22" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="40,1.5 41.3,4 44,4.3 42,6.2 42.5,8.8 40,7.5 37.5,8.8 38,6.2 36,4.3 38.7,4" fill="#C59B27"/></svg>`
+      }
+    ];
+
+    let selectedVehicleCategory = 'Coupe';
+
+    function renderVisualVehicleCards() {
+      const grid = document.getElementById('visualVehicleTypeGrid');
+      const planSelect = document.getElementById('planTierSelect');
+      if (!grid || !planSelect) return;
+
+      const selectedPlan = planSelect.value;
+      const visibleVehicles = VEHICLE_TYPES_CONFIG.filter(v => !v.blackLabelOnly || selectedPlan === 'Black Label 365');
+
+      if (!visibleVehicles.some(v => v.id === selectedVehicleCategory)) {
+        selectedVehicleCategory = visibleVehicles[0].id;
+      }
+
+      grid.innerHTML = visibleVehicles.map(veh => {
+        const isSelected = veh.id === selectedVehicleCategory;
+        const price = veh.prices[selectedPlan] || 220;
+
+        return `
+          <button
+            type="button"
+            onclick="selectVisualVehicleType('${veh.id}')"
+            class="vehicle-card-btn p-2.5 rounded-xl border ${isSelected ? 'border-[#C59B27] bg-zinc-900/90 text-white shadow-md shadow-[#C59B27]/10' : 'border-zinc-800 bg-zinc-950 hover:border-zinc-700 text-zinc-300'} flex flex-col items-center justify-center text-center gap-1 transition"
+          >
+            <div class="${isSelected ? 'text-[#C59B27]' : 'text-zinc-400'} transition">
+              ${veh.svg}
+            </div>
+            <span class="text-[11px] font-bold leading-tight">${veh.label}</span>
+            <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-500'}">$${price}/mo</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeVehObj = visibleVehicles.find(v => v.id === selectedVehicleCategory) || visibleVehicles[0];
+      const activePrice = activeVehObj.prices[selectedPlan] || 220;
+      const priceBadge = document.getElementById('selectedVehicleTypePriceBadge');
+      if (priceBadge) {
+        priceBadge.textContent = `${activeVehObj.label} • $${activePrice}/mo`;
+      }
+    }
+
+    function selectVisualVehicleType(vehicleId) {
+      selectedVehicleCategory = vehicleId;
+      renderVisualVehicleCards();
+      calculateTotalPrice();
+    }
+
+    function handlePlanOrVehicleChange() {
+      renderVisualVehicleCards();
+      calculateTotalPrice();
+    }
+
+    function getActivePlanAndVehicleData() {
+      const planSelect = document.getElementById('planTierSelect');
+      const selectedPlan = planSelect ? planSelect.value : 'KW Signature Wash 365';
+      const vehObj = VEHICLE_TYPES_CONFIG.find(v => v.id === selectedVehicleCategory) || VEHICLE_TYPES_CONFIG[0];
+      const price = vehObj.prices[selectedPlan] || vehObj.prices['KW Signature Wash 365'] || 220;
+      const fullPackageName = vehObj.packageNames[selectedPlan] || `${selectedPlan} - ${vehObj.id}`;
+      return {
+        planName: selectedPlan,
+        vehicleCategory: vehObj.id,
+        basePrice: price,
+        fullPackageName
+      };
+    }
+
+    // ========================================================
+    // CAR BRAND LOGO EMBLEM LIBRARY (GARAGE MODAL)
     // ========================================================
     const CAR_BRAND_CATALOG = [
       {
@@ -1026,6 +1296,7 @@
     }
 
     renderBrandLogoPicker();
+    renderVisualVehicleCards();
 
     function closeServicesAlert() {
       const modal = document.getElementById('servicesAlertModal');
@@ -1046,6 +1317,22 @@
 
     function closeVehicleProfileModal() {
       document.getElementById('vehicleProfileModal').classList.add('hidden');
+    }
+
+    function handleHeaderLiveOrderClick() {
+      if (!currentUser) {
+        if (window.innerWidth < 1024 && selectedDateStr && selectedTimeSlotStr) {
+          goToStep(2);
+        } else if (window.innerWidth < 1024) {
+          document.getElementById('step2Container').classList.remove('hidden');
+          document.getElementById('step2AuthGate').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          document.getElementById('authEmail').focus();
+        }
+        showAuthBanner('Sign in or create an account to view your Live Order Tracker.', false);
+        return;
+      }
+      openLiveOrderModal();
     }
 
     async function openLiveOrderModal(specificBooking) {
@@ -1106,7 +1393,6 @@
       return ['admin', 'employee', 'staff', 'dispatcher', 'portal'].includes(role);
     }
 
-    // Isolated storageKey prevents session collision with the backend KW Portal
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: {
         storageKey: 'kw_client_booking_auth',
@@ -1117,7 +1403,6 @@
 
     const EXECUTIVE_MEMBERSHIP_MONTHLY = 50;
 
-    // Initialize Stripe & Elements EARLY so calculateTotalPrice() can update the live amount
     const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
     const elements = stripe.elements({ mode: 'payment', amount: 27000, currency: 'usd' });
 
@@ -1148,19 +1433,19 @@
       msgEl.classList.add('hidden');
 
       if (mode === 'signin') {
-        signInTab.className = 'py-2 px-3 rounded-md text-xs font-bold bg-[#C59B27] text-black transition';
-        signUpTab.className = 'py-2 px-3 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition';
+        signInTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
+        signUpTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
         extraFields.classList.add('hidden');
         document.getElementById('authFullName').required = false;
         document.getElementById('authPhone').required = false;
-        submitBtn.textContent = 'Sign In & Continue to Checkout';
+        submitBtn.textContent = 'Sign In & Continue';
       } else {
-        signUpTab.className = 'py-2 px-3 rounded-md text-xs font-bold bg-[#C59B27] text-black transition';
-        signInTab.className = 'py-2 px-3 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition';
+        signUpTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
+        signInTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
         extraFields.classList.remove('hidden');
         document.getElementById('authFullName').required = true;
         document.getElementById('authPhone').required = true;
-        submitBtn.textContent = 'Create Account & Continue to Checkout';
+        submitBtn.textContent = 'Create Account & Continue';
       }
     }
 
@@ -1269,8 +1554,8 @@
       closeVehicleProfileModal();
       closeLiveOrderModal();
 
-      document.getElementById('bannerMemberStatus').textContent =
-        'Instant scheduling, personalized vehicle care profiles & VIP tracking active.';
+      document.getElementById('bannerMemberStatus').textContent = 'VIP garage & booking';
+      document.getElementById('headerLiveOrderBtnText').textContent = 'Live Order';
       document.getElementById('step2AuthGate').classList.remove('hidden');
       document.getElementById('bookingFormWrapper').classList.add('hidden');
     }
@@ -1294,7 +1579,7 @@
       const savedPhone = meta.phone || '';
 
       document.getElementById('bannerMemberStatus').innerHTML =
-        `Signed in as <strong class="text-[#C59B27]">${escapeHtml(displayName)}</strong> &bull; Personalized Vehicle Care &amp; VIP Active`;
+        `Hi, <strong class="text-[#C59B27]">${escapeHtml(displayName)}</strong>`;
 
       document.getElementById('step2AuthGate').classList.add('hidden');
       document.getElementById('bookingFormWrapper').classList.remove('hidden');
@@ -1363,10 +1648,12 @@
       }
 
       cachedMemberOrders = allClientRows;
-      document.getElementById('liveOrderPillText').textContent =
-        allClientRows.length > 0
-          ? `Orders (${allClientRows.length})`
-          : 'No Orders Yet';
+      const headerLiveBtnText = document.getElementById('headerLiveOrderBtnText');
+      if (headerLiveBtnText) {
+        headerLiveBtnText.textContent = allClientRows.length > 0
+          ? `Live Order (${allClientRows.length})`
+          : 'Live Order';
+      }
       renderAccountOrdersList();
 
       isBlackLabelVIP = allClientRows.some(r => {
@@ -1382,15 +1669,15 @@
 
       if (isBlackLabelVIP) {
         vipBadge.textContent = '★ Black Label VIP';
-        vipBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#C59B27] text-black shadow-md';
+        vipBadge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#C59B27] text-black shadow-md';
         if (ovVipTag) ovVipTag.classList.remove('hidden');
       } else if (hasAnySub) {
         vipBadge.textContent = '365 Member';
-        vipBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-900 text-[#C59B27] border border-[#C59B27]/50';
+        vipBadge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-900 text-[#C59B27] border border-[#C59B27]/50';
         if (ovVipTag) ovVipTag.classList.add('hidden');
       } else {
         vipBadge.textContent = 'Standard';
-        vipBadge.className = 'px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-700';
+        vipBadge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-700';
         if (ovVipTag) ovVipTag.classList.add('hidden');
       }
 
@@ -1407,11 +1694,11 @@
 
       if (hasLoyaltyDiscount) {
         loyaltyBadge.textContent = `${completedServiceCount} Done • 25% OFF Add-Ons`;
-        loyaltyBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/50 text-[9px] font-bold text-emerald-400';
+        loyaltyBadge.className = 'px-1.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/50 text-[9px] font-bold text-emerald-400';
         discountPill.classList.remove('hidden');
       } else {
         loyaltyBadge.textContent = `${completedServiceCount} / 5 Reward`;
-        loyaltyBadge.className = 'px-2 py-0.5 rounded-full bg-zinc-950 border border-[#8A6814]/50 text-[9px] font-bold text-[#C59B27]';
+        loyaltyBadge.className = 'px-1.5 py-0.5 rounded-full bg-zinc-950 border border-[#8A6814]/50 text-[9px] font-bold text-[#C59B27]';
         discountPill.classList.add('hidden');
       }
 
@@ -1426,7 +1713,7 @@
       if (!cachedMemberOrders || cachedMemberOrders.length === 0) {
         listEl.innerHTML = `
           <div class="p-3 bg-zinc-950 border border-zinc-800 rounded-lg text-center text-xs text-zinc-400">
-            No bookings on your account yet. Complete your booking in Step 2 to watch your live service tracker here!
+            No bookings on your account yet. Complete your booking to watch your live service tracker here!
           </div>
         `;
         return;
@@ -1626,21 +1913,12 @@
         pillEl.textContent = vehTitle;
       }
 
-      const packageSelect = document.getElementById('servicePackageCombined');
-      if (!packageSelect) return;
-
-      const currentOpt = packageSelect.options[packageSelect.selectedIndex];
-      const currentPlan = currentOpt ? currentOpt.getAttribute('data-plan') : 'KW Signature Wash 365';
-      const planPrefix = currentPlan.split(' (')[0];
-
-      for (let i = 0; i < packageSelect.options.length; i++) {
-        const opt = packageSelect.options[i];
-        const optPlan = opt.getAttribute('data-plan') || '';
-        const optVeh = opt.getAttribute('data-vehicle') || '';
-        if (optPlan.startsWith(planPrefix) && optVeh === selectedVeh.category) {
-          packageSelect.selectedIndex = i;
-          break;
+      if (selectedVeh.category) {
+        selectedVehicleCategory = selectedVeh.category;
+        if (selectedVeh.category === 'Executive Vehicle') {
+          document.getElementById('planTierSelect').value = 'Black Label 365';
         }
+        renderVisualVehicleCards();
       }
       calculateTotalPrice();
     }
@@ -1722,7 +2000,6 @@
       return extras ? `${name} (${extras})` : name;
     }
 
-    // Booking Mode Switch ('subscription' | 'addons_only')
     function setBookingMode(mode) {
       bookingMode = mode;
       const subBtn = document.getElementById('modeSubscriptionBtn');
@@ -1731,13 +2008,13 @@
       const addonsNotice = document.getElementById('addonsOnlyNotice');
 
       if (mode === 'subscription') {
-        subBtn.className = 'py-1.5 px-2 rounded-md text-xs font-bold bg-[#C59B27] text-black transition';
-        addonsBtn.className = 'py-1.5 px-2 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition';
+        subBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
+        addonsBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
         subSection.classList.remove('hidden');
         addonsNotice.classList.add('hidden');
       } else {
-        addonsBtn.className = 'py-1.5 px-2 rounded-md text-xs font-bold bg-[#C59B27] text-black transition';
-        subBtn.className = 'py-1.5 px-2 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition';
+        addonsBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
+        subBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
         subSection.classList.add('hidden');
         addonsNotice.classList.remove('hidden');
         document.getElementById('standardAddonsBody').classList.remove('hidden');
@@ -1747,50 +2024,67 @@
       calculateTotalPrice();
     }
 
-    // 2-Step Wizard Navigation Controller
+    // Compact Mobile & iPad Step Controller + Desktop Split-Screen Sync
     function goToStep(step) {
-      if (step === 2 && (!selectedDateStr || !selectedTimeSlotStr)) {
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (!isDesktop && step === 2 && (!selectedDateStr || !selectedTimeSlotStr)) {
         alert('Please select both a date and an arrival time window first.');
         return;
       }
 
       currentStep = step;
 
-      document.getElementById('step1Container').classList.toggle('hidden', step !== 1);
-      document.getElementById('step2Container').classList.toggle('hidden', step !== 2);
+      if (!isDesktop) {
+        document.getElementById('step1Container').classList.toggle('hidden', step !== 1);
+        document.getElementById('step2Container').classList.toggle('hidden', step !== 2);
+      } else {
+        document.getElementById('step1Container').classList.remove('hidden');
+        document.getElementById('step2Container').classList.remove('hidden');
+      }
 
-      for (let i = 1; i <= 2; i++) {
-        const pill = document.getElementById(`stepIndicator${i}`);
-        const stepLabel = pill.querySelector('span:first-child');
-        const stepTitle = pill.querySelector('span:last-child');
-
-        if (i === step) {
-          pill.className = 'flex flex-col items-center p-2.5 rounded-lg border border-[#C59B27] bg-black transition text-center shadow-md';
-          stepLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-[#C59B27]';
-          stepTitle.className = 'text-xs font-bold text-white mt-0.5';
-        } else if (i < step) {
-          pill.className = 'flex flex-col items-center p-2.5 rounded-lg border border-red-600/60 bg-black transition text-center cursor-pointer';
-          stepLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-red-500';
-          stepTitle.className = 'text-xs font-bold text-zinc-200 mt-0.5';
+      const tab1 = document.getElementById('stepIndicator1');
+      const tab2 = document.getElementById('stepIndicator2');
+      if (tab1 && tab2) {
+        const isStep2Unlocked = Boolean(selectedDateStr && selectedTimeSlotStr);
+        if (step === 1) {
+          tab1.className = 'py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow';
+          tab2.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${isStep2Unlocked ? 'text-zinc-200 hover:text-white cursor-pointer' : 'text-zinc-500 opacity-50 cursor-not-allowed'}`;
         } else {
-          const isUnlocked = selectedDateStr && selectedTimeSlotStr;
-          pill.className = `flex flex-col items-center p-2.5 rounded-lg border border-zinc-800 bg-black/60 ${isUnlocked ? 'opacity-90 cursor-pointer hover:border-[#C59B27]/50' : 'opacity-40 cursor-not-allowed'} transition text-center`;
-          stepLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-zinc-500';
-          stepTitle.className = 'text-xs font-bold text-zinc-400 mt-0.5';
+          tab1.className = 'py-1.5 px-2.5 rounded-lg text-zinc-300 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
+          tab2.className = 'py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow';
         }
       }
 
-      if (step === 2) {
+      if (selectedDateStr && selectedTimeSlotStr) {
         document.getElementById('summaryDateTimeText').textContent = `${formattedDisplayDateStr}  •  ${selectedTimeSlotStr}`;
-        if (currentUser) {
-          document.getElementById('step2AuthGate').classList.add('hidden');
-          document.getElementById('bookingFormWrapper').classList.remove('hidden');
-        } else {
-          document.getElementById('step2AuthGate').classList.remove('hidden');
-          document.getElementById('bookingFormWrapper').classList.add('hidden');
-        }
+      } else if (selectedDateStr) {
+        document.getElementById('summaryDateTimeText').textContent = `${formattedDisplayDateStr} (Select time slot)`;
+      } else {
+        document.getElementById('summaryDateTimeText').textContent = 'Pick a date & time on the left';
+      }
+
+      if (currentUser) {
+        document.getElementById('step2AuthGate').classList.add('hidden');
+        document.getElementById('bookingFormWrapper').classList.remove('hidden');
+      } else {
+        document.getElementById('step2AuthGate').classList.remove('hidden');
+        document.getElementById('bookingFormWrapper').classList.add('hidden');
+      }
+
+      if (!isDesktop && step === 2) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) {
+        document.getElementById('step1Container').classList.remove('hidden');
+        document.getElementById('step2Container').classList.remove('hidden');
+      } else {
+        goToStep(currentStep);
+      }
+    });
 
     // LocationIQ Address Autocomplete
     const addressInput = document.getElementById('serviceAddress');
@@ -1947,7 +2241,6 @@
     }
 
     function calculateTotalPrice() {
-      const packageSelect = document.getElementById('servicePackageCombined');
       const savingsSummaryEl = document.getElementById('loyaltySavingsSummary');
       const savingsAmountEl = document.getElementById('loyaltySavingsAmount');
       const breakdownEl = document.getElementById('checkoutTotalBreakdown');
@@ -2017,8 +2310,7 @@
         return finalTotal;
       }
 
-      const selectedOpt = packageSelect ? packageSelect.options[packageSelect.selectedIndex] : null;
-      const basePrice = parseInt(selectedOpt ? selectedOpt.getAttribute('data-price') : 220, 10);
+      const { basePrice } = getActivePlanAndVehicleData();
       finalTotal = basePrice + EXECUTIVE_MEMBERSHIP_MONTHLY + finalAddonsTotal;
 
       if (elements && typeof elements.update === 'function') {
@@ -2027,7 +2319,7 @@
 
       if (breakdownEl) {
         breakdownEl.textContent = finalAddonsTotal > 0
-          ? `Plan $${basePrice} + $50/mo Membership + $${finalAddonsTotal.toLocaleString()} Add-Ons = $${finalTotal.toLocaleString()}`
+          ? `Plan $${basePrice} + $50/mo + $${finalAddonsTotal.toLocaleString()} Add-Ons = $${finalTotal.toLocaleString()}`
           : `Plan $${basePrice} + $50/mo Membership = $${finalTotal.toLocaleString()}`;
       }
 
@@ -2043,21 +2335,45 @@
 
     calculateTotalPrice();
 
-    // Combined Step 1: Time Slot Selection Setup
+    // ========================================================
+    // REVAMPED CALENDAR & ARRIVAL WINDOW CONTROLLER
+    // ========================================================
     const timeSlotBtns = document.querySelectorAll('.time-slot-btn');
     const step1NextBtn = document.getElementById('step1NextBtn');
 
     function updateStep1ScheduleSummary() {
       const summaryEl = document.getElementById('selectedDateDisplay');
+      const cardSummaryEl = document.getElementById('summaryDateTimeText');
+      const scheduleCard = document.getElementById('scheduleStatusCard');
+      const tab2 = document.getElementById('stepIndicator2');
+
       if (selectedDateStr && selectedTimeSlotStr) {
-        summaryEl.textContent = `${formattedDisplayDateStr} • ${selectedTimeSlotStr}`;
-        step1NextBtn.disabled = false;
+        const label = `${formattedDisplayDateStr} • ${selectedTimeSlotStr}`;
+        if (summaryEl) summaryEl.textContent = label;
+        if (cardSummaryEl) cardSummaryEl.textContent = label;
+        if (step1NextBtn) step1NextBtn.disabled = false;
+        if (scheduleCard) {
+          scheduleCard.classList.add('border-[#C59B27]', 'animate-gold-glow');
+        }
+        if (tab2 && currentStep === 1) {
+          tab2.classList.remove('opacity-50', 'cursor-not-allowed');
+          tab2.classList.add('text-zinc-200', 'cursor-pointer');
+        }
       } else if (selectedDateStr) {
-        summaryEl.textContent = `${formattedDisplayDateStr} (Select time slot)`;
-        step1NextBtn.disabled = true;
+        const label = `${formattedDisplayDateStr} (Select time slot)`;
+        if (summaryEl) summaryEl.textContent = label;
+        if (cardSummaryEl) cardSummaryEl.textContent = label;
+        if (step1NextBtn) step1NextBtn.disabled = true;
+        if (scheduleCard) {
+          scheduleCard.classList.remove('animate-gold-glow');
+        }
       } else {
-        summaryEl.textContent = 'None selected';
-        step1NextBtn.disabled = true;
+        if (summaryEl) summaryEl.textContent = 'None selected';
+        if (cardSummaryEl) cardSummaryEl.textContent = 'Pick a date & time on the left';
+        if (step1NextBtn) step1NextBtn.disabled = true;
+        if (scheduleCard) {
+          scheduleCard.classList.remove('border-[#C59B27]', 'animate-gold-glow');
+        }
       }
     }
 
@@ -2067,19 +2383,30 @@
 
         timeSlotBtns.forEach(b => {
           if (!b.disabled) {
-            b.classList.remove('bg-red-600', 'text-white', 'border-red-600', 'font-bold');
+            b.classList.remove('bg-red-600', 'text-white', 'border-red-600', 'shadow-lg', 'shadow-red-950/50');
             b.classList.add('bg-zinc-950', 'text-zinc-300', 'border-zinc-800');
+            const sub = b.querySelector('.slot-subtext');
+            if (sub) sub.className = 'slot-subtext text-[10px] text-zinc-500';
           }
         });
-        
+
         btn.classList.remove('bg-zinc-950', 'text-zinc-300', 'border-zinc-800');
-        btn.classList.add('bg-red-600', 'text-white', 'border-red-600', 'font-bold');
+        btn.classList.add('bg-red-600', 'text-white', 'border-red-600', 'shadow-lg', 'shadow-red-950/50');
+        const activeSub = btn.querySelector('.slot-subtext');
+        if (activeSub) activeSub.className = 'slot-subtext text-[10px] text-red-100 font-semibold';
 
         selectedTimeSlotStr = btn.getAttribute('data-time');
         document.getElementById('selectedTimeSlotValue').value = selectedTimeSlotStr;
         updateStep1ScheduleSummary();
 
-        setTimeout(() => goToStep(2), 200);
+        if (window.innerWidth < 1024) {
+          setTimeout(() => goToStep(2), 200);
+        } else {
+          const authEmailInput = document.getElementById('authEmail');
+          const addrInput = document.getElementById('serviceAddress');
+          if (!currentUser && authEmailInput) authEmailInput.focus();
+          else if (addrInput && !addrInput.value) addrInput.focus();
+        }
       });
     });
 
@@ -2115,30 +2442,167 @@
       timeSlotBtns.forEach(btn => {
         const slotValue = btn.getAttribute('data-time');
         const countForSlot = bookedSlots.filter(s => s === slotValue).length;
+        const remaining = Math.max(0, TIME_SLOT_MAX - countForSlot);
+        const badgeEl = btn.querySelector('.slot-badge');
 
-        if (countForSlot >= TIME_SLOT_MAX) {
+        if (remaining === 0) {
           btn.disabled = true;
-          btn.classList.add('opacity-30', 'cursor-not-allowed', 'line-through', 'bg-zinc-950');
+          btn.classList.add('opacity-35', 'cursor-not-allowed', 'line-through', 'bg-zinc-950');
           btn.classList.remove('hover:bg-zinc-900', 'text-zinc-300', 'bg-red-600', 'text-white');
-          btn.title = 'Slot Fully Booked (4/4)';
+          if (badgeEl) {
+            badgeEl.textContent = 'Full';
+            badgeEl.className = 'slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-zinc-500';
+          }
           if (selectedTimeSlotStr === slotValue) {
             selectedTimeSlotStr = '';
             document.getElementById('selectedTimeSlotValue').value = '';
           }
         } else {
           btn.disabled = false;
-          btn.classList.remove('opacity-30', 'cursor-not-allowed', 'line-through');
+          btn.classList.remove('opacity-35', 'cursor-not-allowed', 'line-through');
+          if (badgeEl) {
+            badgeEl.textContent = remaining === 1 ? '1 left' : `${remaining} open`;
+            badgeEl.className = remaining <= 2
+              ? 'slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-[#C59B27]/50 text-[#C59B27]'
+              : 'slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-emerald-500/40 text-emerald-400';
+          }
           if (selectedTimeSlotStr === slotValue) {
-            btn.classList.add('bg-red-600', 'text-white', 'border-red-600', 'font-bold');
+            btn.classList.add('bg-red-600', 'text-white', 'border-red-600');
           } else {
             btn.classList.add('bg-zinc-950', 'text-zinc-300');
           }
-          btn.title = `${countForSlot}/${TIME_SLOT_MAX} booked`;
         }
       });
 
       updateStep1ScheduleSummary();
     }
+
+    let currentDate = new Date();
+
+    async function jumpToNextAvailableDate() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      for (let offset = 0; offset < 45; offset++) {
+        const candidate = new Date(today);
+        candidate.setDate(today.getDate() + offset);
+        if (candidate.getDay() === 0) continue; // Skip Sundays
+
+        const y = candidate.getFullYear();
+        const m = candidate.getMonth();
+        const d = candidate.getDate();
+
+        if (currentDate.getFullYear() !== y || currentDate.getMonth() !== m) {
+          currentDate = new Date(y, m, 1);
+          await renderCalendar();
+        }
+
+        const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const ordersCount = currentMonthBookings.filter(b => b.service_date === dateStr).length;
+
+        if (ordersCount < DAILY_MAX_LIMIT) {
+          selectedDateStr = dateStr;
+          document.getElementById('serviceDate').value = selectedDateStr;
+          formattedDisplayDateStr = `${String(m + 1).padStart(2, '0')}/${String(d).padStart(2, '0')}/${y}`;
+          updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
+          await renderCalendar();
+          document.getElementById('inlineTimeSlotSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+      }
+    }
+
+    async function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      document.getElementById('monthYearDisplay').textContent = `${monthNames[month]} ${year}`;
+
+      currentMonthBookings = await fetchMonthBookings(year, month);
+
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      const grid = document.getElementById('calendarDaysGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDayIndex; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const dayBtn = document.createElement('button');
+        dayBtn.type = 'button';
+
+        const formattedMonth = String(month + 1).padStart(2, '0');
+        const formattedDay = String(day).padStart(2, '0');
+        const dateStr = `${year}-${formattedMonth}-${formattedDay}`;
+
+        const dateObj = new Date(year, month, day);
+        const dayOfWeek = dateObj.getDay();
+        const totalOrdersOnDate = currentMonthBookings.filter(b => b.service_date === dateStr).length;
+        const spotsLeft = Math.max(0, DAILY_MAX_LIMIT - totalOrdersOnDate);
+
+        dayBtn.className = "calendar-day-btn h-10 sm:h-11 md:h-12 rounded-xl flex flex-col items-center justify-center font-bold border relative ";
+
+        if (dateStr < todayStr) {
+          dayBtn.disabled = true;
+          dayBtn.className += "text-zinc-700 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
+          dayBtn.innerHTML = `<span class="text-xs sm:text-sm">${day}</span>`;
+        } else if (dayOfWeek === 0) {
+          dayBtn.disabled = true;
+          dayBtn.className += "text-zinc-700 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
+          dayBtn.title = 'Closed on Sundays';
+          dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-zinc-700 leading-none mt-0.5">Off</span>`;
+        } else if (spotsLeft === 0) {
+          dayBtn.disabled = true;
+          dayBtn.className += "text-zinc-600 cursor-not-allowed bg-zinc-950/70 border-zinc-900";
+          dayBtn.title = 'Fully Booked (4/4)';
+          dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-red-500/70 leading-none mt-0.5">Full</span>`;
+        } else {
+          const isSelected = dateStr === selectedDateStr;
+          const isToday = dateStr === todayStr;
+          const dotColor = spotsLeft <= 2 ? 'bg-[#C59B27]' : 'bg-emerald-400';
+
+          if (isSelected) {
+            dayBtn.className += "bg-red-600 text-white font-black shadow-lg shadow-red-950/70 border-red-500 scale-[1.03]";
+            dayBtn.innerHTML = `
+              <span class="text-xs sm:text-sm leading-none">${day}</span>
+              <span class="text-[8px] font-bold uppercase tracking-tight text-red-100 leading-none mt-0.5">${spotsLeft} left</span>
+            `;
+          } else {
+            dayBtn.className += `text-zinc-100 bg-zinc-950 hover:bg-zinc-900 hover:text-[#C59B27] hover:border-[#C59B27]/60 ${isToday ? 'border-[#C59B27]/70' : 'border-zinc-800/90'}`;
+            dayBtn.innerHTML = `
+              <span class="text-xs sm:text-sm leading-none">${day}</span>
+              <span class="w-1.5 h-1.5 rounded-full ${dotColor} mt-0.5"></span>
+            `;
+          }
+
+          dayBtn.addEventListener('click', () => {
+            selectedDateStr = dateStr;
+            document.getElementById('serviceDate').value = selectedDateStr;
+            formattedDisplayDateStr = `${formattedMonth}/${formattedDay}/${year}`;
+
+            updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
+            renderCalendar();
+
+            if (window.innerWidth < 1024) {
+              document.getElementById('inlineTimeSlotSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            if (selectedDateStr && selectedTimeSlotStr && window.innerWidth < 1024) {
+              setTimeout(() => goToStep(2), 180);
+            }
+          });
+        }
+        grid.appendChild(dayBtn);
+      }
+    }
+
+    document.getElementById('prevMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); });
+    document.getElementById('nextMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); });
+    renderCalendar();
 
     const expressCheckoutElement = elements.create('expressCheckout', {
       buttonHeight: 44,
@@ -2154,7 +2618,7 @@
         return;
       }
       if (!selectedDateStr || !selectedTimeSlotStr) {
-        alert('Please select your date and time slot in Step 1 before paying.');
+        alert('Please select your date and arrival window first.');
         event.decline();
         return;
       }
@@ -2168,9 +2632,8 @@
         return;
       }
 
-      const packageSelect = document.getElementById('servicePackageCombined');
-      const selectedOpt = packageSelect.options[packageSelect.selectedIndex];
-      const basePrice = isSub ? parseInt(selectedOpt ? selectedOpt.getAttribute('data-price') : 220, 10) : 0;
+      const planData = getActivePlanAndVehicleData();
+      const basePrice = isSub ? planData.basePrice : 0;
       const membershipFeeToCharge = isSub ? EXECUTIVE_MEMBERSHIP_MONTHLY : 0;
       const totalAmount = basePrice + membershipFeeToCharge + finalAddonsTotal;
       const formattedAddOns = getFormattedAddOns();
@@ -2179,7 +2642,7 @@
       const clientName = document.getElementById('clientName').value || billingDetails.name || 'Member';
       const clientEmail = currentUser.email;
       const clientPhone = document.getElementById('phone').value || billingDetails.phone || 'N/A';
-      
+
       let serviceAddress = document.getElementById('serviceAddress').value;
       if (!serviceAddress && billingDetails.address) {
         const addr = billingDetails.address;
@@ -2200,7 +2663,7 @@
             addonsAmount: finalAddonsTotal * 100,
             addOns: formattedAddOns || '',
             isSubscription: isSub,
-            packageName: isSub ? selectedOpt.value : 'Existing Member Add-Ons Only',
+            packageName: isSub ? planData.fullPackageName : 'Existing Member Add-Ons Only',
             clientName,
             email: clientEmail,
             phone: clientPhone
@@ -2255,76 +2718,6 @@
       document.getElementById('card-errors').textContent = event.error ? event.error.message : '';
     });
 
-    let currentDate = new Date();
-
-    async function renderCalendar() {
-      const year = currentDate.getFullYear();
-      const month = currentDate.getMonth();
-      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-      document.getElementById('monthYearDisplay').textContent = `${monthNames[month]} ${year}`;
-
-      currentMonthBookings = await fetchMonthBookings(year, month);
-
-      const firstDayIndex = new Date(year, month, 1).getDay();
-      const totalDays = new Date(year, month + 1, 0).getDate();
-      const todayStr = new Date().toISOString().split('T')[0];
-
-      const grid = document.getElementById('calendarDaysGrid');
-      grid.innerHTML = '';
-
-      for (let i = 0; i < firstDayIndex; i++) {
-        grid.appendChild(document.createElement('div'));
-      }
-
-      for (let day = 1; day <= totalDays; day++) {
-        const dayDiv = document.createElement('div');
-        const formattedMonth = String(month + 1).padStart(2, '0');
-        const formattedDay = String(day).padStart(2, '0');
-        const dateStr = `${year}-${formattedMonth}-${formattedDay}`;
-
-        const dateObj = new Date(year, month, day);
-        const dayOfWeek = dateObj.getDay();
-        const totalOrdersOnDate = currentMonthBookings.filter(b => b.service_date === dateStr).length;
-
-        dayDiv.textContent = day;
-        dayDiv.className = "h-9 sm:h-10 text-xs sm:text-sm rounded-lg cursor-pointer transition flex items-center justify-center font-bold border border-zinc-900/80 ";
-
-        if (dateStr < todayStr) {
-          dayDiv.classList.add('text-zinc-700', 'cursor-not-allowed', 'bg-zinc-950/40');
-        } else if (dayOfWeek === 0) {
-          dayDiv.classList.add('text-zinc-700', 'line-through', 'cursor-not-allowed', 'bg-zinc-950/40');
-          dayDiv.title = 'Closed on Sundays';
-        } else if (totalOrdersOnDate >= DAILY_MAX_LIMIT) {
-          dayDiv.classList.add('text-zinc-600', 'line-through', 'cursor-not-allowed', 'bg-zinc-950/80');
-          dayDiv.title = 'Fully Booked (4/4)';
-        } else {
-          dayDiv.classList.add('text-zinc-200', 'bg-zinc-950', 'hover:bg-zinc-900', 'hover:text-[#C59B27]', 'hover:border-[#C59B27]/50');
-          if (dateStr === selectedDateStr) {
-            dayDiv.classList.remove('bg-zinc-950', 'text-zinc-200');
-            dayDiv.classList.add('bg-red-600', 'text-white', 'font-black', 'shadow-lg', 'shadow-red-950/60', 'border-red-600');
-          }
-
-          dayDiv.addEventListener('click', () => {
-            selectedDateStr = dateStr;
-            document.getElementById('serviceDate').value = selectedDateStr;
-            formattedDisplayDateStr = `${formattedMonth}/${formattedDay}/${year}`;
-
-            updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
-            renderCalendar();
-
-            if (selectedDateStr && selectedTimeSlotStr) {
-              setTimeout(() => goToStep(2), 200);
-            }
-          });
-        }
-        grid.appendChild(dayDiv);
-      }
-    }
-
-    document.getElementById('prevMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); });
-    document.getElementById('nextMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); });
-    renderCalendar();
-
     // Form Submission Handler
     document.getElementById('bookingForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2333,7 +2726,7 @@
         return;
       }
       if (!selectedDateStr || !selectedTimeSlotStr) {
-        alert('Please select a date and time slot first.');
+        alert('Please select a date and arrival window on the calendar first.');
         return;
       }
 
@@ -2356,9 +2749,8 @@
       const cardErrors = document.getElementById('card-errors');
       submitBtn.disabled = true;
 
-      const packageSelect = document.getElementById('servicePackageCombined');
-      const selectedOpt = packageSelect.options[packageSelect.selectedIndex];
-      const basePrice = isSub ? parseInt(selectedOpt ? selectedOpt.getAttribute('data-price') : 220, 10) : 0;
+      const planData = getActivePlanAndVehicleData();
+      const basePrice = isSub ? planData.basePrice : 0;
       const membershipFeeToCharge = isSub ? EXECUTIVE_MEMBERSHIP_MONTHLY : 0;
       const formattedAddOns = getFormattedAddOns();
       const totalAmount = basePrice + membershipFeeToCharge + finalAddonsTotal;
@@ -2396,7 +2788,7 @@
             addonsAmount: finalAddonsTotal * 100,
             addOns: formattedAddOns || '',
             isSubscription: isSub,
-            packageName: isSub ? selectedOpt.value : 'Existing Member Add-Ons Only',
+            packageName: isSub ? planData.fullPackageName : 'Existing Member Add-Ons Only',
             clientName: document.getElementById('clientName').value,
             email: currentUser.email,
             phone: phoneVal
@@ -2447,16 +2839,15 @@
     });
 
     async function saveBookingToSupabaseWithDetails({ clientName, phone, email, serviceAddress, amountPaid, stripePaymentId, paymentStatus, isSubscription }) {
-      const packageSelect = document.getElementById('servicePackageCombined');
-      const selectedOpt = packageSelect.options[packageSelect.selectedIndex];
+      const planData = getActivePlanAndVehicleData();
       const selectedVeh = clientVehicles.find(v => v.id === selectedVehicleId);
 
       const vehicleCategory = selectedVeh
         ? selectedVeh.category
-        : (isSubscription ? (selectedOpt ? selectedOpt.getAttribute('data-vehicle') : 'Unknown') : 'Existing Member');
+        : (isSubscription ? planData.vehicleCategory : 'Existing Member');
 
       const packageSelected = isSubscription
-        ? (selectedOpt ? selectedOpt.value : 'KW Signature Wash 365')
+        ? planData.fullPackageName
         : 'Existing Member Add-Ons Only';
 
       const vehicleSummary = getSelectedVehicleSummary();
@@ -2653,7 +3044,7 @@
       document.getElementById('ovTimerDisplay').textContent = `${hrs}:${mins}:${secs}`;
     }
 
-    // Restore Active Client Session on Page Load (Rejects KW Portal Admin Sessions)
+    // Restore Active Client Session on Page Load
     (async function restoreClientSession() {
       const { data } = await supabaseClient.auth.getSession();
       if (data && data.session && data.session.user) {
