@@ -1325,9 +1325,6 @@
           goToStep(2);
         } else if (window.innerWidth < 1024) {
           document.getElementById('step2Container').classList.remove('hidden');
-          document.getElementById('step2AuthGate').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          document.getElementById('authEmail').focus();
         }
         showAuthBanner('Sign in or create an account to view your Live Order Tracker.', false);
         return;
@@ -2024,7 +2021,7 @@
       calculateTotalPrice();
     }
 
-    // Compact Mobile & iPad Step Controller + Desktop Split-Screen Sync
+    // Compact Mobile & iPad Step Controller + Desktop Split-Screen Sync (No Auto-Scroll on Mobile)
     function goToStep(step) {
       const isDesktop = window.innerWidth >= 1024;
 
@@ -2070,10 +2067,6 @@
       } else {
         document.getElementById('step2AuthGate').classList.remove('hidden');
         document.getElementById('bookingFormWrapper').classList.add('hidden');
-      }
-
-      if (!isDesktop && step === 2) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
@@ -2399,13 +2392,11 @@
         document.getElementById('selectedTimeSlotValue').value = selectedTimeSlotStr;
         updateStep1ScheduleSummary();
 
-        if (window.innerWidth < 1024) {
-          setTimeout(() => goToStep(2), 200);
-        } else {
+        if (window.innerWidth >= 1024) {
           const authEmailInput = document.getElementById('authEmail');
           const addrInput = document.getElementById('serviceAddress');
-          if (!currentUser && authEmailInput) authEmailInput.focus();
-          else if (addrInput && !addrInput.value) addrInput.focus();
+          if (!currentUser && authEmailInput) authEmailInput.focus({ preventScroll: true });
+          else if (addrInput && !addrInput.value) addrInput.focus({ preventScroll: true });
         }
       });
     });
@@ -2506,7 +2497,6 @@
           formattedDisplayDateStr = `${String(m + 1).padStart(2, '0')}/${String(d).padStart(2, '0')}/${y}`;
           updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
           await renderCalendar();
-          document.getElementById('inlineTimeSlotSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           return;
         }
       }
@@ -2586,14 +2576,6 @@
 
             updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
             renderCalendar();
-
-            if (window.innerWidth < 1024) {
-              document.getElementById('inlineTimeSlotSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-
-            if (selectedDateStr && selectedTimeSlotStr && window.innerWidth < 1024) {
-              setTimeout(() => goToStep(2), 180);
-            }
           });
         }
         grid.appendChild(dayBtn);
