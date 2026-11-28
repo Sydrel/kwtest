@@ -629,22 +629,22 @@
 
           <form id="bookingForm" class="space-y-2.5">
 
-            <!-- 1. Membership Plan + Visual Clickable Vehicle Type Cards -->
+            <!-- 1. Service Selection + Visual Clickable Vehicle Type Cards -->
             <div class="p-3.5 bg-black border border-zinc-800 rounded-2xl space-y-3">
               <!-- Booking Type Toggle -->
               <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-xl grid grid-cols-2 gap-1">
                 <button type="button" id="modeSubscriptionBtn" onclick="setBookingMode('subscription')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition">
-                  Monthly Plan
+                  Choose Your Service
                 </button>
                 <button type="button" id="modeAddonsOnlyBtn" onclick="setBookingMode('addons_only')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
                   Add-Ons Only
                 </button>
               </div>
 
-              <!-- Plan Tier + Visual Vehicle Type Cards (Subscription Mode) -->
+              <!-- Plan Tier + Visual Vehicle Type Cards -->
               <div id="subscriptionPlanSection" class="space-y-2.5">
                 <div>
-                  <label class="block text-xs font-semibold mb-1 text-zinc-300">1. Choose Membership Plan</label>
+                  <label class="block text-xs font-semibold mb-1 text-zinc-300">1. Choose Your Service</label>
                   <select id="planTierSelect" onchange="handlePlanOrVehicleChange()" class="w-full bg-zinc-950 border border-[#8A6814]/50 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#C59B27] font-bold transition">
                     <option value="KW Signature Wash 365" selected>KW Signature Wash 365 (2x Monthly Luxury Wash)</option>
                     <option value="365 AutoCare">365 AutoCare (2x Monthly Interior &amp; Exterior Detail)</option>
@@ -652,11 +652,11 @@
                   </select>
                 </div>
 
-                <!-- Clickable Visual Vehicle Type Cards (Coupe, Sedan, Midsize SUV / Crossover, Pickup Truck, Large SUV) -->
+                <!-- Clickable Visual Vehicle Type Cards (Price Only, No /mo) -->
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
                     <label class="text-xs font-semibold text-zinc-300">2. Tap Your Vehicle Type</label>
-                    <span id="selectedVehicleTypePriceBadge" class="text-[11px] font-bold text-[#C59B27]">Coupe &bull; $220/mo</span>
+                    <span id="selectedVehicleTypePriceBadge" class="text-[11px] font-bold text-[#C59B27]">Coupe &bull; $220</span>
                   </div>
                   <div id="visualVehicleTypeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
                 </div>
@@ -896,7 +896,7 @@
             <div class="p-3.5 bg-black border border-zinc-800 rounded-2xl space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-semibold text-zinc-300">Payment Method</label>
-                <span id="checkoutTotalBreakdown" class="text-[11px] font-bold text-[#C59B27] text-right">Plan $220 + $50/mo Membership = $270</span>
+                <span id="checkoutTotalBreakdown" class="text-[11px] font-bold text-[#C59B27] text-right">Service $220 + $50/mo Membership = $270</span>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
@@ -1103,7 +1103,7 @@
               ${veh.svg}
             </div>
             <span class="text-[11px] font-bold leading-tight">${veh.label}</span>
-            <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-500'}">$${price}/mo</span>
+            <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-500'}">$${price}</span>
           </button>
         `;
       }).join('');
@@ -1112,7 +1112,7 @@
       const activePrice = activeVehObj.prices[selectedPlan] || 220;
       const priceBadge = document.getElementById('selectedVehicleTypePriceBadge');
       if (priceBadge) {
-        priceBadge.textContent = `${activeVehObj.label} • $${activePrice}/mo`;
+        priceBadge.textContent = `${activeVehObj.label} • $${activePrice}`;
       }
     }
 
@@ -2319,8 +2319,8 @@
 
       if (breakdownEl) {
         breakdownEl.textContent = finalAddonsTotal > 0
-          ? `Plan $${basePrice} + $50/mo + $${finalAddonsTotal.toLocaleString()} Add-Ons = $${finalTotal.toLocaleString()}`
-          : `Plan $${basePrice} + $50/mo Membership = $${finalTotal.toLocaleString()}`;
+          ? `Service $${basePrice} + $50/mo + $${finalAddonsTotal.toLocaleString()} Add-Ons = $${finalTotal.toLocaleString()}`
+          : `Service $${basePrice} + $50/mo Membership = $${finalTotal.toLocaleString()}`;
       }
 
       if (submitBtn) {
