@@ -430,7 +430,7 @@
 
           <div class="text-center">
             <h3 id="monthYearDisplay" class="text-sm sm:text-base font-extrabold text-[#C59B27] tracking-wide"></h3>
-            <p class="text-[10px] text-zinc-500">Closed Sundays &bull; Up to 4 appointments daily</p>
+            <p class="text-[10px] text-zinc-500">Closed Sundays &bull; Limited daily appointments</p>
           </div>
 
           <button type="button" id="nextMonth" class="bg-black hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#8A6814]/40 transition flex items-center gap-1">
@@ -463,46 +463,68 @@
         <!-- Interactive Calendar Days Grid -->
         <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center"></div>
 
-        <!-- Arrival Time Window Selector -->
-        <div id="inlineTimeSlotSection" class="pt-3 border-t border-zinc-900 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#C59B27]"></span> Arrival Time Window
+        <!-- Revamped Arrival Time Window Selector -->
+        <div id="inlineTimeSlotSection" class="pt-3 border-t border-zinc-900 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800/90 px-3 py-2 rounded-xl">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-6 h-6 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/40 text-[#C59B27] flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-xs font-extrabold text-white block leading-tight">Arrival Time Window</span>
+                <span id="liveClockHint" class="text-[10px] text-zinc-400 block leading-tight">3-hour mobile unit dispatch window</span>
+              </div>
+            </div>
+            <span id="step1DateBadge" class="px-2 py-1 rounded-lg bg-black border border-zinc-800 text-[10px] sm:text-[11px] font-bold text-zinc-400 flex-shrink-0">
+              Select a date first
             </span>
-            <span id="step1DateBadge" class="text-[11px] text-zinc-400">Select a date above first</span>
           </div>
 
           <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 opacity-45 pointer-events-none transition-opacity duration-300">
-            <button type="button" data-time="05:00 AM - 08:00 AM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
-              <div>
-                <span class="block text-xs font-bold">05:00 AM - 08:00 AM</span>
-                <span class="slot-subtext text-[10px] text-zinc-500">Early Morning Arrival</span>
+            <button type="button" data-time="05:00 AM - 08:00 AM" data-start-hour="5" data-end-hour="8" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <span class="slot-title block text-xs font-extrabold tracking-tight truncate">05:00 AM - 08:00 AM</span>
+                  <span class="slot-subtext text-[10px] text-zinc-500 block">Early Morning Arrival</span>
+                </div>
               </div>
-              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
+              <span class="slot-badge px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black border border-emerald-500/40 text-emerald-400 flex-shrink-0">Open</span>
             </button>
 
-            <button type="button" data-time="08:30 AM - 11:30 AM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
-              <div>
-                <span class="block text-xs font-bold">08:30 AM - 11:30 AM</span>
-                <span class="slot-subtext text-[10px] text-zinc-500">Mid-Morning Window</span>
+            <button type="button" data-time="08:30 AM - 11:30 AM" data-start-hour="8.5" data-end-hour="11.5" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <span class="slot-title block text-xs font-extrabold tracking-tight truncate">08:30 AM - 11:30 AM</span>
+                  <span class="slot-subtext text-[10px] text-zinc-500 block">Mid-Morning Window</span>
+                </div>
               </div>
-              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
+              <span class="slot-badge px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black border border-emerald-500/40 text-emerald-400 flex-shrink-0">Open</span>
             </button>
 
-            <button type="button" data-time="12:00 PM - 03:00 PM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
-              <div>
-                <span class="block text-xs font-bold">12:00 PM - 03:00 PM</span>
-                <span class="slot-subtext text-[10px] text-zinc-500">Afternoon Window</span>
+            <button type="button" data-time="12:00 PM - 03:00 PM" data-start-hour="12" data-end-hour="15" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <span class="slot-title block text-xs font-extrabold tracking-tight truncate">12:00 PM - 03:00 PM</span>
+                  <span class="slot-subtext text-[10px] text-zinc-500 block">Afternoon Window</span>
+                </div>
               </div>
-              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
+              <span class="slot-badge px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black border border-emerald-500/40 text-emerald-400 flex-shrink-0">Open</span>
             </button>
 
-            <button type="button" data-time="03:00 PM - 06:00 PM" class="time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-2.5 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2">
-              <div>
-                <span class="block text-xs font-bold">03:00 PM - 06:00 PM</span>
-                <span class="slot-subtext text-[10px] text-zinc-500">Late Afternoon Window</span>
+            <button type="button" data-time="03:00 PM - 06:00 PM" data-start-hour="15" data-end-hour="18" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-300 p-3 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                <div class="min-w-0">
+                  <span class="slot-title block text-xs font-extrabold tracking-tight truncate">03:00 PM - 06:00 PM</span>
+                  <span class="slot-subtext text-[10px] text-zinc-500 block">Late Afternoon Window</span>
+                </div>
               </div>
-              <span class="slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-emerald-400">Open</span>
+              <span class="slot-badge px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black border border-emerald-500/40 text-emerald-400 flex-shrink-0">Open</span>
             </button>
           </div>
         </div>
@@ -542,60 +564,119 @@
         </div>
 
         <!-- ======================================================== -->
-        <!-- STEP 2A: ACCOUNT GATE (CREATE ACCOUNT OR SIGN IN FIRST)  -->
+        <!-- STEP 2A: REVAMPED CLIENT MEMBERSHIP ACCESS               -->
         <!-- ======================================================== -->
-        <div id="step2AuthGate" class="bg-black border border-[#C59B27]/50 rounded-2xl p-4 space-y-3.5 shadow-xl">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-[#C59B27]">Step 2 &bull; Client Membership Access</span>
-            <h2 class="text-sm sm:text-base font-bold text-white mt-0.5">Sign In or Create Account</h2>
-            <p class="text-[11px] text-zinc-400 mt-0.5">
-              Unlock your <strong class="text-white">4-Car Garage</strong>, <strong class="text-[#C59B27]">Black Label VIP Status</strong>, and <strong class="text-white">Live Order Tracker</strong>.
-            </p>
+        <div id="step2AuthGate" class="bg-black border border-[#C59B27]/55 rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Gold-Accented Top Header -->
+          <div class="bg-gradient-to-r from-zinc-950 via-zinc-900/80 to-zinc-950 px-4 py-3.5 border-b border-zinc-800/90 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[#C59B27]/15 border border-[#C59B27]/50 text-[#C59B27] flex items-center justify-center flex-shrink-0 shadow-inner">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#C59B27]">Step 2</span>
+                  <span class="text-zinc-600">&bull;</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Client Portal</span>
+                </div>
+                <h2 class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">Client Membership Access</h2>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-zinc-400 flex-shrink-0">
+              Encrypted
+            </span>
           </div>
 
-          <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-xl grid grid-cols-2 gap-1.5">
-            <button type="button" id="stepAuthSignInTab" onclick="switchStepAuthMode('signin')" class="py-1.5 px-3 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition">
-              Sign In
-            </button>
-            <button type="button" id="stepAuthSignUpTab" onclick="switchStepAuthMode('signup')" class="py-1.5 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
-              Create Account
-            </button>
+          <div class="p-4 space-y-3.5">
+            <!-- Member Perks Strip -->
+            <div class="grid grid-cols-3 gap-1.5 bg-zinc-950/90 border border-zinc-800/80 rounded-xl p-2 text-center">
+              <div class="flex flex-col items-center justify-center gap-0.5 px-1">
+                <span class="text-[10px] font-extrabold text-[#C59B27]">4-Car Garage</span>
+                <span class="text-[9px] text-zinc-400 leading-tight">Care profiles</span>
+              </div>
+              <div class="flex flex-col items-center justify-center gap-0.5 px-1 border-x border-zinc-800/80">
+                <span class="text-[10px] font-extrabold text-[#C59B27]">Saved Spots</span>
+                <span class="text-[9px] text-zinc-400 leading-tight">1-tap addresses</span>
+              </div>
+              <div class="flex flex-col items-center justify-center gap-0.5 px-1">
+                <span class="text-[10px] font-extrabold text-[#C59B27]">Live Tracker</span>
+                <span class="text-[9px] text-zinc-400 leading-tight">Crew &amp; timer</span>
+              </div>
+            </div>
+
+            <!-- Segmented Sign In / Create Account Switcher -->
+            <div class="p-1 bg-zinc-950 border border-zinc-800 rounded-xl grid grid-cols-2 gap-1">
+              <button type="button" id="stepAuthSignInTab" onclick="switchStepAuthMode('signin')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-[#C59B27] text-black shadow transition">
+                Sign In
+              </button>
+              <button type="button" id="stepAuthSignUpTab" onclick="switchStepAuthMode('signup')" class="py-2 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+                Create Account
+              </button>
+            </div>
+
+            <form id="step2AuthForm" onsubmit="handleStep2AuthSubmit(event)" class="space-y-3">
+              <!-- Sign-Up Only Fields -->
+              <div id="step2SignUpExtraFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 animate-fade-up">
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Full Name *</label>
+                  <input type="text" id="authFullName" placeholder="John Doe" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Mobile Phone *</label>
+                  <input type="tel" id="authPhone" placeholder="(555) 123-4567" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                </div>
+              </div>
+
+              <!-- Email Input -->
+              <div>
+                <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Email Address *</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-500 pointer-events-none">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                  </span>
+                  <input type="email" id="authEmail" required placeholder="you@example.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                </div>
+              </div>
+
+              <!-- Password Input with Show/Hide & Forgot Password -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-[11px] font-semibold text-zinc-300">Password *</label>
+                  <button type="button" id="forgotPasswordBtn" onclick="handleClientPasswordReset()" class="text-[11px] font-semibold text-[#C59B27] hover:underline">
+                    Forgot password?
+                  </button>
+                </div>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-500 pointer-events-none">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                  </span>
+                  <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-14 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                  <button type="button" id="toggleAuthPwdBtn" onclick="toggleAuthPasswordVisibility()" class="absolute inset-y-0 right-2.5 flex items-center text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-[#C59B27] px-1.5">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <!-- Status / Error Banner -->
+              <div id="step2AuthMessage" class="hidden p-2.5 rounded-xl border text-xs font-medium leading-relaxed"></div>
+
+              <!-- Submit Action Row -->
+              <div class="pt-1 flex gap-2">
+                <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-2.5 px-3 rounded-xl text-xs border border-zinc-800 transition">
+                  &larr; Back
+                </button>
+                <button type="submit" id="step2AuthSubmitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition shadow-lg shadow-red-950/50">
+                  Sign In &amp; Unlock Checkout &rarr;
+                </button>
+              </div>
+            </form>
           </div>
-
-          <form id="step2AuthForm" onsubmit="handleStep2AuthSubmit(event)" class="space-y-2.5">
-            <div id="step2SignUpExtraFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Full Name</label>
-                <input type="text" id="authFullName" placeholder="Full Name" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Mobile Phone</label>
-                <input type="tel" id="authPhone" placeholder="(555) 123-4567" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <div>
-                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Email Address</label>
-                <input type="email" id="authEmail" required placeholder="client@email.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium mb-1 text-zinc-300">Password</label>
-                <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
-              </div>
-            </div>
-
-            <div id="step2AuthMessage" class="hidden p-2.5 rounded-lg border text-xs font-medium"></div>
-
-            <div class="pt-1 flex gap-2">
-              <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-2 px-3 rounded-xl text-xs border border-zinc-800 transition">
-                &larr; Back
-              </button>
-              <button type="submit" id="step2AuthSubmitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition shadow-lg shadow-red-950/50">
-                Sign In &amp; Continue
-              </button>
-            </div>
-          </form>
         </div>
 
         <!-- ======================================================== -->
@@ -603,7 +684,7 @@
         <!-- ======================================================== -->
         <div id="bookingFormWrapper" class="hidden space-y-2.5 animate-fade-up">
 
-          <!-- Compact Member Header + Garage Button (Live Order is in top header beside Promos) -->
+          <!-- Compact Member Header + Garage Button -->
           <div class="p-3 bg-black border border-[#C59B27]/50 rounded-2xl flex items-center justify-between gap-2 shadow-lg">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -683,11 +764,23 @@
                 <strong class="text-[#C59B27]">Active Subscriber Add-Ons:</strong> $0 plan fee &amp; $0 membership fee. Pay only the price of your selected add-ons below.
               </div>
 
-              <!-- Mobile Service Address -->
-              <div class="relative">
-                <label class="block text-xs font-semibold mb-1 text-zinc-300">Mobile Service Address</label>
-                <input type="text" id="serviceAddress" required placeholder="Start typing street address..." autocomplete="off" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#C59B27] transition">
+              <!-- Mobile Service Address + Saved Addresses Bar + Florida Service Area Verification -->
+              <div class="relative space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="block text-xs font-semibold text-zinc-300">Mobile Service Address</label>
+                  <button type="button" id="saveCurrentAddressBtn" onclick="saveCurrentTypedAddress()" class="text-[10px] font-bold text-[#C59B27] hover:text-[#e0b73b] transition flex items-center gap-1">
+                    <span>+ Save Address</span>
+                  </button>
+                </div>
+
+                <!-- Saved Address Quick-Select Pills -->
+                <div id="savedAddressesBar" class="hidden flex flex-wrap gap-1.5"></div>
+
+                <input type="text" id="serviceAddress" required placeholder="Start typing US street address..." autocomplete="off" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#C59B27] transition">
                 <ul id="addressSuggestions" class="absolute left-0 right-0 top-full mt-1 bg-zinc-950 border border-[#8A6814]/50 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 hidden divide-y divide-zinc-800/60"></ul>
+
+                <!-- Florida 13-City Verified Coverage Pill -->
+                <div id="serviceAreaStatus" class="hidden px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-between gap-2"></div>
               </div>
 
               <!-- Compact Pre-Filled Contact Summary + Toggleable Edit Fields -->
@@ -953,6 +1046,8 @@
       </a>
       <span class="text-zinc-700">&bull;</span>
       <span>Development by <strong class="text-[#C59B27] font-semibold">Nova Web Forge</strong></span>
+      <span class="text-zinc-700">&bull;</span>
+      <span>Address autocomplete by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-[#C59B27] underline transition">Geoapify</a></span>
     </footer>
   </main>
 
@@ -1356,12 +1451,87 @@
     const DAILY_MAX_LIMIT = 4;
     const TIME_SLOT_MAX = 4;
     const MAX_GARAGE_VEHICLES = 4;
+    const MAX_SAVED_ADDRESSES = 3;
 
     const SUPABASE_URL = 'https://rqvxkvbkgrplhrsvibve.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_SxFkjpNuef4TbmJ-8g35XQ_pEmjFQ9s';
     const STRIPE_PUBLISHABLE_KEY = 'pk_live_51UXoy841rEJafE4qq4lXTr2T0q0P6p4qglGVZjFR1X3TvEGwDlDQwQAIrtHoU2GpONiMDJM8K7vgdG338knTqVAF004qtQ3bG3';
-    const LOCATIONIQ_API_KEY = 'pk.6aed632131158f485c9b1b025bfc45d2';
+    const GEOAPIFY_API_KEY = '24891cf1dbb447268d90d0ce308d8b42';
     const EDGE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/create-payment-intent`;
+
+    // ========================================================
+    // FLORIDA 13-CITY MOBILE SERVICE COVERAGE VALIDATION
+    // ========================================================
+    const KW_SERVICE_CITIES = [
+      { name: 'Naples', aliases: ['naples'] },
+      { name: 'Bonita Springs', aliases: ['bonita springs'] },
+      { name: 'Fort Myers', aliases: ['fort myers', 'ft myers', 'ft. myers'] },
+      { name: 'Cape Coral', aliases: ['cape coral'] },
+      { name: 'Punta Gorda', aliases: ['punta gorda'] },
+      { name: 'Sarasota', aliases: ['sarasota'] },
+      { name: 'Bradenton', aliases: ['bradenton'] },
+      { name: 'Saint Petersburg', aliases: ['saint petersburg', 'st. petersburg', 'st petersburg', 'st. pete', 'st pete'] },
+      { name: 'Tampa', aliases: ['tampa'] },
+      { name: 'Orlando', aliases: ['orlando'] },
+      { name: 'West Palm Beach', aliases: ['west palm beach'] },
+      { name: 'Fort Lauderdale', aliases: ['fort lauderdale', 'ft lauderdale', 'ft. lauderdale'] },
+      { name: 'Miami', aliases: ['miami'] }
+    ];
+
+    let verifiedServiceCity = null;
+
+    function detectServiceAreaCity(addressText, cityProp) {
+      const normalizedCity = String(cityProp || '').trim().toLowerCase();
+      const normalizedFull = String(addressText || '').trim().toLowerCase();
+
+      if (normalizedCity) {
+        const directMatch = KW_SERVICE_CITIES.find(c =>
+          c.aliases.some(alias => normalizedCity === alias || normalizedCity.includes(alias))
+        );
+        if (directMatch) return directMatch.name;
+      }
+
+      if (normalizedFull) {
+        const textMatch = KW_SERVICE_CITIES.find(c =>
+          c.aliases.some(alias => normalizedFull.includes(alias))
+        );
+        if (textMatch) return textMatch.name;
+      }
+
+      return null;
+    }
+
+    function updateServiceAreaIndicator(addressText, cityProp, stateCodeProp) {
+      const statusEl = document.getElementById('serviceAreaStatus');
+      if (!statusEl) return;
+
+      const cleanText = String(addressText || '').trim();
+      if (!cleanText) {
+        verifiedServiceCity = null;
+        statusEl.classList.add('hidden');
+        statusEl.innerHTML = '';
+        return;
+      }
+
+      const matchedCity = detectServiceAreaCity(cleanText, cityProp);
+      const isFlorida = !stateCodeProp || String(stateCodeProp).toUpperCase() === 'FL';
+
+      if (matchedCity && isFlorida) {
+        verifiedServiceCity = matchedCity;
+        statusEl.className = 'px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/25 text-[11px] font-semibold text-emerald-400 flex items-center justify-between gap-2';
+        statusEl.innerHTML = `
+          <span class="flex items-center gap-1.5 truncate">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+            <span class="truncate">Service Area Verified: ${escapeHtml(matchedCity)}, FL</span>
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 flex-shrink-0">In Zone</span>
+        `;
+      } else {
+        verifiedServiceCity = null;
+        statusEl.classList.add('hidden');
+        statusEl.innerHTML = '';
+      }
+    }
 
     // ========================================================
     // ACCOUNT SEPARATION CONFIG: CLIENT BOOKING VS KW PORTAL
@@ -1412,6 +1582,7 @@
     let currentUser = null;
     let clientVehicles = [];
     let selectedVehicleId = null;
+    let savedAddresses = [];
     let isBlackLabelVIP = false;
     let bookingMode = 'subscription';
     let completedServiceCount = 0;
@@ -1420,29 +1591,70 @@
 
     let stepAuthMode = 'signin';
 
+    function toggleAuthPasswordVisibility() {
+      const pwdInput = document.getElementById('authPassword');
+      const toggleBtn = document.getElementById('toggleAuthPwdBtn');
+      if (!pwdInput || !toggleBtn) return;
+
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        toggleBtn.textContent = 'Hide';
+      } else {
+        pwdInput.type = 'password';
+        toggleBtn.textContent = 'Show';
+      }
+    }
+
+    async function handleClientPasswordReset() {
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      if (!email) {
+        showAuthBanner('Enter your email address above first, then click "Forgot password?" to receive a reset link.', true);
+        document.getElementById('authEmail').focus();
+        return;
+      }
+
+      if (PORTAL_STAFF_EMAILS.map(em => em.toLowerCase()).includes(email)) {
+        showAuthBanner('Staff password resets must be completed through the KW Admin Portal.', true);
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname
+        });
+        if (error) throw error;
+        showAuthBanner(`Password reset link sent to ${email}. Check your inbox.`, false);
+      } catch (err) {
+        showAuthBanner(err.message || 'Unable to send password reset email right now.', true);
+      }
+    }
+
     function switchStepAuthMode(mode) {
       stepAuthMode = mode;
       const signInTab = document.getElementById('stepAuthSignInTab');
       const signUpTab = document.getElementById('stepAuthSignUpTab');
       const extraFields = document.getElementById('step2SignUpExtraFields');
+      const forgotBtn = document.getElementById('forgotPasswordBtn');
       const submitBtn = document.getElementById('step2AuthSubmitBtn');
       const msgEl = document.getElementById('step2AuthMessage');
       msgEl.classList.add('hidden');
 
       if (mode === 'signin') {
-        signInTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
-        signUpTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+        signInTab.className = 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#C59B27] text-black shadow transition';
+        signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
         extraFields.classList.add('hidden');
+        if (forgotBtn) forgotBtn.classList.remove('hidden');
         document.getElementById('authFullName').required = false;
         document.getElementById('authPhone').required = false;
-        submitBtn.textContent = 'Sign In & Continue';
+        submitBtn.innerHTML = 'Sign In &amp; Unlock Checkout &rarr;';
       } else {
-        signUpTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
-        signInTab.className = 'py-1.5 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+        signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#C59B27] text-black shadow transition';
+        signInTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
         extraFields.classList.remove('hidden');
+        if (forgotBtn) forgotBtn.classList.add('hidden');
         document.getElementById('authFullName').required = true;
         document.getElementById('authPhone').required = true;
-        submitBtn.textContent = 'Create Account & Continue';
+        submitBtn.innerHTML = 'Create Membership Account &rarr;';
       }
     }
 
@@ -1450,8 +1662,8 @@
       const msgEl = document.getElementById('step2AuthMessage');
       msgEl.textContent = text;
       msgEl.className = isError
-        ? 'p-2.5 rounded-lg border border-red-600/50 bg-red-950/30 text-xs font-semibold text-red-400'
-        : 'p-2.5 rounded-lg border border-emerald-500/40 bg-emerald-950/30 text-xs font-semibold text-emerald-400';
+        ? 'p-2.5 rounded-xl border border-red-600/50 bg-red-950/30 text-xs font-semibold text-red-400 leading-relaxed'
+        : 'p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/30 text-xs font-semibold text-emerald-400 leading-relaxed';
       msgEl.classList.remove('hidden');
     }
 
@@ -1543,6 +1755,7 @@
       currentUser = null;
       clientVehicles = [];
       selectedVehicleId = null;
+      savedAddresses = [];
       isBlackLabelVIP = false;
       completedServiceCount = 0;
       hasLoyaltyDiscount = false;
@@ -1550,6 +1763,8 @@
 
       closeVehicleProfileModal();
       closeLiveOrderModal();
+      renderSavedAddressesBar();
+      updateServiceAreaIndicator('');
 
       document.getElementById('bannerMemberStatus').textContent = 'VIP garage & booking';
       document.getElementById('headerLiveOrderBtnText').textContent = 'Live Order';
@@ -1598,6 +1813,136 @@
 
       await loadMemberVipAndLoyalty(user);
       await loadClientVehicles(user.id);
+      loadClientSavedAddresses(user);
+    }
+
+    // ========================================================
+    // SAVED SERVICE ADDRESSES (STANDARD & ALL MEMBER TIERS)
+    // ========================================================
+    function getLocalSavedAddressesKey(userId) {
+      return `kw_saved_addresses_${userId}`;
+    }
+
+    function loadClientSavedAddresses(user) {
+      if (!user) return;
+      const metaList = Array.isArray(user.user_metadata?.saved_addresses)
+        ? user.user_metadata.saved_addresses
+        : [];
+      let localList = [];
+      try {
+        localList = JSON.parse(localStorage.getItem(getLocalSavedAddressesKey(user.id)) || '[]');
+      } catch (_) {}
+
+      const merged = [];
+      const seen = new Set();
+      [...metaList, ...localList].forEach(addr => {
+        const clean = String(addr || '').trim();
+        const key = clean.toLowerCase();
+        if (clean && !seen.has(key)) {
+          seen.add(key);
+          merged.push(clean);
+        }
+      });
+
+      savedAddresses = merged.slice(0, MAX_SAVED_ADDRESSES);
+      localStorage.setItem(getLocalSavedAddressesKey(user.id), JSON.stringify(savedAddresses));
+      renderSavedAddressesBar();
+
+      const addrInput = document.getElementById('serviceAddress');
+      if (addrInput && !addrInput.value.trim() && savedAddresses.length > 0) {
+        addrInput.value = savedAddresses[0];
+        updateServiceAreaIndicator(savedAddresses[0]);
+      }
+    }
+
+    async function persistSavedAddresses() {
+      if (!currentUser) return;
+      savedAddresses = savedAddresses.slice(0, MAX_SAVED_ADDRESSES);
+      localStorage.setItem(getLocalSavedAddressesKey(currentUser.id), JSON.stringify(savedAddresses));
+      renderSavedAddressesBar();
+
+      try {
+        await supabaseClient.auth.updateUser({
+          data: {
+            ...(currentUser.user_metadata || {}),
+            saved_addresses: savedAddresses
+          }
+        });
+      } catch (_) {}
+    }
+
+    async function saveAddressToAccount(rawAddress, isSilent) {
+      if (!currentUser) return;
+      const clean = String(rawAddress || '').trim();
+      if (!clean || clean === 'Service Address Provided via Mobile Unit') {
+        if (!isSilent) alert('Please enter a valid street address first.');
+        return;
+      }
+
+      const filtered = savedAddresses.filter(a => a.toLowerCase() !== clean.toLowerCase());
+      savedAddresses = [clean, ...filtered].slice(0, MAX_SAVED_ADDRESSES);
+      await persistSavedAddresses();
+
+      if (!isSilent) {
+        const btn = document.getElementById('saveCurrentAddressBtn');
+        if (btn) {
+          btn.innerHTML = '<span>✓ Saved</span>';
+          setTimeout(() => {
+            btn.innerHTML = '<span>+ Save Address</span>';
+          }, 1800);
+        }
+      }
+    }
+
+    function saveCurrentTypedAddress() {
+      const addrInput = document.getElementById('serviceAddress');
+      if (!addrInput) return;
+      saveAddressToAccount(addrInput.value, false);
+    }
+
+    function applySavedAddress(index) {
+      const addr = savedAddresses[index];
+      const addrInput = document.getElementById('serviceAddress');
+      if (addr && addrInput) {
+        addrInput.value = addr;
+        renderSavedAddressesBar();
+        updateServiceAreaIndicator(addr);
+      }
+    }
+
+    async function removeSavedAddress(index, event) {
+      if (event) event.stopPropagation();
+      savedAddresses.splice(index, 1);
+      await persistSavedAddresses();
+    }
+
+    function renderSavedAddressesBar() {
+      const bar = document.getElementById('savedAddressesBar');
+      const addrInput = document.getElementById('serviceAddress');
+      if (!bar) return;
+
+      if (!currentUser || savedAddresses.length === 0) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+
+      const currentTyped = (addrInput ? addrInput.value.trim().toLowerCase() : '');
+      bar.classList.remove('hidden');
+      bar.innerHTML = savedAddresses.map((addr, idx) => {
+        const isActive = addr.toLowerCase() === currentTyped;
+        const shortLabel = addr.length > 34 ? addr.slice(0, 34) + '…' : addr;
+        return `
+          <div onclick="applySavedAddress(${idx})" title="${escapeHtml(addr)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition ${isActive ? 'bg-[#C59B27]/15 border-[#C59B27] text-[#C59B27]' : 'bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-600'}">
+            <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span class="truncate max-w-[190px]">${escapeHtml(shortLabel)}</span>
+            <button type="button" onclick="removeSavedAddress(${idx}, event)" title="Remove saved address" class="text-zinc-500 hover:text-red-400 pl-0.5 font-black">&times;</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function escapeHtml(str) {
@@ -2079,37 +2424,62 @@
       }
     });
 
-    // LocationIQ Address Autocomplete
+    // ========================================================
+    // GEOAPIFY US ADDRESS AUTOCOMPLETE (FLORIDA-BIASED)
+    // ========================================================
     const addressInput = document.getElementById('serviceAddress');
     const addressSuggestions = document.getElementById('addressSuggestions');
     let debounceTimer;
+    let activeAddressController = null;
     let selectedIndex = -1;
 
     if (addressInput && addressSuggestions) {
       addressInput.addEventListener('input', (e) => {
+        renderSavedAddressesBar();
         clearTimeout(debounceTimer);
         const query = e.target.value.trim();
 
         if (query.length < 3) {
           addressSuggestions.classList.add('hidden');
           addressSuggestions.innerHTML = '';
+          updateServiceAreaIndicator(query);
           return;
         }
 
         debounceTimer = setTimeout(async () => {
+          if (activeAddressController) activeAddressController.abort();
+          activeAddressController = new AbortController();
+
           try {
-            const url = `https://api.locationiq.com/v1/autocomplete?key=${LOCATIONIQ_API_KEY}&q=${encodeURIComponent(query)}&limit=5&countrycodes=us`;
-            const res = await fetch(url);
+            const params = new URLSearchParams({
+              text: query,
+              filter: 'countrycode:us',
+              bias: 'proximity:-82.6403,27.7676',
+              limit: '5',
+              format: 'json',
+              apiKey: GEOAPIFY_API_KEY
+            });
+
+            const res = await fetch(
+              `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`,
+              { signal: activeAddressController.signal }
+            );
+
             if (!res.ok) {
               addressSuggestions.classList.add('hidden');
               return;
             }
+
             const data = await res.json();
+            const results = Array.isArray(data.results) ? data.results : [];
             addressSuggestions.innerHTML = '';
             selectedIndex = -1;
 
-            if (Array.isArray(data) && data.length > 0) {
-              data.forEach((item) => {
+            if (results.length > 0) {
+              results.forEach((item) => {
+                const formattedAddress = item.formatted || '';
+                if (!formattedAddress) return;
+
                 const li = document.createElement('li');
                 li.className = 'p-2.5 text-xs text-zinc-300 hover:bg-zinc-900 hover:text-[#C59B27] cursor-pointer transition flex items-center gap-2';
                 li.innerHTML = `
@@ -2117,23 +2487,36 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                   </svg>
-                  <span class="truncate">${item.display_name}</span>
+                  <span class="truncate">${escapeHtml(formattedAddress)}</span>
                 `;
                 li.addEventListener('click', () => {
-                  addressInput.value = item.display_name;
+                  addressInput.value = formattedAddress;
                   addressSuggestions.classList.add('hidden');
                   addressSuggestions.innerHTML = '';
+                  renderSavedAddressesBar();
+                  updateServiceAreaIndicator(formattedAddress, item.city, item.state_code);
                 });
                 addressSuggestions.appendChild(li);
               });
               addressSuggestions.classList.remove('hidden');
             } else {
               addressSuggestions.classList.add('hidden');
+              updateServiceAreaIndicator(query);
             }
           } catch (err) {
-            addressSuggestions.classList.add('hidden');
+            if (err.name !== 'AbortError') {
+              addressSuggestions.classList.add('hidden');
+            }
           }
         }, 300);
+      });
+
+      addressInput.addEventListener('blur', () => {
+        setTimeout(() => {
+          if (addressInput.value.trim()) {
+            updateServiceAreaIndicator(addressInput.value);
+          }
+        }, 180);
       });
 
       addressInput.addEventListener('keydown', (e) => {
@@ -2329,10 +2712,40 @@
     calculateTotalPrice();
 
     // ========================================================
-    // REVAMPED CALENDAR & ARRIVAL WINDOW CONTROLLER
+    // REVAMPED CALENDAR & TIME-AWARE ARRIVAL WINDOW CONTROLLER
     // ========================================================
     const timeSlotBtns = document.querySelectorAll('.time-slot-btn');
     const step1NextBtn = document.getElementById('step1NextBtn');
+
+    function getLocalTodayYYYYMMDD() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function isTimeSlotPassedForDate(dateStr, endHourFloat) {
+      if (!dateStr) return false;
+      const todayStr = getLocalTodayYYYYMMDD();
+      if (dateStr < todayStr) return true;
+      if (dateStr > todayStr) return false;
+
+      const now = new Date();
+      const currentHourFloat = now.getHours() + (now.getMinutes() / 60);
+      return currentHourFloat >= endHourFloat;
+    }
+
+    function hasAnyAvailableSlotOnDate(dateStr, monthBookings) {
+      const bookedSlots = monthBookings
+        .filter(b => b.service_date === dateStr)
+        .map(b => b.time_slot);
+
+      return Array.from(timeSlotBtns).some(btn => {
+        const slotValue = btn.getAttribute('data-time');
+        const endHour = parseFloat(btn.getAttribute('data-end-hour') || '24');
+        if (isTimeSlotPassedForDate(dateStr, endHour)) return false;
+        const countForSlot = bookedSlots.filter(s => s === slotValue).length;
+        return countForSlot < TIME_SLOT_MAX;
+      });
+    }
 
     function updateStep1ScheduleSummary() {
       const summaryEl = document.getElementById('selectedDateDisplay');
@@ -2374,23 +2787,9 @@
       btn.addEventListener('click', () => {
         if (btn.disabled || !selectedDateStr) return;
 
-        timeSlotBtns.forEach(b => {
-          if (!b.disabled) {
-            b.classList.remove('bg-red-600', 'text-white', 'border-red-600', 'shadow-lg', 'shadow-red-950/50');
-            b.classList.add('bg-zinc-950', 'text-zinc-300', 'border-zinc-800');
-            const sub = b.querySelector('.slot-subtext');
-            if (sub) sub.className = 'slot-subtext text-[10px] text-zinc-500';
-          }
-        });
-
-        btn.classList.remove('bg-zinc-950', 'text-zinc-300', 'border-zinc-800');
-        btn.classList.add('bg-red-600', 'text-white', 'border-red-600', 'shadow-lg', 'shadow-red-950/50');
-        const activeSub = btn.querySelector('.slot-subtext');
-        if (activeSub) activeSub.className = 'slot-subtext text-[10px] text-red-100 font-semibold';
-
         selectedTimeSlotStr = btn.getAttribute('data-time');
         document.getElementById('selectedTimeSlotValue').value = selectedTimeSlotStr;
-        updateStep1ScheduleSummary();
+        updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
 
         if (window.innerWidth >= 1024) {
           const authEmailInput = document.getElementById('authEmail');
@@ -2421,10 +2820,18 @@
     function updateTimeSlotAvailability(dateStr, monthBookings) {
       const slotGrid = document.getElementById('timeSlotGrid');
       const dateBadge = document.getElementById('step1DateBadge');
+      const liveClockHint = document.getElementById('liveClockHint');
+      const isToday = dateStr === getLocalTodayYYYYMMDD();
 
       slotGrid.classList.remove('opacity-45', 'pointer-events-none');
-      dateBadge.textContent = formattedDisplayDateStr;
-      dateBadge.className = 'text-xs font-bold text-[#C59B27]';
+      dateBadge.textContent = isToday ? `Today • ${formattedDisplayDateStr}` : formattedDisplayDateStr;
+      dateBadge.className = 'px-2 py-1 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/40 text-[10px] sm:text-[11px] font-bold text-[#C59B27] flex-shrink-0';
+
+      if (liveClockHint) {
+        liveClockHint.textContent = isToday
+          ? 'Passed windows today are locked automatically'
+          : '3-hour mobile unit dispatch window';
+      }
 
       const bookedSlots = monthBookings
         .filter(b => b.service_date === dateStr)
@@ -2432,17 +2839,45 @@
 
       timeSlotBtns.forEach(btn => {
         const slotValue = btn.getAttribute('data-time');
+        const endHour = parseFloat(btn.getAttribute('data-end-hour') || '24');
+        const isPassed = isTimeSlotPassedForDate(dateStr, endHour);
         const countForSlot = bookedSlots.filter(s => s === slotValue).length;
         const remaining = Math.max(0, TIME_SLOT_MAX - countForSlot);
-        const badgeEl = btn.querySelector('.slot-badge');
 
-        if (remaining === 0) {
+        const badgeEl = btn.querySelector('.slot-badge');
+        const titleEl = btn.querySelector('.slot-title');
+        const subEl = btn.querySelector('.slot-subtext');
+        const dotEl = btn.querySelector('.slot-dot');
+
+        if (isPassed) {
           btn.disabled = true;
-          btn.classList.add('opacity-35', 'cursor-not-allowed', 'line-through', 'bg-zinc-950');
-          btn.classList.remove('hover:bg-zinc-900', 'text-zinc-300', 'bg-red-600', 'text-white');
+          btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-600 p-3 rounded-xl border border-zinc-900 text-left flex items-center justify-between gap-2.5 opacity-50 cursor-not-allowed';
+          if (titleEl) titleEl.className = 'slot-title block text-xs font-bold tracking-tight truncate line-through text-zinc-600';
+          if (subEl) {
+            subEl.textContent = 'Window ended for today';
+            subEl.className = 'slot-subtext text-[10px] text-zinc-600 block';
+          }
+          if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-zinc-700 flex-shrink-0';
+          if (badgeEl) {
+            badgeEl.textContent = 'Passed';
+            badgeEl.className = 'slot-badge px-2 py-0.5 rounded-md text-[10px] font-bold bg-black border border-zinc-800 text-zinc-600 flex-shrink-0';
+          }
+          if (selectedTimeSlotStr === slotValue) {
+            selectedTimeSlotStr = '';
+            document.getElementById('selectedTimeSlotValue').value = '';
+          }
+        } else if (remaining === 0) {
+          btn.disabled = true;
+          btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-600 p-3 rounded-xl border border-zinc-900 text-left flex items-center justify-between gap-2.5 opacity-50 cursor-not-allowed';
+          if (titleEl) titleEl.className = 'slot-title block text-xs font-bold tracking-tight truncate line-through text-zinc-600';
+          if (subEl) {
+            subEl.textContent = 'All crews booked';
+            subEl.className = 'slot-subtext text-[10px] text-zinc-600 block';
+          }
+          if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-red-900 flex-shrink-0';
           if (badgeEl) {
             badgeEl.textContent = 'Full';
-            badgeEl.className = 'slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-zinc-800 text-zinc-500';
+            badgeEl.className = 'slot-badge px-2 py-0.5 rounded-md text-[10px] font-bold bg-black border border-zinc-800 text-zinc-500 flex-shrink-0';
           }
           if (selectedTimeSlotStr === slotValue) {
             selectedTimeSlotStr = '';
@@ -2450,23 +2885,45 @@
           }
         } else {
           btn.disabled = false;
-          btn.classList.remove('opacity-35', 'cursor-not-allowed', 'line-through');
-          if (badgeEl) {
-            badgeEl.textContent = remaining === 1 ? '1 left' : `${remaining} open`;
-            badgeEl.className = remaining <= 2
-              ? 'slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-[#C59B27]/50 text-[#C59B27]'
-              : 'slot-badge px-2 py-0.5 rounded text-[10px] font-bold bg-black border border-emerald-500/40 text-emerald-400';
-          }
-          if (selectedTimeSlotStr === slotValue) {
-            btn.classList.add('bg-red-600', 'text-white', 'border-red-600');
+          const isSelected = selectedTimeSlotStr === slotValue;
+
+          if (isSelected) {
+            btn.className = 'time-slot-btn bg-red-600 text-white p-3 rounded-xl border border-red-500 text-left transition flex items-center justify-between gap-2.5 shadow-lg shadow-red-950/50';
+            if (titleEl) titleEl.className = 'slot-title block text-xs font-extrabold tracking-tight truncate text-white';
+            if (subEl) {
+              subEl.textContent = 'Selected arrival window';
+              subEl.className = 'slot-subtext text-[10px] text-red-100 font-semibold block';
+            }
+            if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0';
+            if (badgeEl) {
+              badgeEl.textContent = 'Selected';
+              badgeEl.className = 'slot-badge px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black/30 border border-white/30 text-white flex-shrink-0';
+            }
           } else {
-            btn.classList.add('bg-zinc-950', 'text-zinc-300');
+            btn.className = 'time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 p-3 rounded-xl border border-zinc-800 text-left transition flex items-center justify-between gap-2.5';
+            if (titleEl) titleEl.className = 'slot-title block text-xs font-extrabold tracking-tight truncate text-white';
+            if (subEl) {
+              subEl.textContent = 'Available window';
+              subEl.className = 'slot-subtext text-[10px] text-zinc-400 block';
+            }
+            if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0';
+            if (badgeEl) {
+              badgeEl.textContent = 'Open';
+              badgeEl.className = 'slot-badge px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black border border-emerald-500/40 text-emerald-400 flex-shrink-0';
+            }
           }
         }
       });
 
       updateStep1ScheduleSummary();
     }
+
+    // Auto-refresh time slot locks every 30 seconds if client leaves page open on Today
+    setInterval(() => {
+      if (selectedDateStr && selectedDateStr === getLocalTodayYYYYMMDD()) {
+        updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
+      }
+    }, 30000);
 
     let currentDate = new Date();
 
@@ -2491,7 +2948,7 @@
         const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const ordersCount = currentMonthBookings.filter(b => b.service_date === dateStr).length;
 
-        if (ordersCount < DAILY_MAX_LIMIT) {
+        if (ordersCount < DAILY_MAX_LIMIT && hasAnyAvailableSlotOnDate(dateStr, currentMonthBookings)) {
           selectedDateStr = dateStr;
           document.getElementById('serviceDate').value = selectedDateStr;
           formattedDisplayDateStr = `${String(m + 1).padStart(2, '0')}/${String(d).padStart(2, '0')}/${y}`;
@@ -2512,7 +2969,7 @@
 
       const firstDayIndex = new Date(year, month, 1).getDay();
       const totalDays = new Date(year, month + 1, 0).getDate();
-      const todayStr = new Date().toISOString().split('T')[0];
+      const todayStr = getLocalTodayYYYYMMDD();
 
       const grid = document.getElementById('calendarDaysGrid');
       grid.innerHTML = '';
@@ -2533,6 +2990,7 @@
         const dayOfWeek = dateObj.getDay();
         const totalOrdersOnDate = currentMonthBookings.filter(b => b.service_date === dateStr).length;
         const spotsLeft = Math.max(0, DAILY_MAX_LIMIT - totalOrdersOnDate);
+        const hasOpenWindowToday = dateStr !== todayStr || hasAnyAvailableSlotOnDate(dateStr, currentMonthBookings);
 
         dayBtn.className = "calendar-day-btn h-10 sm:h-11 md:h-12 rounded-xl flex flex-col items-center justify-center font-bold border relative ";
 
@@ -2545,11 +3003,11 @@
           dayBtn.className += "text-zinc-700 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
           dayBtn.title = 'Closed on Sundays';
           dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-zinc-700 leading-none mt-0.5">Off</span>`;
-        } else if (spotsLeft === 0) {
+        } else if (spotsLeft === 0 || !hasOpenWindowToday) {
           dayBtn.disabled = true;
           dayBtn.className += "text-zinc-600 cursor-not-allowed bg-zinc-950/70 border-zinc-900";
-          dayBtn.title = 'Fully Booked (4/4)';
-          dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-red-500/70 leading-none mt-0.5">Full</span>`;
+          dayBtn.title = !hasOpenWindowToday ? 'All windows for today have passed' : 'Fully Booked';
+          dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-red-500/70 leading-none mt-0.5">${!hasOpenWindowToday ? 'Done' : 'Full'}</span>`;
         } else {
           const isSelected = dateStr === selectedDateStr;
           const isToday = dateStr === todayStr;
@@ -2559,7 +3017,7 @@
             dayBtn.className += "bg-red-600 text-white font-black shadow-lg shadow-red-950/70 border-red-500 scale-[1.03]";
             dayBtn.innerHTML = `
               <span class="text-xs sm:text-sm leading-none">${day}</span>
-              <span class="text-[8px] font-bold uppercase tracking-tight text-red-100 leading-none mt-0.5">${spotsLeft} left</span>
+              <span class="text-[8px] font-bold uppercase tracking-tight text-red-100 leading-none mt-0.5">Open</span>
             `;
           } else {
             dayBtn.className += `text-zinc-100 bg-zinc-950 hover:bg-zinc-900 hover:text-[#C59B27] hover:border-[#C59B27]/60 ${isToday ? 'border-[#C59B27]/70' : 'border-zinc-800/90'}`;
@@ -2754,7 +3212,7 @@
         return;
       }
 
-      submitBtn.textContent = isSub ? 'Setting Up Monthly Subscription...' : 'Processing Add-Ons Payment...';
+      submitBtn.textContent = 'Processing Payment...';
       if (cardErrors) cardErrors.textContent = '';
 
       try {
@@ -2868,6 +3326,8 @@
         submitBtn.textContent = 'Retry Confirmation';
         return;
       }
+
+      await saveAddressToAccount(serviceAddress, true);
 
       if (currentUser) {
         await loadMemberVipAndLoyalty(currentUser);
