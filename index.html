@@ -48,7 +48,7 @@
             --kw-light-gray: #E5E5E5;
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-serif: 'Playfair Display', Georgia, serif;
-            --header-height: 82px;
+            --header-height: 94px;
         }
 
         /* --- GLOBAL RESET --- */
@@ -178,7 +178,20 @@
             width: 100%;
             position: relative;
         }
-        .logo-img { height: 46px; width: auto; }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .logo-img {
+            height: 64px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.25s ease;
+        }
+        .logo-img:hover {
+            transform: scale(1.03);
+        }
 
         nav ul { display: flex; gap: 22px; align-items: center; }
         nav a {
@@ -851,11 +864,9 @@
 
         /* --- FOOTER --- */
         footer { background: var(--kw-black); padding: 55px 0 40px 0; text-align: center; border-top: 1px solid rgba(197, 155, 39, 0.22); }
-        footer .footer-logo { height: 46px; opacity: 0.82; margin-bottom: 16px; }
+        footer .footer-logo { height: 54px; opacity: 0.88; margin-bottom: 16px; }
         footer p { color: #555; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
-        footer .footer-address { color: #777; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
-        footer .footer-email { color: var(--kw-gray); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
-        footer .footer-email a:hover { color: var(--kw-gold); text-decoration: underline; }
+        footer .footer-address { color: #777; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
         .footer-policy-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
         .footer-policy-btn { background: #0e0e0e; border: 1px solid #262626; color: var(--kw-light-gray); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 8px 18px; border-radius: 6px; cursor: pointer; transition: all 0.25s ease; }
         .footer-policy-btn:hover { border-color: var(--kw-gold); color: var(--kw-white); background: rgba(197, 155, 39, 0.12); }
@@ -893,11 +904,11 @@
         }
 
         @media (max-width: 768px) {
-            :root { --header-height: 66px; }
+            :root { --header-height: 76px; }
             body { padding-bottom: 66px; }
 
             .menu-toggle { display: flex; }
-            .logo-img { height: 38px; }
+            .logo-img { height: 50px; }
 
             nav ul {
                 display: none;
@@ -1261,7 +1272,6 @@
             </div>
             <div class="modal-footer">
                 <a href="tel:2398986008" class="btn btn-red" style="width:100%;">Book Us</a>
-                <p style="margin-top:15px; font-size:0.9rem; color:var(--kw-gray);">Want recurring cleanings? <a href="#membership" onclick="closeModal()" style="color:var(--kw-gold); text-decoration:underline;">View VIP Plans</a></p>
             </div>
         </div>
     </div>
@@ -2223,7 +2233,6 @@
             <img src="https://i.imgur.com/SMtB4Ug.png?maxwidth=10000&fidelity=high" alt="KW Logo" class="footer-logo">
             <p>&copy; 2024 KW COMMERCIAL FLEET WASHING & MOBILE DETAILING LLC</p>
             <div class="footer-address">7901 4th St N St 300 &bull; St Petersburg, FL 33702</div>
-            <div class="footer-email"><a href="mailto:kwfleetcare@gmail.com">kwfleetcare@gmail.com</a></div>
             <div class="footer-policy-links">
                 <button type="button" class="footer-policy-btn" onclick="openPoliciesModal()">Official Service Policies &amp; Customer Terms</button>
                 <button type="button" class="footer-policy-btn" onclick="openPoliciesModal()">48-Hour Rain Protection Guarantee</button>
