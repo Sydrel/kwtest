@@ -864,7 +864,7 @@
 
         /* --- FOOTER --- */
         footer { background: var(--kw-black); padding: 55px 0 40px 0; text-align: center; border-top: 1px solid rgba(197, 155, 39, 0.22); }
-        footer .footer-logo { height: 54px; opacity: 0.88; margin-bottom: 16px; }
+        footer .footer-logo { height: 64px; opacity: 0.92; margin: 0 auto 16px auto; display: block; }
         footer p { color: #555; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
         footer .footer-address { color: #777; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
         .footer-policy-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -1272,6 +1272,9 @@
             </div>
             <div class="modal-footer">
                 <a href="tel:2398986008" class="btn btn-red" style="width:100%;">Book Us</a>
+                <p id="modalVipPrompt" style="display: none; margin-top: 14px; font-size: 0.85rem; color: var(--kw-gray);">
+                    Want recurring cleanings? <a href="#membership" onclick="closeModal()" class="text-gold font-semibold" style="text-decoration: underline;">View VIP Plans</a>
+                </p>
             </div>
         </div>
     </div>
@@ -2230,7 +2233,7 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <img src="https://i.imgur.com/SMtB4Ug.png?maxwidth=10000&fidelity=high" alt="KW Logo" class="footer-logo">
+            <img src="https://i.imgur.com/nwFSbwf.png?maxwidth=10000&fidelity=high" alt="KW Commercial LLC Logo" class="footer-logo">
             <p>&copy; 2024 KW COMMERCIAL FLEET WASHING & MOBILE DETAILING LLC</p>
             <div class="footer-address">7901 4th St N St 300 &bull; St Petersburg, FL 33702</div>
             <div class="footer-policy-links">
@@ -2383,9 +2386,14 @@
         const modalPriceList = document.getElementById('modalPriceList');
         const modalImageWrap = document.getElementById('modalImageWrap');
         const modalImage = document.getElementById('modalImage');
+        const modalVipPrompt = document.getElementById('modalVipPrompt');
 
         function openModal(title, items, imageUrl) {
             modalTitle.innerText = title;
+
+            if (modalVipPrompt) {
+                modalVipPrompt.style.display = (title === 'Cars & Standard Vehicles') ? 'block' : 'none';
+            }
 
             if (imageUrl) {
                 modalImage.src = imageUrl;
