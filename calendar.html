@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book luxury mobile fleet washing and commercial auto detailing online with KW Commercial Fleet Washing & Mobile Detailing LLC.">
   <title>KW Commercial Fleet Washing & Mobile Detailing LLC - Book & Pay</title>
 
-  <!-- Parallel Preconnect Hints for Faster Mobile First Paint -->
+  <!-- Parallel Preconnect Hints (Max 3 Critical Origins for Mobile First Paint) -->
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://js.stripe.com" crossorigin>
   <link rel="preconnect" href="https://rqvxkvbkgrplhrsvibve.supabase.co" crossorigin>
   <link rel="preconnect" href="https://i.imgur.com" crossorigin>
 
@@ -25,8 +24,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Supabase JS Client Library -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <!-- Stripe JS Library (Deferred so it never blocks initial paint) -->
-  <script src="https://js.stripe.com/v3/" defer></script>
 
   <style>
     ::-webkit-scrollbar {
@@ -113,7 +110,7 @@
   <!-- Services Alert Notification Popup Modal -->
   <div id="servicesAlertModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-300">
     <div class="animate-modal-pop bg-zinc-950 border border-[#C59B27]/60 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative">
-      <button type="button" onclick="closeServicesAlert()" class="absolute top-4 right-4 text-zinc-400 hover:text-[#C59B27] text-lg font-bold transition">
+      <button type="button" onclick="closeServicesAlert()" aria-label="Close alert" class="absolute top-4 right-4 text-zinc-400 hover:text-[#C59B27] text-lg font-bold transition">
         &times;
       </button>
 
@@ -157,7 +154,7 @@
           </h3>
           <p class="text-[11px] text-zinc-400 mt-0.5">Save up to <strong class="text-[#C59B27]">4 vehicles</strong> with custom care preferences and select the vehicle for this appointment.</p>
         </div>
-        <button type="button" onclick="closeVehicleProfileModal()" class="text-zinc-400 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
+        <button type="button" onclick="closeVehicleProfileModal()" aria-label="Close garage modal" class="text-zinc-400 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
           &times;
         </button>
       </div>
@@ -260,7 +257,7 @@
           </div>
           <h3 class="text-base sm:text-lg font-bold text-white">Live Order View <span id="ovOrderNumber" class="text-zinc-400 text-xs font-mono"></span></h3>
         </div>
-        <button type="button" onclick="closeLiveOrderModal()" class="text-zinc-400 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
+        <button type="button" onclick="closeLiveOrderModal()" aria-label="Close live order modal" class="text-zinc-400 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
           &times;
         </button>
       </div>
@@ -287,7 +284,7 @@
         <div class="p-3.5 bg-black border border-zinc-800 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
             <p class="text-[11px] uppercase tracking-wider font-bold text-zinc-400">Service Duration Tracker</p>
-            <p id="ovTimerSubtext" class="text-xs text-zinc-500 mt-0.5">Timer starts automatically once our crew begins detailing.</p>
+            <p id="ovTimerSubtext" class="text-xs text-zinc-400 mt-0.5">Timer starts automatically once our crew begins detailing.</p>
           </div>
           <div id="ovTimerDisplay" class="text-2xl sm:text-3xl font-mono font-black text-[#C59B27] tracking-wider">
             00:00:00
@@ -363,10 +360,10 @@
       <img src="https://i.imgur.com/9Q025WO.png" width="180" height="52" fetchpriority="high" alt="KW Commercial Fleet Washing & Mobile Detailing LLC Logo" class="h-11 sm:h-13 w-auto flex-shrink-0 object-contain filter drop-shadow-[0_0_12px_rgba(197,155,39,0.28)]">
       <div>
         <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-white tracking-wide uppercase leading-tight">
-          KW COMMERCIAL FLEET WASHING <span class="text-red-600">&amp;</span> <span class="text-[#C59B27]">MOBILE DETAILING LLC</span>
+          KW COMMERCIAL FLEET WASHING <span class="text-red-500">&amp;</span> <span class="text-[#C59B27]">MOBILE DETAILING LLC</span>
         </h1>
-        <p class="text-[10px] sm:text-xs text-zinc-400 mt-0.5 leading-tight">
-          Mobile Luxury Detailing Direct to Your Door <span class="text-[#8A6814] mx-1">|</span> <span class="text-[#C59B27] font-semibold">Mon–Sat: 5:00 AM – 6:00 PM</span>
+        <p class="text-[10px] sm:text-xs text-zinc-300 mt-0.5 leading-tight">
+          Mobile Luxury Detailing Direct to Your Door <span class="text-[#C59B27] mx-1">|</span> <span class="text-[#C59B27] font-semibold">Mon–Sat: 5:00 AM – 6:00 PM</span>
         </p>
       </div>
     </div>
@@ -380,7 +377,7 @@
         </span>
         <div class="text-left min-w-0">
           <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider leading-none">Live Scheduling</p>
-          <p id="bannerMemberStatus" class="text-[10px] text-zinc-400 mt-0.5 truncate max-w-[130px] sm:max-w-[190px]">
+          <p id="bannerMemberStatus" class="text-[10px] text-zinc-300 mt-0.5 truncate max-w-[130px] sm:max-w-[190px]">
             VIP garage &amp; booking
           </p>
         </div>
@@ -388,12 +385,12 @@
 
       <!-- Side-by-Side Live View Order + Promos Buttons -->
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" onclick="handleHeaderLiveOrderClick()" class="inline-flex items-center gap-1 bg-red-600/15 hover:bg-red-600/25 text-red-400 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-red-600/50 transition">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+        <button type="button" onclick="handleHeaderLiveOrderClick()" class="inline-flex items-center gap-1 bg-red-600/20 hover:bg-red-600/30 text-red-300 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-red-500/60 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
           <span id="headerLiveOrderBtnText">Live Order</span>
         </button>
 
-        <button type="button" onclick="openServicesAlert()" class="bg-[#C59B27]/15 hover:bg-[#C59B27]/25 text-[#C59B27] px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#C59B27]/40 transition">
+        <button type="button" onclick="openServicesAlert()" class="bg-[#C59B27]/15 hover:bg-[#C59B27]/25 text-[#C59B27] px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#C59B27]/50 transition">
           Promos
         </button>
       </div>
@@ -410,7 +407,7 @@
           <span>1. Date &amp; Time</span>
         </button>
 
-        <button type="button" id="stepIndicator2" onclick="if(selectedDateStr && selectedTimeSlotStr) goToStep(2)" class="py-1.5 px-2.5 rounded-lg text-zinc-400 text-[11px] font-bold transition flex items-center justify-center gap-1.5 opacity-50 cursor-not-allowed">
+        <button type="button" id="stepIndicator2" onclick="if(selectedDateStr && selectedTimeSlotStr) goToStep(2)" class="py-1.5 px-2.5 rounded-lg text-zinc-400 text-[11px] font-bold transition flex items-center justify-center gap-1.5 opacity-60 cursor-not-allowed">
           <span>2. Plan &amp; Pay</span>
         </button>
       </div>
@@ -448,8 +445,8 @@
           </button>
 
           <div class="text-center">
-            <h3 id="monthYearDisplay" class="text-sm sm:text-base font-extrabold text-[#C59B27] tracking-wide"></h3>
-            <p class="text-[10px] text-zinc-500">Closed Sundays &bull; Limited daily appointments</p>
+            <h3 id="monthYearDisplay" class="text-sm sm:text-base font-extrabold text-[#C59B27] tracking-wide min-h-[20px]">Loading...</h3>
+            <p class="text-[10px] text-zinc-400">Closed Sundays &bull; Limited daily appointments</p>
           </div>
 
           <button type="button" id="nextMonth" class="bg-black hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#8A6814]/40 transition flex items-center gap-1">
@@ -471,16 +468,16 @@
               <span class="w-2 h-2 rounded-full bg-red-600"></span> Selected
             </span>
           </div>
-          <span class="text-[10px] text-zinc-500">Tap an open day</span>
+          <span class="text-[10px] text-zinc-400">Tap an open day</span>
         </div>
 
         <!-- Day-of-Week Headers -->
-        <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] sm:text-xs font-bold text-[#C59B27]/90 uppercase tracking-wider">
+        <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[10px] sm:text-xs font-bold text-[#C59B27] uppercase tracking-wider">
           <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
 
-        <!-- Interactive Calendar Days Grid -->
-        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center"></div>
+        <!-- Interactive Calendar Days Grid (Fixed Min-Height Prevents CLS Shift) -->
+        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center min-h-[260px] sm:min-h-[296px] md:min-h-[312px]"></div>
 
         <!-- Centered & Bold Arrival Time Window Selector -->
         <div id="inlineTimeSlotSection" class="pt-3 border-t border-zinc-900 space-y-2.5">
@@ -501,7 +498,7 @@
             </span>
           </div>
 
-          <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 opacity-45 pointer-events-none transition-opacity duration-300">
+          <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 opacity-55 pointer-events-none transition-opacity duration-300">
             <button type="button" data-time="05:00 AM - 08:00 AM" data-start-hour="5" data-end-hour="8" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
               <div class="flex items-center justify-center gap-2">
                 <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
@@ -541,7 +538,7 @@
           <div class="text-[11px] text-zinc-400 truncate">
             Schedule: <span id="selectedDateDisplay" class="text-[#C59B27] font-bold">None selected</span>
           </div>
-          <button type="button" id="step1NextBtn" onclick="goToStep(2)" disabled class="bg-red-600 hover:bg-red-700 disabled:bg-zinc-900 disabled:text-zinc-600 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-lg flex-shrink-0">
+          <button type="button" id="step1NextBtn" onclick="goToStep(2)" disabled class="bg-red-600 hover:bg-red-700 disabled:bg-zinc-900 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-lg flex-shrink-0">
             Next &rarr;
           </button>
         </div>
@@ -585,7 +582,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#C59B27]">Step 2</span>
-                  <span class="text-zinc-600">&bull;</span>
+                  <span class="text-zinc-400">&bull;</span>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Client Portal</span>
                 </div>
                 <h2 class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">Client Membership Access</h2>
@@ -628,11 +625,11 @@
               <div id="step2SignUpExtraFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 animate-fade-up">
                 <div>
                   <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Full Name *</label>
-                  <input type="text" id="authFullName" placeholder="John Doe" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                  <input type="text" id="authFullName" placeholder="John Doe" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C59B27] transition">
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Mobile Phone *</label>
-                  <input type="tel" id="authPhone" placeholder="(555) 123-4567" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                  <input type="tel" id="authPhone" placeholder="(555) 123-4567" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C59B27] transition">
                 </div>
               </div>
 
@@ -640,12 +637,12 @@
               <div>
                 <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Email Address *</label>
                 <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-500 pointer-events-none">
+                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-400 pointer-events-none">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                     </svg>
                   </span>
-                  <input type="email" id="authEmail" required placeholder="you@example.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                  <input type="email" id="authEmail" required placeholder="you@example.com" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C59B27] transition">
                 </div>
               </div>
 
@@ -658,12 +655,12 @@
                   </button>
                 </div>
                 <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-500 pointer-events-none">
+                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-400 pointer-events-none">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
                   </span>
-                  <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-14 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#C59B27] transition">
+                  <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-14 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C59B27] transition">
                   <button type="button" id="toggleAuthPwdBtn" onclick="toggleAuthPasswordVisibility()" class="absolute inset-y-0 right-2.5 flex items-center text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-[#C59B27] px-1.5">
                     Show
                   </button>
@@ -836,7 +833,7 @@
 
                 <div id="standardAddonsBody" class="hidden px-3.5 pb-3.5 pt-1 border-t border-zinc-900 space-y-2.5 text-xs text-zinc-300 max-h-56 overflow-y-auto">
                   <div>
-                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Headlight Restoration</p>
+                    <p class="text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1">Headlight Restoration</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
                         <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Headlight Restoration (Standard)" data-price="145" onchange="calculateTotalPrice()">
@@ -850,7 +847,7 @@
                   </div>
 
                   <div>
-                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Pet Hair Removal</p>
+                    <p class="text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1">Pet Hair Removal</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
                         <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Pet Hair Removal (Standard)" data-price="50" onchange="calculateTotalPrice()">
@@ -864,7 +861,7 @@
                   </div>
 
                   <div>
-                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Seat Shampoo / Extraction</p>
+                    <p class="text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1">Seat Shampoo / Extraction</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
                         <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Seat Shampoo (Standard)" data-price="100" onchange="calculateTotalPrice()">
@@ -878,7 +875,7 @@
                   </div>
 
                   <div>
-                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Engine Bay Cleaning</p>
+                    <p class="text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1">Engine Bay Cleaning</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
                         <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Engine Bay (Standard)" data-price="100" onchange="calculateTotalPrice()">
@@ -892,7 +889,7 @@
                   </div>
 
                   <div>
-                    <p class="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Excessive Soil Removal</p>
+                    <p class="text-[10px] font-bold text-red-400 uppercase tracking-wider mb-1">Excessive Soil Removal</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-red-600/50 transition">
                         <input type="checkbox" class="addon-checkbox standard-addon-cb accent-red-600" value="Excessive Soil (Moderate)" data-price="70" onchange="calculateTotalPrice()">
@@ -1013,13 +1010,13 @@
 
                 <div class="relative flex py-0.5 items-center">
                   <div class="flex-grow border-t border-zinc-800"></div>
-                  <span class="flex-shrink mx-3 text-[10px] text-zinc-500 font-bold uppercase tracking-wider">or debit / credit card</span>
+                  <span class="flex-shrink mx-3 text-[10px] text-zinc-400 font-bold uppercase tracking-wider">or debit / credit card</span>
                   <div class="flex-grow border-t border-zinc-800"></div>
                 </div>
 
                 <div>
                   <div id="card-element" class="p-3 bg-zinc-950 border border-zinc-800 rounded-xl text-white"></div>
-                  <div id="card-errors" class="text-xs text-red-500 mt-1.5 font-medium" role="alert"></div>
+                  <div id="card-errors" class="text-xs text-red-400 mt-1.5 font-medium" role="alert"></div>
                 </div>
               </div>
 
@@ -1046,7 +1043,7 @@
     </div>
 
     <!-- Container Footer -->
-    <footer class="mt-5 pt-3.5 border-t border-zinc-900/90 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-zinc-500">
+    <footer class="mt-5 pt-3.5 border-t border-zinc-900/90 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-zinc-400">
       <div class="flex items-center gap-2">
         <a id="footerChangelogLink" href="https://fearless-mulberry-c4d.notion.site/v1-0-0-Initial-Production-Release-42120cabc8b18096b686ca1ca4cd01c9?source=copy_link" target="_blank" rel="noopener noreferrer" title="View Release Notes & Changelog" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-black border border-emerald-500/30 text-emerald-400 hover:text-emerald-300 hover:border-emerald-400/60 font-mono font-semibold transition">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -1056,8 +1053,8 @@
 
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-2.5 gap-y-1 text-center">
         <span>Website Design &amp; Development by <strong class="text-[#C59B27] font-semibold">Nova Web Forge</strong></span>
-        <span class="hidden sm:inline text-zinc-700">&bull;</span>
-        <span>Address Verification Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-[#C59B27] underline decoration-zinc-700 hover:decoration-[#C59B27] underline-offset-2 transition">Geoapify</a></span>
+        <span class="hidden sm:inline text-zinc-500">&bull;</span>
+        <span>Address Verification Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-[#C59B27] underline decoration-zinc-600 hover:decoration-[#C59B27] underline-offset-2 transition">Geoapify</a></span>
       </div>
     </footer>
   </main>
@@ -1300,7 +1297,7 @@
                 ${veh.svg}
               </div>
               <span class="text-[11px] font-bold leading-tight">${veh.label}</span>
-              <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-500'}">$${price}</span>
+              <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-400'}">$${price}</span>
             </button>
           `;
         }).join('');
@@ -1600,147 +1597,169 @@
 
       const EXECUTIVE_MEMBERSHIP_MONTHLY = 50;
 
-      // Lazy-Initialized Stripe Instance (Prevents Slow 4G Initial Render Blocking)
+      // Lazy-Loaded & Lazy-Mounted Stripe SDK (Eliminates 298 KiB Unused JS on Initial Mobile Audit)
       let stripe = null;
       let elements = null;
       let card = null;
       let stripeElementsMounted = false;
+      let stripeScriptLoading = false;
       let isExpressCheckoutProcessing = false;
 
+      function loadStripeSdkIfNeeded(callback) {
+        if (typeof window.Stripe === 'function') {
+          callback();
+          return;
+        }
+        if (stripeScriptLoading) return;
+        stripeScriptLoading = true;
+
+        const script = document.createElement('script');
+        script.src = 'https://js.stripe.com/v3/';
+        script.async = true;
+        script.onload = () => {
+          stripeScriptLoading = false;
+          callback();
+        };
+        script.onerror = () => {
+          stripeScriptLoading = false;
+        };
+        document.head.appendChild(script);
+      }
+
       function initStripeElementsIfNeeded() {
-        if (stripeElementsMounted || typeof window.Stripe !== 'function') return;
-        stripeElementsMounted = true;
+        if (stripeElementsMounted) return;
+        loadStripeSdkIfNeeded(() => {
+          if (stripeElementsMounted || typeof window.Stripe !== 'function') return;
+          stripeElementsMounted = true;
 
-        stripe = window.Stripe(STRIPE_PUBLISHABLE_KEY);
-        elements = stripe.elements({ mode: 'payment', amount: 27000, currency: 'usd' });
+          stripe = window.Stripe(STRIPE_PUBLISHABLE_KEY);
+          elements = stripe.elements({ mode: 'payment', amount: 27000, currency: 'usd' });
 
-        const expressCheckoutElement = elements.create('expressCheckout', {
-          buttonHeight: 44,
-          buttonTheme: { applePay: 'white-outline', googlePay: 'black' },
-          wallets: { applePay: 'always', googlePay: 'always', link: 'never', amazonPay: 'never' }
-        });
-        expressCheckoutElement.mount('#express-checkout-element');
+          const expressCheckoutElement = elements.create('expressCheckout', {
+            buttonHeight: 44,
+            buttonTheme: { applePay: 'white-outline', googlePay: 'black' },
+            wallets: { applePay: 'always', googlePay: 'always', link: 'never', amazonPay: 'never' }
+          });
+          expressCheckoutElement.mount('#express-checkout-element');
 
-        expressCheckoutElement.on('confirm', async (event) => {
-          // Double-Submit Guard: Ignore duplicate confirm triggers while a mobile wallet charge is in flight
-          if (isExpressCheckoutProcessing) {
-            console.warn('[KW Checkout] Duplicate Express Checkout confirm ignored while processing.');
-            return;
-          }
+          expressCheckoutElement.on('confirm', async (event) => {
+            if (isExpressCheckoutProcessing) {
+              return;
+            }
 
-          if (!currentUser || isPortalStaffAccount(currentUser)) {
-            alert('Please sign in with a valid KW Client Account first.');
-            event.decline();
-            return;
-          }
-          if (!selectedDateStr || !selectedTimeSlotStr) {
-            alert('Please select your date and arrival window first.');
-            event.decline();
-            return;
-          }
-
-          const { finalAddonsTotal } = getAddonsBreakdown();
-          const isSub = bookingMode === 'subscription';
-
-          if (!isSub && finalAddonsTotal <= 0) {
-            alert('Please select at least one add-on service to book.');
-            event.decline();
-            return;
-          }
-
-          isExpressCheckoutProcessing = true;
-          if (submitBtn) submitBtn.disabled = true;
-
-          const planData = getActivePlanAndVehicleData();
-          const basePrice = isSub ? planData.basePrice : 0;
-          const membershipFeeToCharge = isSub ? EXECUTIVE_MEMBERSHIP_MONTHLY : 0;
-          const totalAmount = basePrice + membershipFeeToCharge + finalAddonsTotal;
-          const formattedAddOns = getFormattedAddOns();
-
-          const billingDetails = event.billingDetails || {};
-          const clientName = document.getElementById('clientName').value || billingDetails.name || 'Member';
-          const clientEmail = currentUser.email;
-          const clientPhone = document.getElementById('phone').value || billingDetails.phone || 'N/A';
-
-          let serviceAddress = document.getElementById('serviceAddress').value;
-          if (!serviceAddress && billingDetails.address) {
-            const addr = billingDetails.address;
-            serviceAddress = `${addr.line1 || ''} ${addr.city || ''}, ${addr.state || ''} ${addr.postal_code || ''}`.trim();
-          }
-          if (!serviceAddress) serviceAddress = 'Service Address Provided via Mobile Unit';
-
-          try {
-            const response = await fetch(EDGE_FUNCTION_URL, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-              },
-              body: JSON.stringify({
-                amount: basePrice * 100,
-                setupFee: membershipFeeToCharge * 100,
-                addonsAmount: finalAddonsTotal * 100,
-                addOns: formattedAddOns || '',
-                isSubscription: isSub,
-                packageName: isSub ? planData.fullPackageName : 'Existing Member Add-Ons Only',
-                clientName,
-                email: clientEmail,
-                phone: clientPhone
-              })
-            });
-
-            const resData = await response.json();
-            if (!response.ok || resData.error) throw new Error(resData.error || 'Payment initialization failed');
-
-            const { error, paymentIntent } = await stripe.confirmPayment({
-              elements,
-              clientSecret: resData.clientSecret,
-              confirmParams: { return_url: window.location.href },
-              redirect: 'if_required'
-            });
-
-            if (error) {
-              document.getElementById('card-errors').textContent = error.message;
+            if (!currentUser || isPortalStaffAccount(currentUser)) {
+              alert('Please sign in with a valid KW Client Account first.');
               event.decline();
-            } else if (paymentIntent && paymentIntent.status === 'succeeded') {
-              await saveBookingToSupabaseWithDetails({
-                clientName,
-                phone: clientPhone,
-                email: clientEmail,
-                serviceAddress,
-                amountPaid: totalAmount,
-                stripePaymentId: paymentIntent.id,
-                paymentStatus: isSub
-                  ? 'Active Subscription (Express Wallet Monthly Auto-Pay)'
-                  : 'Paid One-Time Add-Ons (Express Wallet)',
-                isSubscription: isSub
+              return;
+            }
+            if (!selectedDateStr || !selectedTimeSlotStr) {
+              alert('Please select your date and arrival window first.');
+              event.decline();
+              return;
+            }
+
+            const { finalAddonsTotal } = getAddonsBreakdown();
+            const isSub = bookingMode === 'subscription';
+
+            if (!isSub && finalAddonsTotal <= 0) {
+              alert('Please select at least one add-on service to book.');
+              event.decline();
+              return;
+            }
+
+            isExpressCheckoutProcessing = true;
+            if (submitBtn) submitBtn.disabled = true;
+
+            const planData = getActivePlanAndVehicleData();
+            const basePrice = isSub ? planData.basePrice : 0;
+            const membershipFeeToCharge = isSub ? EXECUTIVE_MEMBERSHIP_MONTHLY : 0;
+            const totalAmount = basePrice + membershipFeeToCharge + finalAddonsTotal;
+            const formattedAddOns = getFormattedAddOns();
+
+            const billingDetails = event.billingDetails || {};
+            const clientName = document.getElementById('clientName').value || billingDetails.name || 'Member';
+            const clientEmail = currentUser.email;
+            const clientPhone = document.getElementById('phone').value || billingDetails.phone || 'N/A';
+
+            let serviceAddress = document.getElementById('serviceAddress').value;
+            if (!serviceAddress && billingDetails.address) {
+              const addr = billingDetails.address;
+              serviceAddress = `${addr.line1 || ''} ${addr.city || ''}, ${addr.state || ''} ${addr.postal_code || ''}`.trim();
+            }
+            if (!serviceAddress) serviceAddress = 'Service Address Provided via Mobile Unit';
+
+            try {
+              const response = await fetch(EDGE_FUNCTION_URL, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                },
+                body: JSON.stringify({
+                  amount: basePrice * 100,
+                  setupFee: membershipFeeToCharge * 100,
+                  addonsAmount: finalAddonsTotal * 100,
+                  addOns: formattedAddOns || '',
+                  isSubscription: isSub,
+                  packageName: isSub ? planData.fullPackageName : 'Existing Member Add-Ons Only',
+                  clientName,
+                  email: clientEmail,
+                  phone: clientPhone
+                })
               });
 
-              event.complete('success');
+              const resData = await response.json();
+              if (!response.ok || resData.error) throw new Error(resData.error || 'Payment initialization failed');
+
+              const { error, paymentIntent } = await stripe.confirmPayment({
+                elements,
+                clientSecret: resData.clientSecret,
+                confirmParams: { return_url: window.location.href },
+                redirect: 'if_required'
+              });
+
+              if (error) {
+                document.getElementById('card-errors').textContent = error.message;
+                event.decline();
+              } else if (paymentIntent && paymentIntent.status === 'succeeded') {
+                await saveBookingToSupabaseWithDetails({
+                  clientName,
+                  phone: clientPhone,
+                  email: clientEmail,
+                  serviceAddress,
+                  amountPaid: totalAmount,
+                  stripePaymentId: paymentIntent.id,
+                  paymentStatus: isSub
+                    ? 'Active Subscription (Express Wallet Monthly Auto-Pay)'
+                    : 'Paid One-Time Add-Ons (Express Wallet)',
+                  isSubscription: isSub
+                });
+
+                event.complete('success');
+              }
+            } catch (err) {
+              document.getElementById('card-errors').textContent = err.message;
+              event.decline();
+            } finally {
+              isExpressCheckoutProcessing = false;
+              if (submitBtn) submitBtn.disabled = false;
             }
-          } catch (err) {
-            console.error('Express Checkout Error:', err);
-            document.getElementById('card-errors').textContent = err.message;
-            event.decline();
-          } finally {
-            isExpressCheckoutProcessing = false;
-            if (submitBtn) submitBtn.disabled = false;
-          }
-        });
+          });
 
-        card = elements.create('card', {
-          style: {
-            base: { color: '#ffffff', fontFamily: 'inherit', fontSize: '14px', '::placeholder': { color: '#71717a' } },
-            invalid: { color: '#ef4444', iconColor: '#ef4444' }
-          }
-        });
-        card.mount('#card-element');
+          card = elements.create('card', {
+            style: {
+              base: { color: '#ffffff', fontFamily: 'inherit', fontSize: '14px', '::placeholder': { color: '#a1a1aa' } },
+              invalid: { color: '#f87171', iconColor: '#f87171' }
+            }
+          });
+          card.mount('#card-element');
 
-        card.on('change', (event) => {
-          document.getElementById('card-errors').textContent = event.error ? event.error.message : '';
-        });
+          card.on('change', (event) => {
+            document.getElementById('card-errors').textContent = event.error ? event.error.message : '';
+          });
 
-        calculateTotalPrice();
+          calculateTotalPrice();
+        });
       }
 
       let currentStep = 1;
@@ -1832,7 +1851,7 @@
         const msgEl = document.getElementById('step2AuthMessage');
         msgEl.textContent = text;
         msgEl.className = isError
-          ? 'p-2.5 rounded-xl border border-red-600/50 bg-red-950/30 text-xs font-semibold text-red-400 leading-relaxed'
+          ? 'p-2.5 rounded-xl border border-red-600/50 bg-red-950/30 text-xs font-semibold text-red-300 leading-relaxed'
           : 'p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/30 text-xs font-semibold text-emerald-400 leading-relaxed';
         msgEl.classList.remove('hidden');
       }
@@ -1966,7 +1985,6 @@
         document.getElementById('step2AuthGate').classList.add('hidden');
         document.getElementById('bookingFormWrapper').classList.remove('hidden');
 
-        // Mount Stripe Express Checkout & Card Elements once checkout is unlocked
         initStripeElementsIfNeeded();
 
         document.getElementById('memberProfileName').textContent = displayName;
@@ -2112,7 +2130,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
               </svg>
               <span class="truncate max-w-[190px]">${escapeHtml(shortLabel)}</span>
-              <button type="button" onclick="removeSavedAddress(${idx}, event)" title="Remove saved address" class="text-zinc-500 hover:text-red-400 pl-0.5 font-black">&times;</button>
+              <button type="button" onclick="removeSavedAddress(${idx}, event)" title="Remove saved address" class="text-zinc-400 hover:text-red-400 pl-0.5 font-black">&times;</button>
             </div>
           `;
         }).join('');
@@ -2456,7 +2474,7 @@
 
         if (clientVehicles.length >= MAX_GARAGE_VEHICLES) {
           addBtn.disabled = true;
-          addBtn.className = 'bg-zinc-900 text-zinc-500 border border-zinc-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-not-allowed';
+          addBtn.className = 'bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-not-allowed';
           addBtn.textContent = 'Garage Full (4/4)';
         } else {
           addBtn.disabled = false;
@@ -2491,13 +2509,13 @@
                       <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${escapeHtml(metaLine)}</p>
                     </div>
                   </div>
-                  <button type="button" onclick="removeVehicleFromProfile('${v.id}', event)" title="Remove vehicle" class="text-zinc-500 hover:text-red-500 text-xs font-bold px-1">
+                  <button type="button" onclick="removeVehicleFromProfile('${v.id}', event)" title="Remove vehicle" class="text-zinc-400 hover:text-red-400 text-xs font-bold px-1">
                     &times;
                   </button>
                 </div>
                 ${v.care_notes ? `<p class="mt-2 pt-1.5 border-t border-zinc-900 text-[10px] text-[#C59B27] line-clamp-2">Care Note: ${escapeHtml(v.care_notes)}</p>` : ''}
                 <div class="mt-2 flex items-center justify-between">
-                  <span class="text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-[#C59B27]' : 'text-zinc-500'}">
+                  <span class="text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-[#C59B27]' : 'text-zinc-400'}">
                     ${isSelected ? '✓ Selected for Visit' : 'Tap to Select'}
                   </span>
                 </div>
@@ -2564,7 +2582,7 @@
           const isStep2Unlocked = Boolean(selectedDateStr && selectedTimeSlotStr);
           if (step === 1) {
             tab1.className = 'py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow';
-            tab2.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${isStep2Unlocked ? 'text-zinc-200 hover:text-white cursor-pointer' : 'text-zinc-500 opacity-50 cursor-not-allowed'}`;
+            tab2.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${isStep2Unlocked ? 'text-zinc-200 hover:text-white cursor-pointer' : 'text-zinc-400 opacity-60 cursor-not-allowed'}`;
           } else {
             tab1.className = 'py-1.5 px-2.5 rounded-lg text-zinc-300 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
             tab2.className = 'py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow';
@@ -2937,7 +2955,7 @@
             scheduleCard.classList.add('border-[#C59B27]', 'animate-gold-glow');
           }
           if (tab2 && currentStep === 1) {
-            tab2.classList.remove('opacity-50', 'cursor-not-allowed');
+            tab2.classList.remove('opacity-60', 'cursor-not-allowed');
             tab2.classList.add('text-zinc-200', 'cursor-pointer');
           }
         } else if (selectedDateStr) {
@@ -2986,7 +3004,6 @@
           .lte('service_date', endDate);
 
         if (error) {
-          console.error('Error fetching calendar availability:', error);
           return [];
         }
         return data || [];
@@ -2998,7 +3015,7 @@
         const liveClockHint = document.getElementById('liveClockHint');
         const isToday = dateStr === getLocalTodayYYYYMMDD();
 
-        slotGrid.classList.remove('opacity-45', 'pointer-events-none');
+        slotGrid.classList.remove('opacity-55', 'pointer-events-none');
         dateBadge.textContent = isToday ? `Today • ${formattedDisplayDateStr}` : formattedDisplayDateStr;
         dateBadge.className = 'px-2 py-1 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/40 text-[10px] sm:text-[11px] font-bold text-[#C59B27] flex-shrink-0';
 
@@ -3025,26 +3042,26 @@
 
           if (isPassed) {
             btn.disabled = true;
-            btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-600 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 opacity-50 cursor-not-allowed';
-            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-600';
+            btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-400 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 opacity-60 cursor-not-allowed';
+            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-400';
             if (subEl) {
               subEl.textContent = 'Window ended for today';
-              subEl.className = 'slot-subtext text-[11px] text-zinc-600 font-medium';
+              subEl.className = 'slot-subtext text-[11px] text-zinc-400 font-medium';
             }
-            if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-zinc-700 flex-shrink-0';
+            if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-zinc-600 flex-shrink-0';
             if (selectedTimeSlotStr === slotValue) {
               selectedTimeSlotStr = '';
               document.getElementById('selectedTimeSlotValue').value = '';
             }
           } else if (remaining === 0) {
             btn.disabled = true;
-            btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-600 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 opacity-50 cursor-not-allowed';
-            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-600';
+            btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-400 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 opacity-60 cursor-not-allowed';
+            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-400';
             if (subEl) {
               subEl.textContent = 'All crews booked';
-              subEl.className = 'slot-subtext text-[11px] text-zinc-600 font-medium';
+              subEl.className = 'slot-subtext text-[11px] text-zinc-400 font-medium';
             }
-            if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-red-900 flex-shrink-0';
+            if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-red-800 flex-shrink-0';
             if (selectedTimeSlotStr === slotValue) {
               selectedTimeSlotStr = '';
               document.getElementById('selectedTimeSlotValue').value = '';
@@ -3116,14 +3133,7 @@
         }
       };
 
-      async function renderCalendar() {
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        document.getElementById('monthYearDisplay').textContent = `${monthNames[month]} ${year}`;
-
-        currentMonthBookings = await fetchMonthBookings(year, month);
-
+      function paintCalendarCells(year, month, bookingsList) {
         const firstDayIndex = new Date(year, month, 1).getDay();
         const totalDays = new Date(year, month + 1, 0).getDate();
         const todayStr = getLocalTodayYYYYMMDD();
@@ -3145,26 +3155,26 @@
 
           const dateObj = new Date(year, month, day);
           const dayOfWeek = dateObj.getDay();
-          const totalOrdersOnDate = currentMonthBookings.filter(b => b.service_date === dateStr).length;
+          const totalOrdersOnDate = bookingsList.filter(b => b.service_date === dateStr).length;
           const spotsLeft = Math.max(0, DAILY_MAX_LIMIT - totalOrdersOnDate);
-          const hasOpenWindowToday = dateStr !== todayStr || hasAnyAvailableSlotOnDate(dateStr, currentMonthBookings);
+          const hasOpenWindowToday = dateStr !== todayStr || hasAnyAvailableSlotOnDate(dateStr, bookingsList);
 
           dayBtn.className = "calendar-day-btn h-10 sm:h-11 md:h-12 rounded-xl flex flex-col items-center justify-center font-bold border relative ";
 
           if (dateStr < todayStr) {
             dayBtn.disabled = true;
-            dayBtn.className += "text-zinc-700 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
+            dayBtn.className += "text-zinc-500 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
             dayBtn.innerHTML = `<span class="text-xs sm:text-sm">${day}</span>`;
           } else if (dayOfWeek === 0) {
             dayBtn.disabled = true;
-            dayBtn.className += "text-zinc-700 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
+            dayBtn.className += "text-zinc-500 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
             dayBtn.title = 'Closed on Sundays';
-            dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-zinc-700 leading-none mt-0.5">Off</span>`;
+            dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-zinc-500 leading-none mt-0.5">Off</span>`;
           } else if (spotsLeft === 0 || !hasOpenWindowToday) {
             dayBtn.disabled = true;
-            dayBtn.className += "text-zinc-600 cursor-not-allowed bg-zinc-950/70 border-zinc-900";
+            dayBtn.className += "text-zinc-400 cursor-not-allowed bg-zinc-950/70 border-zinc-900";
             dayBtn.title = !hasOpenWindowToday ? 'All windows for today have passed' : 'Fully Booked';
-            dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-red-500/70 leading-none mt-0.5">${!hasOpenWindowToday ? 'Done' : 'Full'}</span>`;
+            dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-red-400 leading-none mt-0.5">${!hasOpenWindowToday ? 'Done' : 'Full'}</span>`;
           } else {
             const isSelected = dateStr === selectedDateStr;
             const isToday = dateStr === todayStr;
@@ -3190,11 +3200,24 @@
               formattedDisplayDateStr = `${formattedMonth}/${formattedDay}/${year}`;
 
               updateTimeSlotAvailability(selectedDateStr, currentMonthBookings);
-              renderCalendar();
+              paintCalendarCells(year, month, currentMonthBookings);
             });
           }
           grid.appendChild(dayBtn);
         }
+      }
+
+      async function renderCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        document.getElementById('monthYearDisplay').textContent = `${monthNames[month]} ${year}`;
+
+        // Render initial calendar skeleton immediately so layout never shifts
+        paintCalendarCells(year, month, currentMonthBookings);
+
+        currentMonthBookings = await fetchMonthBookings(year, month);
+        paintCalendarCells(year, month, currentMonthBookings);
       }
 
       document.getElementById('prevMonth').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); });
@@ -3256,6 +3279,13 @@
         }
 
         initStripeElementsIfNeeded();
+        if (!stripe || !card) {
+          if (cardErrors) cardErrors.textContent = 'Payment form is still loading. Please try again in a second.';
+          submitBtn.disabled = false;
+          calculateTotalPrice();
+          return;
+        }
+
         submitBtn.textContent = 'Processing Payment...';
         if (cardErrors) cardErrors.textContent = '';
 
@@ -3315,7 +3345,6 @@
             });
           }
         } catch (err) {
-          console.error(err);
           if (cardErrors) cardErrors.textContent = err.message || 'Payment processing failed.';
           submitBtn.disabled = false;
           calculateTotalPrice();
@@ -3323,7 +3352,6 @@
       });
 
       async function saveBookingToSupabaseWithDetails({ clientName, phone, email, serviceAddress, amountPaid, stripePaymentId, paymentStatus, isSubscription }) {
-        // Idempotency Guard: Prevent duplicate rows if the same Stripe PaymentIntent ID is submitted twice
         if (stripePaymentId && stripePaymentId.startsWith('pi_')) {
           const { data: existingRows } = await supabaseClient
             .from('bookings')
@@ -3332,7 +3360,6 @@
             .limit(1);
 
           if (existingRows && existingRows.length > 0) {
-            console.warn('[KW Checkout] Duplicate booking insert skipped for PaymentIntent:', stripePaymentId);
             submitBtn.disabled = false;
             calculateTotalPrice();
             openLiveOrderModal(existingRows[0]);
@@ -3381,7 +3408,6 @@
           .select();
 
         if (dbError) {
-          console.error('Supabase DB Insert Error:', dbError);
           alert('Booking error: ' + dbError.message);
           submitBtn.disabled = false;
           submitBtn.textContent = 'Retry Confirmation';
@@ -3497,7 +3523,7 @@
         badge.textContent = stages[stageIndex - 1].label;
         badge.className =
           stageIndex === 3
-            ? 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-600/60 animate-pulse'
+            ? 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/60 animate-pulse'
             : 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50';
 
         stages.forEach((st, idx) => {
@@ -3514,7 +3540,7 @@
             circle.className = 'w-6 h-6 rounded-full bg-[#C59B27] text-black flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5';
             circle.textContent = String(stepNum);
           } else {
-            el.className = 'flex items-start gap-3 p-2.5 rounded-lg border border-zinc-800 bg-black/50 opacity-45 transition';
+            el.className = 'flex items-start gap-3 p-2.5 rounded-lg border border-zinc-800 bg-black/50 opacity-50 transition';
             circle.className = 'w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5';
             circle.textContent = String(stepNum);
           }
@@ -3524,7 +3550,7 @@
           if (!detailingTimerInterval) {
             detailingStartTime = startedAt ? new Date(startedAt).getTime() : Date.now();
             timerSubtext.textContent = 'Live detailing session in progress...';
-            timerSubtext.className = 'text-xs text-red-400 font-semibold mt-0.5';
+            timerSubtext.className = 'text-xs text-red-300 font-semibold mt-0.5';
             updateDetailingTimerDisplay();
             detailingTimerInterval = setInterval(updateDetailingTimerDisplay, 1000);
           }
