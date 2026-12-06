@@ -2,33 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KW Commercial LLC provides commercial fleet washing and mobile auto detailing across 13 Florida cities including St. Petersburg, Tampa, Orlando, Fort Myers, and Miami.">
     <title>KW Commercial LLC | Premium Fleet Washing & Detailing</title>
+
+    <!-- Preconnect & Preload Critical Hero Asset for Fast LCP -->
+    <link rel="preconnect" href="https://i.imgur.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS for Territory Selector & Responsive Grid Utilities -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brandGold: '#C59B27',
-                        brandGoldHover: '#A37E1B',
-                        brandRed: '#E31B23',
-                        brandDark: '#060606',
-                        brandCard: '#101010',
-                        brandBorder: '#222222'
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Leaflet Map CSS & JS for Interactive Florida Map -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="preload" as="image" href="https://i.imgur.com/bvJ4fhrh.jpg" fetchpriority="high">
+
+    <!-- Non-Render-Blocking Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    </noscript>
 
     <style>
         /* --- DESIGN TOKENS --- */
@@ -44,9 +32,9 @@
             --kw-border: rgba(255, 255, 255, 0.09);
             --kw-gold-border: rgba(197, 155, 39, 0.35);
             --kw-white: #FFFFFF;
-            --kw-gray: #9A9A9A;
+            --kw-gray: #A8A8A8;
             --kw-light-gray: #E5E5E5;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-serif: 'Playfair Display', Georgia, serif;
             --header-height: 94px;
         }
@@ -79,13 +67,23 @@
 
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
-        img, iframe { max-width: 100%; height: auto; }
+        img { max-width: 100%; height: auto; }
+
+        /* --- INLINE SVG ICON HELPER --- */
+        .ico {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            vertical-align: -0.125em;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
 
         /* --- REVEAL ANIMATIONS --- */
         .fade-in {
             opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .fade-in.visible {
             opacity: 1;
@@ -103,6 +101,7 @@
         .container { width: 92%; max-width: 1360px; margin: 0 auto; }
         .text-gold { color: var(--kw-gold); }
         .text-red { color: var(--kw-red); }
+        .font-semibold { font-weight: 600; }
 
         .btn {
             display: inline-flex;
@@ -113,7 +112,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.8px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.25s ease;
             cursor: pointer;
             border: none;
             font-size: 0.78rem;
@@ -128,10 +127,8 @@
         .btn-gold:hover {
             background: linear-gradient(135deg, #EBD07A 0%, #C59B27 100%);
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(197, 155, 39, 0.38);
         }
 
-        /* Sparingly used Red CTA for high-intent booking actions */
         .btn-red {
             background-color: var(--kw-red);
             color: var(--kw-white);
@@ -140,14 +137,12 @@
         .btn-red:hover {
             background-color: #bd1118;
             transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(227, 27, 35, 0.42);
         }
 
         .btn-outline {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: var(--kw-white);
-            backdrop-filter: blur(8px);
         }
         .btn-outline:hover {
             background: var(--kw-white);
@@ -155,7 +150,7 @@
             border-color: var(--kw-white);
         }
 
-        /* --- BESPOKE GLASS HEADER --- */
+        /* --- HEADER --- */
         header {
             position: fixed;
             top: 0;
@@ -165,11 +160,10 @@
             z-index: 1000;
             display: flex;
             align-items: center;
-            background: rgba(5, 5, 5, 0.86);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(197, 155, 39, 0.2);
-            transition: all 0.35s ease;
         }
         .nav-wrap {
             display: flex;
@@ -185,7 +179,7 @@
         }
         .logo-img {
             height: 64px;
-            width: auto;
+            width: 97px;
             object-fit: contain;
             transition: transform 0.25s ease;
         }
@@ -238,7 +232,7 @@
             padding: 9px 10px;
             margin-left: auto;
         }
-        .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--kw-white); transition: 0.3s; }
+        .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--kw-white); }
 
         /* --- CINEMATIC HERO STAGE --- */
         .hero {
@@ -256,7 +250,7 @@
             content: '';
             position: absolute;
             inset: -2px;
-            background: url('https://i.imgur.com/bvJ4fhr.jpeg?maxwidth=10000&fidelity=high') center center / cover no-repeat;
+            background: url('https://i.imgur.com/bvJ4fhrh.jpg') center center / cover no-repeat;
             z-index: 0;
         }
         .hero::after {
@@ -301,10 +295,9 @@
             padding: 8px 18px;
             border-radius: 4px;
             border-left: 3px solid var(--kw-gold);
-            backdrop-filter: blur(8px);
         }
 
-        /* --- PRESSURE-WASH / SHOWROOM POLISH WIPE ANIMATION --- */
+        /* --- PRESSURE-WASH WIPE ANIMATION --- */
         .hero-wash-stage {
             position: relative;
             overflow: hidden;
@@ -370,18 +363,15 @@
             align-items: center;
         }
 
-        /* Dirty-to-Clean Wipe Reveal States */
         .hero-wash-text {
             display: inline-block;
             clip-path: inset(0 0 0 0);
-            filter: brightness(1) contrast(1) blur(0px);
             opacity: 1;
-            transition: filter 0.35s ease, opacity 0.35s ease;
+            transition: opacity 0.3s ease;
         }
 
         .hero-wash-text.dirty-mist {
-            filter: brightness(0.45) contrast(0.85) blur(3px);
-            opacity: 0.35;
+            opacity: 0.3;
         }
 
         .hero-wash-text.rinsing-in {
@@ -389,20 +379,8 @@
         }
 
         @keyframes rinseCleanReveal {
-            0% {
-                clip-path: inset(0 100% 0 0);
-                filter: brightness(1.4) blur(1.5px);
-                opacity: 0.65;
-            }
-            60% {
-                filter: brightness(1.18) blur(0px);
-                opacity: 1;
-            }
-            100% {
-                clip-path: inset(0 0% 0 0);
-                filter: brightness(1) blur(0px);
-                opacity: 1;
-            }
+            0% { clip-path: inset(0 100% 0 0); opacity: 0.65; }
+            100% { clip-path: inset(0 0% 0 0); opacity: 1; }
         }
 
         /* --- LIVE TELEMETRY STATUS PILL --- */
@@ -410,12 +388,11 @@
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            background: rgba(12, 12, 12, 0.88);
+            background: rgba(12, 12, 12, 0.9);
             border: 1px solid rgba(197, 155, 39, 0.35);
             padding: 10px 20px;
             border-radius: 6px;
             margin-bottom: 32px;
-            backdrop-filter: blur(12px);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
         }
 
@@ -426,19 +403,8 @@
             display: inline-block;
             box-shadow: 0 0 10px currentColor;
         }
-        .status-dot.open { background-color: #22c55e; color: #22c55e; animation: pulse-green 2s infinite; }
-        .status-dot.closed { background-color: var(--kw-red); color: var(--kw-red); animation: pulse-red 2s infinite; }
-
-        @keyframes pulse-green {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-        }
-        @keyframes pulse-red {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(227, 27, 35, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(227, 27, 35, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(227, 27, 35, 0); }
-        }
+        .status-dot.open { background-color: #22c55e; color: #22c55e; }
+        .status-dot.closed { background-color: var(--kw-red); color: var(--kw-red); }
 
         .status-text { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--kw-white); }
         .status-hours { font-size: 0.75rem; color: var(--kw-gray); border-left: 1px solid rgba(255, 255, 255, 0.18); padding-left: 12px; letter-spacing: 0.5px; }
@@ -447,12 +413,10 @@
 
         /* Right Hero Concierge Quick-Access Card */
         .hero-concierge-panel {
-            background: rgba(12, 12, 12, 0.84);
+            background: rgba(12, 12, 12, 0.88);
             border: 1px solid rgba(197, 155, 39, 0.35);
             border-radius: 12px;
             padding: 28px;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
             display: flex;
             flex-direction: column;
@@ -495,7 +459,7 @@
         .mouse::before { content: ''; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 2.5px; height: 5px; background: var(--kw-gold); border-radius: 2px; animation: scroll 2s infinite; }
         @keyframes scroll { 0% { top: 5px; opacity: 1; } 100% { top: 13px; opacity: 0; } }
 
-        /* --- FLEET SERVICES (ARCHITECTURAL BENTO GRID) --- */
+        /* --- FLEET SERVICES (BENTO GRID) --- */
         .services-section { padding: 110px 0; background: var(--kw-dark); position: relative; }
         .section-header-bar {
             display: flex;
@@ -532,7 +496,7 @@
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: border-color 0.3s ease, transform 0.3s ease;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -541,11 +505,10 @@
         .service-box:hover {
             border-color: var(--kw-gold);
             transform: translateY(-4px);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(197, 155, 39, 0.28);
         }
 
-        .service-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.65s ease, opacity 0.45s ease; opacity: 0.48; }
-        .service-box:hover .service-bg { transform: scale(1.07); opacity: 0.72; }
+        .service-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.6s ease, opacity 0.4s ease; opacity: 0.48; }
+        .service-box:hover .service-bg { transform: scale(1.06); opacity: 0.72; }
         .service-box::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 5, 5, 0.96) 14%, rgba(5, 5, 5, 0.3) 62%, transparent 100%); z-index: 1; }
 
         .service-info { position: relative; z-index: 2; }
@@ -562,22 +525,18 @@
             gap: 10px;
             padding-top: 10px;
             border-top: 1px solid rgba(197, 155, 39, 0.25);
-            transition: gap 0.25s ease;
         }
-        .service-box:hover .service-link { gap: 16px; }
 
         /* --- MODALS --- */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 18px; opacity: 0; transition: opacity 0.28s ease; }
-        .modal-overlay.active { display: flex; opacity: 1; }
-        .modal-content { background: #101010; width: 100%; max-width: 550px; border: 1px solid rgba(197, 155, 39, 0.42); position: relative; transform: translateY(18px); transition: transform 0.28s ease; max-height: 92vh; overflow-y: auto; border-radius: 10px; box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95); }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 18px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #101010; width: 100%; max-width: 550px; border: 1px solid rgba(197, 155, 39, 0.42); position: relative; max-height: 92vh; overflow-y: auto; border-radius: 10px; box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95); }
         .modal-header { padding: 20px 24px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; background: #0a0a0a; position: sticky; top: 0; z-index: 5; }
         .modal-header h3 { font-family: var(--font-serif); font-size: 1.45rem; }
-        .close-btn { background: none; border: none; color: var(--kw-white); font-size: 1.9rem; cursor: pointer; line-height: 1; transition: 0.25s; }
+        .close-btn { background: none; border: none; color: var(--kw-white); font-size: 1.9rem; cursor: pointer; line-height: 1; }
         .close-btn:hover { color: var(--kw-gold); }
         .modal-image-banner { width: 100%; height: 205px; position: relative; overflow: hidden; border-bottom: 1px solid #222; background: #080808; }
         .modal-image-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .modal-image-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16, 16, 16, 0.9) 0%, transparent 55%); }
         .modal-body { padding: 22px 24px; }
         .vehicle-tier { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid #1e1e1e; font-size: 1rem; }
         .vehicle-tier:last-child { border-bottom: none; }
@@ -586,8 +545,7 @@
 
         /* --- CERAMIC & CORRECTION MODALS --- */
         .ceramic-modal-content { max-width: 820px !important; max-height: 90vh; overflow-y: auto; }
-        .ceramic-card-box { background: #141414; border: 1px solid #282828; border-radius: 8px; padding: 22px; margin-bottom: 22px; transition: border-color 0.3s ease; }
-        .ceramic-card-box:hover { border-color: var(--kw-gold); }
+        .ceramic-card-box { background: #141414; border: 1px solid #282828; border-radius: 8px; padding: 22px; margin-bottom: 22px; }
         .ceramic-badge { display: inline-block; background: rgba(197, 155, 39, 0.14); color: var(--kw-gold); border: 1px solid rgba(197, 155, 39, 0.45); padding: 4px 12px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
 
         /* --- OFFICIAL POLICIES MODAL --- */
@@ -613,14 +571,13 @@
         .contact-details p, .contact-details a { font-size: 1.05rem; font-weight: 600; color: var(--kw-white); }
         .contact-details a:hover { color: var(--kw-gold); text-decoration: underline; }
 
-        /* --- MEMBERSHIP & VIP PLANS (INTERACTIVE TIER CONFIGURATOR) --- */
+        /* --- MEMBERSHIP & VIP PLANS --- */
         .master-membership-section { padding: 110px 0; background: var(--kw-black); position: relative; border-top: 1px solid #161616; }
 
         .section-heading { text-align: center; margin-bottom: 36px; }
         .section-heading h2 { font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.1; margin-bottom: 12px; }
         .section-heading p { color: var(--kw-gold); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; }
 
-        /* Tier Switcher Bar */
         .tier-switcher-wrap {
             display: flex;
             justify-content: center;
@@ -650,7 +607,6 @@
             background: linear-gradient(135deg, rgba(197, 155, 39, 0.22) 0%, rgba(197, 155, 39, 0.08) 100%);
             border-color: var(--kw-gold);
             color: var(--kw-gold-light);
-            box-shadow: 0 6px 20px rgba(197, 155, 39, 0.16);
         }
 
         .membership-open-wrap { max-width: 1240px; margin: 0 auto; }
@@ -668,14 +624,11 @@
             border-top: 3px solid var(--kw-gold);
             display: grid;
             grid-template-columns: 340px 1fr;
-            transition: all 0.3s ease;
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
         }
-        .vertical-plan-row.hidden-plan {
-            display: none;
-        }
+        .vertical-plan-row.hidden-plan { display: none; }
         .vertical-plan-row:hover { border-color: var(--kw-gold-light); }
 
         .v-price-side {
@@ -696,7 +649,7 @@
         .setup-tag { background: #181818; padding: 12px 15px; font-size: 0.84rem; color: #e0e0e0; margin-bottom: 22px; border-left: 3px solid var(--kw-gold); width: 100%; text-align: left; line-height: 1.5; border-radius: 0 4px 4px 0; }
         .setup-tag span { color: var(--kw-gold); font-weight: 700; }
         .v-price-side .btn { width: 100%; padding: 15px; font-size: 0.8rem; letter-spacing: 1.8px; }
-        .cancel-note { font-size: 0.72rem; color: #777; margin-top: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
+        .cancel-note { font-size: 0.72rem; color: #9a9a9a; margin-top: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
 
         .v-details-side {
             padding: 38px 42px;
@@ -744,14 +697,13 @@
             text-transform: uppercase;
             padding: 6px 15px;
             border-radius: 4px;
-            box-shadow: 0 4px 12px rgba(197, 155, 39, 0.22);
             width: fit-content;
         }
-        .vip-status-badge i { color: var(--kw-gold-light); font-size: 0.8rem; }
+        .vip-status-badge .ico { color: var(--kw-gold-light); }
 
         .v-features { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 8px; }
-        .v-col h5 { color: var(--kw-gold); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 2px; margin-bottom: 12px; border-bottom: 1px solid #262626; padding-bottom: 8px; font-weight: 700; }
-        .v-col ul li { font-size: 0.9rem; color: #dcdcdc; margin-bottom: 8px; font-weight: 300; display: flex; align-items: center; gap: 10px; }
+        .v-col h4, .v-subhead { color: var(--kw-gold); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 2px; margin-bottom: 12px; border-bottom: 1px solid #262626; padding-bottom: 8px; font-weight: 700; }
+        .v-col ul li { font-size: 0.9rem; color: #dcdcdc; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
         .v-col ul li::before { content: "—"; color: var(--kw-gold); font-weight: bold; }
 
         /* ADD-ONS SECTION */
@@ -792,10 +744,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.25s ease;
+            transition: border-color 0.25s ease, transform 0.25s ease;
             cursor: pointer;
         }
-        .h-addon-card:hover { border-color: var(--kw-gold); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); }
+        .h-addon-card:hover { border-color: var(--kw-gold); transform: translateY(-3px); }
         .h-addon-name { font-size: 0.96rem; font-weight: 600; color: var(--kw-white); }
         .h-addon-price { font-size: 1.05rem; font-weight: 700; color: var(--kw-gold); }
 
@@ -826,18 +778,18 @@
             border: 1px solid #242424;
             aspect-ratio: 16 / 10;
             cursor: pointer;
-            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            transition: border-color 0.3s ease, transform 0.3s ease;
         }
-        .gallery-card:hover { border-color: var(--kw-gold); transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75); }
-        .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
-        .gallery-card:hover img { transform: scale(1.06); }
+        .gallery-card:hover { border-color: var(--kw-gold); transform: translateY(-4px); }
+        .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .gallery-card:hover img { transform: scale(1.05); }
         .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.2) 55%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; }
         .gallery-tag { display: inline-block; width: fit-content; background: rgba(197, 155, 39, 0.2); border: 1px solid rgba(197, 155, 39, 0.55); color: var(--kw-gold); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-bottom: 6px; }
         .gallery-caption { font-size: 1.02rem; font-weight: 600; color: var(--kw-white); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .gallery-caption i { color: var(--kw-gold); font-size: 0.9rem; }
+        .gallery-caption .ico { color: var(--kw-gold); font-size: 0.9rem; }
         .gallery-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
         .gallery-swipe-hint { font-size: 0.78rem; color: var(--kw-gray); text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
-        .gallery-swipe-hint i { color: var(--kw-gold); }
+        .gallery-swipe-hint .ico { color: var(--kw-gold); }
         .gallery-nav-btns { display: flex; gap: 10px; }
         .gallery-nav-btn { width: 44px; height: 44px; border-radius: 8px; background: var(--kw-surface); border: 1px solid #2e2e2e; color: var(--kw-white); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.25s ease; }
         .gallery-nav-btn:hover { background: var(--kw-gold); border-color: var(--kw-gold); color: var(--kw-black); }
@@ -846,47 +798,191 @@
         .lightbox-content { max-width: 960px !important; background: #0a0a0a; border: 1px solid rgba(197, 155, 39, 0.4); overflow: hidden; }
         .lightbox-header { padding: 18px 24px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .lightbox-vip-title { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--kw-white); }
-        .lightbox-vip-title i { color: var(--kw-gold); font-size: 0.9rem; }
+        .lightbox-vip-title .ico { color: var(--kw-gold); }
         .lightbox-img-wrap { background: #050505; display: flex; align-items: center; justify-content: center; max-height: 75vh; overflow: hidden; }
         .lightbox-img-wrap img { max-height: 75vh; width: auto; object-fit: contain; }
 
-        /* --- INTERACTIVE FLORIDA MAP --- */
-        #florida-map { height: 460px; width: 100%; background-color: #171717; z-index: 10; }
-        .leaflet-container { background: #171717 !important; font-family: var(--font-sans) !important; }
-        .kw-map-dot { width: 15px; height: 15px; background-color: #C59B27; border: 2.5px solid #ffffff; border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 10px rgba(197, 155, 39, 0.85); transition: transform 0.2s ease; cursor: pointer; }
-        .kw-map-dot:hover { transform: scale(1.3); }
-        .kw-map-dot.active { width: 20px; height: 20px; background-color: #E31B23; border: 3px solid #ffffff; animation: dot-pulse 1.6s infinite; }
-        @keyframes dot-pulse { 0% { box-shadow: 0 0 0 0 rgba(227, 27, 35, 0.9); } 70% { box-shadow: 0 0 0 15px rgba(227, 27, 35, 0); } 100% { box-shadow: 0 0 0 0 rgba(227, 27, 35, 0); } }
-        .kw-map-tooltip { background-color: rgba(12, 12, 12, 0.95) !important; border: 1px solid #C59B27 !important; color: #ffffff !important; font-weight: 600 !important; font-size: 12px !important; padding: 4px 10px !important; border-radius: 6px !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65) !important; }
-        .kw-map-tooltip::before { border-top-color: #C59B27 !important; }
-        .leaflet-control-attribution { background: rgba(10, 10, 10, 0.75) !important; color: #999 !important; font-size: 10px !important; }
-        .leaflet-control-attribution a { color: #ccc !important; }
+        /* --- SERVICE TERRITORIES & MISSION (SELF-CONTAINED CSS) --- */
+        .territories-section { padding: 80px 0; background-color: #060606; border-top: 1px solid #171717; }
+        .territories-inner { max-width: 1152px; margin: 0 auto; padding: 0 16px; }
+        .territories-header { text-align: center; margin-bottom: 32px; }
+        .territories-header h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 8px; }
+        .territories-header p { color: #b5b5b5; max-width: 672px; margin: 0 auto; font-size: 0.98rem; }
 
-        /* --- FOOTER --- */
-        footer { background: var(--kw-black); padding: 55px 0 40px 0; text-align: center; border-top: 1px solid rgba(197, 155, 39, 0.22); }
-        footer .footer-logo { height: 64px; opacity: 0.92; margin: 0 auto 16px auto; display: block; }
-        footer p { color: #555; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
-        footer .footer-address { color: #777; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
-        .footer-policy-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-        .footer-policy-btn { background: #0e0e0e; border: 1px solid #262626; color: var(--kw-light-gray); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 8px 18px; border-radius: 6px; cursor: pointer; transition: all 0.25s ease; }
-        .footer-policy-btn:hover { border-color: var(--kw-gold); color: var(--kw-white); background: rgba(197, 155, 39, 0.12); }
-        .footer-payment-img { max-width: 300px; width: 100%; height: auto; opacity: 0.85; margin: 14px auto 0 auto; display: block; }
-
-        /* --- MOBILE STICKY CONCIERGE BAR (MOBILE-ONLY FOR EFFORTLESS THUMB NAVIGATION) --- */
-        .mobile-sticky-bar {
-            display: none;
+        .mobile-only-banner {
+            background: #101010;
+            border: 1px solid rgba(197, 155, 39, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
+        .mobile-only-icon {
+            background: rgba(197, 155, 39, 0.12);
+            color: var(--kw-gold);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .mobile-only-banner h3 { color: #fff; font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+        .mobile-only-banner p { color: #b5b5b5; font-size: 0.88rem; }
+
+        .territories-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        .map-card {
+            background: #101010;
+            border: 1px solid #222222;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .map-card-top {
+            padding: 14px 20px;
+            border-bottom: 1px solid #222222;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(23, 23, 23, 0.8);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .map-live-indicator { display: flex; align-items: center; gap: 8px; }
+        .map-live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--kw-gold); display: inline-block; }
+
+        #florida-map { height: 460px; width: 100%; background-color: #171717; z-index: 10; display: flex; align-items: center; justify-content: center; color: #a3a3a3; font-size: 0.9rem; }
+        .leaflet-container { background: #171717 !important; font-family: var(--font-sans) !important; }
+        .kw-map-dot { width: 15px; height: 15px; background-color: #C59B27; border: 2.5px solid #ffffff; border-radius: 50%; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); cursor: pointer; }
+        .kw-map-dot.active { width: 20px; height: 20px; background-color: #E31B23; border: 3px solid #ffffff; }
+        .kw-map-tooltip { background-color: rgba(12, 12, 12, 0.95) !important; border: 1px solid #C59B27 !important; color: #ffffff !important; font-weight: 600 !important; font-size: 12px !important; padding: 4px 10px !important; border-radius: 6px !important; }
+
+        .city-pills-bar {
+            padding: 14px;
+            background: #0a0a0a;
+            border-top: 1px solid #222222;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .city-pill-btn {
+            padding: 5px 11px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #262626;
+            background: #141414;
+            color: #dcdcdc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .city-pill-btn:hover { border-color: rgba(197, 155, 39, 0.6); color: #fff; }
+        .city-pill-btn.selected {
+            background: var(--kw-gold);
+            color: #050505;
+            font-weight: 700;
+            border-color: var(--kw-gold);
+        }
+        .city-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--kw-gold); }
+        .city-pill-btn.selected .city-pill-dot { background: var(--kw-red); }
+
+        .hub-details-card {
+            background: #101010;
+            border: 1px solid #222222;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hub-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .primary-hub-badge {
+            background: rgba(197, 155, 39, 0.18);
+            color: var(--kw-gold);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            border: 1px solid rgba(197, 155, 39, 0.35);
+        }
+        .primary-hub-badge.hidden { display: none; }
+        .hub-details-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; color: #fff; }
+        .hub-county { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--kw-gold); margin-bottom: 12px; }
+        .hub-desc { font-size: 0.88rem; color: #b5b5b5; margin-bottom: 24px; }
+        .hub-meta-list { border-top: 1px solid #222222; padding-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+        .hub-meta-item { display: flex; align-items: flex-start; gap: 12px; }
+        .hub-meta-ico { background: #1f1f1f; padding: 10px; border-radius: 8px; color: var(--kw-gold); display: flex; }
+        .hub-meta-item h4 { font-size: 0.88rem; font-weight: 600; color: #fff; }
+        .hub-meta-item p { font-size: 0.76rem; color: #b5b5b5; margin-top: 2px; }
+
+        /* --- MISSION SECTION --- */
+        .mission-section { padding: 80px 0; background: #0a0a0a; border-top: 1px solid #171717; }
+        .mission-inner { max-width: 896px; margin: 0 auto; padding: 0 16px; }
+        .mission-box {
+            background: #101010;
+            border: 1px solid #222222;
+            border-radius: 16px;
+            padding: 44px 36px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .mission-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--kw-gold), transparent);
+        }
+        .mission-icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(197, 155, 39, 0.12);
+            border: 1px solid rgba(197, 155, 39, 0.35);
+            color: var(--kw-gold);
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+        .mission-box h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 20px; }
+        .mission-box p { color: #d4d4d4; font-size: 1.05rem; line-height: 1.75; margin-bottom: 16px; }
+        .mission-box p:last-child { color: #b5b5b5; margin-bottom: 0; }
+
+        /* --- FOOTER (High WCAG AA Contrast) --- */
+        footer { background: var(--kw-black); padding: 55px 0 40px 0; text-align: center; border-top: 1px solid rgba(197, 155, 39, 0.22); }
+        footer .footer-logo { height: 64px; width: 97px; opacity: 0.95; margin: 0 auto 16px auto; display: block; object-fit: contain; }
+        footer p { color: #B8B8B8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        footer .footer-address { color: #C4C4C4; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
+        .footer-policy-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+        .footer-policy-btn { background: #111111; border: 1px solid #303030; color: #EDEDED; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 9px 18px; border-radius: 6px; cursor: pointer; }
+        .footer-policy-btn:hover { border-color: var(--kw-gold); color: var(--kw-white); background: rgba(197, 155, 39, 0.14); }
+        .footer-payment-img { max-width: 300px; width: 300px; height: 42px; object-fit: contain; opacity: 0.92; margin: 14px auto 0 auto; display: block; }
+
+        /* --- MOBILE STICKY BAR --- */
+        .mobile-sticky-bar { display: none; }
 
         /* ========================================= */
         /* --- RESPONSIVE BREAKPOINTS --- */
         /* ========================================= */
-
         @media (max-width: 1024px) {
             .hero-inner { grid-template-columns: 1fr; gap: 32px; }
             .hero-editorial { align-items: center; text-align: center; }
-            .hero h1 { justify-content: center; }
-            .hero-subtext { justify-content: center; }
-            .hero-buttons { justify-content: center; }
+            .hero h1, .hero-subtext, .hero-buttons { justify-content: center; }
             .hero-concierge-panel { max-width: 540px; margin: 0 auto; width: 100%; }
 
             .bento-grid .service-box:nth-child(1),
@@ -901,6 +997,7 @@
             .v-details-side { padding: 34px 24px; }
             .horizontal-addons-grid { grid-template-columns: repeat(2, 1fr); }
             .gallery-card { flex: 0 0 380px; }
+            .territories-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 768px) {
@@ -908,7 +1005,7 @@
             body { padding-bottom: 66px; }
 
             .menu-toggle { display: flex; }
-            .logo-img { height: 50px; }
+            .logo-img { height: 50px; width: 76px; }
 
             nav ul {
                 display: none;
@@ -919,10 +1016,8 @@
                 right: 0;
                 width: 100%;
                 background: rgba(8, 8, 8, 0.98);
-                backdrop-filter: blur(20px);
                 padding: 20px 24px 28px 24px;
                 border-bottom: 1px solid rgba(197, 155, 39, 0.35);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
                 text-align: left;
                 gap: 4px;
             }
@@ -957,8 +1052,6 @@
 
             .member-banner { flex-direction: column; align-items: flex-start; gap: 15px; }
             .section-heading h2 { font-size: 2.1rem; }
-            .section-heading p { font-size: 0.8rem; letter-spacing: 1.5px; }
-
             .tier-switcher-wrap { gap: 8px; }
             .tier-tab-btn { flex: 1 1 calc(50% - 8px); padding: 11px 12px; font-size: 0.72rem; text-align: center; }
 
@@ -971,20 +1064,16 @@
             .v-price-side { padding: 28px 18px; }
             .v-price-side .price { font-size: 2.6rem; }
             .v-details-side h3 { font-size: 1.48rem; }
-            .v-desc { font-size: 0.95rem; }
             .v-features { grid-template-columns: 1fr; gap: 18px; }
 
             .horizontal-addons-grid { grid-template-columns: 1fr; gap: 12px; }
-            .h-addon-card { padding: 18px 20px; }
-
             .gallery-card { flex: 0 0 85vw; }
-            .lightbox-vip-title { font-size: 0.72rem; letter-spacing: 1.5px; }
 
             .services-section, .master-membership-section, .gallery-section { padding: 72px 0; }
             #florida-map { height: 340px; }
             .scroll-indicator { display: none; }
+            .mobile-only-banner { flex-direction: column; text-align: center; }
 
-            /* Mobile Sticky Bottom Bar */
             .mobile-sticky-bar {
                 display: grid;
                 grid-template-columns: 1fr 1fr 1.2fr;
@@ -994,7 +1083,6 @@
                 right: 0;
                 height: 64px;
                 background: rgba(8, 8, 8, 0.96);
-                backdrop-filter: blur(18px);
                 border-top: 1px solid rgba(197, 155, 39, 0.35);
                 z-index: 999;
                 padding: 8px 10px;
@@ -1013,12 +1101,6 @@
                 gap: 2px;
             }
         }
-
-        @media (max-width: 480px) {
-            .container { width: 92%; }
-            .section-heading h2 { font-size: 1.85rem; }
-            .service-info h3 { font-size: 1.32rem; }
-        }
     </style>
 </head>
 <body>
@@ -1027,10 +1109,9 @@
     <header>
         <div class="container nav-wrap">
             <a href="index.html" class="logo-container">
-                <img src="https://i.imgur.com/nwFSbwf.png?maxwidth=10000&fidelity=high" alt="KW Commercial LLC Logo" class="logo-img">
+                <img src="https://i.imgur.com/nwFSbwfm.png" alt="KW Commercial LLC Logo" width="97" height="64" class="logo-img">
             </a>
 
-            <!-- Mobile Menu Button -->
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
                 <span></span>
                 <span></span>
@@ -1056,10 +1137,9 @@
     <section class="hero">
         <div class="container">
             <div class="hero-inner">
-                <div class="hero-editorial fade-in">
+                <div class="hero-editorial fade-in visible">
                     <span class="tagline">Commercial Fleet Washing & Mobile Detailing</span>
 
-                    <!-- Pressure-Wash / Showroom Polish Wipe Stage -->
                     <div id="heroWashStage" class="hero-wash-stage">
                         <div class="hero-wash-jet"></div>
                         <h1>
@@ -1074,7 +1154,6 @@
                         </p>
                     </div>
                     
-                    <!-- LIVE OPEN / CLOSED BADGE -->
                     <div class="hero-status-badge">
                         <span id="statusDot" class="status-dot"></span>
                         <span id="statusText" class="status-text">Checking...</span>
@@ -1088,13 +1167,13 @@
                 </div>
 
                 <!-- Right Concierge Quick-Access Stage -->
-                <div class="hero-concierge-panel fade-in">
+                <div class="hero-concierge-panel fade-in visible">
                     <a href="#services" class="concierge-panel-item">
                         <div>
                             <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.8px; color: var(--kw-gold); font-weight: 700;">Commercial Fleet Washing</div>
                             <div style="font-size: 0.98rem; font-weight: 600; color: var(--kw-white);">Cars | Vans | Box Trucks | Semis | Buses</div>
                         </div>
-                        <i class="fa-solid fa-arrow-right text-gold"></i>
+                        <svg class="ico text-gold" viewBox="0 0 24 24"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
                     </a>
 
                     <a href="#membership" class="concierge-panel-item">
@@ -1102,7 +1181,7 @@
                             <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.8px; color: var(--kw-gold); font-weight: 700;">KW Signature Luxury Collection</div>
                             <div style="font-size: 0.98rem; font-weight: 600; color: var(--kw-white);">BLACK LABEL 365 &bull; 365 AUTOCARE</div>
                         </div>
-                        <i class="fa-solid fa-crown text-gold"></i>
+                        <svg class="ico text-gold" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
                     </a>
 
                     <div class="concierge-panel-item" onclick="openCeramicModal()">
@@ -1110,7 +1189,7 @@
                             <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.8px; color: var(--kw-gold); font-weight: 700;">Paint Protection</div>
                             <div style="font-size: 0.98rem; font-weight: 600; color: var(--kw-white);">Ceramic Coatings (1–5 Yr Protection)</div>
                         </div>
-                        <i class="fa-solid fa-shield-halved text-gold"></i>
+                        <svg class="ico text-gold" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
                     </div>
 
                     <div class="concierge-panel-item" onclick="openPoliciesModal()">
@@ -1118,13 +1197,12 @@
                             <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.8px; color: var(--kw-gold); font-weight: 700;">Full Detail Guarantee</div>
                             <div style="font-size: 0.98rem; font-weight: 600; color: var(--kw-white);">Limited 48-Hour Rain Protection Guarantee</div>
                         </div>
-                        <i class="fa-solid fa-cloud-rain text-gold"></i>
+                        <svg class="ico text-gold" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Scroll Indicator -->
         <div class="scroll-indicator">
             <div class="mouse"></div>
             <span>Scroll</span>
@@ -1147,8 +1225,8 @@
                     { name: 'Midsize SUV', price: '$330' },
                     { name: 'Pick-Up Truck', price: '$350' },
                     { name: 'SUV 3-Row', price: '$400' }
-                ], 'https://i.imgur.com/pZ5VFVd.png?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/pZ5VFVd.png?maxwidth=10000&fidelity=high" alt="Cars and Standard Vehicles" class="service-bg">
+                ], 'https://i.imgur.com/pZ5VFVdl.png')">
+                    <img src="https://i.imgur.com/pZ5VFVdl.png" alt="Cars and Standard Vehicles" width="640" height="370" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Cars & Standard Vehicles</h3>
                         <p>Coupe | Sedan | SUV | Truck</p>
@@ -1161,8 +1239,8 @@
                     { name: 'Standard Cargo Van', price: '✓' },
                     { name: 'Extended Sprinter Van', price: '✓' },
                     { name: 'High Roof Sprinter', price: '✓' }
-                ], 'https://i.imgur.com/1XLxte8.png?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/1XLxte8.png?maxwidth=10000&fidelity=high" alt="Delivery Vans" class="service-bg">
+                ], 'https://i.imgur.com/1XLxte8l.png')">
+                    <img src="https://i.imgur.com/1XLxte8l.png" alt="Delivery Vans" width="640" height="370" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Delivery Vans</h3>
                         <p>Cargo Vans | Sprinter Vans</p>
@@ -1175,8 +1253,8 @@
                     { name: 'Box Truck', price: '✓' },
                     { name: 'Straight Truck', price: '✓' },
                     { name: 'Dump Truck', price: '✓' }
-                ], 'https://i.imgur.com/ZY09lBL.jpeg?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/ZY09lBL.jpeg?maxwidth=10000&fidelity=high" alt="Box Trucks" class="service-bg">
+                ], 'https://i.imgur.com/ZY09lBLl.jpg')">
+                    <img src="https://i.imgur.com/ZY09lBLl.jpg" alt="Box Trucks" width="640" height="488" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Box Trucks</h3>
                         <p>Straight Trucks</p>
@@ -1189,8 +1267,8 @@
                     { name: 'Day Cab Tractor', price: '✓' },
                     { name: 'Sleeper Cab Tractor', price: '✓' },
                     { name: '53ft Trailer (Exterior)', price: '✓' }
-                ], 'https://i.imgur.com/HMmC2vg.jpeg?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/HMmC2vg.jpeg?maxwidth=10000&fidelity=high" alt="Semi-Tractors" class="service-bg">
+                ], 'https://i.imgur.com/HMmC2vgl.jpg')">
+                    <img src="https://i.imgur.com/HMmC2vgl.jpg" alt="Semi-Tractors" width="640" height="488" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Semi-Tractors</h3>
                         <p>Tractors | Trailers</p>
@@ -1203,8 +1281,8 @@
                     { name: 'Shuttle Bus / Transit', price: '✓' },
                     { name: 'Full Size Charter Bus', price: '✓' },
                     { name: 'School Bus', price: '✓' }
-                ], 'https://i.imgur.com/YcpZOtg.jpeg?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/YcpZOtg.jpeg?maxwidth=10000&fidelity=high" alt="Commercial Buses" class="service-bg">
+                ], 'https://i.imgur.com/YcpZOtgl.jpg')">
+                    <img src="https://i.imgur.com/YcpZOtgl.jpg" alt="Commercial Buses" width="640" height="427" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Commercial Buses</h3>
                         <p>Transit | Charter</p>
@@ -1217,8 +1295,8 @@
                     { name: 'Small (Skid Steer)', price: '✓' },
                     { name: 'Medium (Backhoe)', price: '✓' },
                     { name: 'Large (Excavator)', price: '✓' }
-                ], 'https://i.imgur.com/jdjyuFO.jpeg?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/jdjyuFO.jpeg?maxwidth=10000&fidelity=high" alt="Heavy Equipment" class="service-bg">
+                ], 'https://i.imgur.com/jdjyuFOl.jpg')">
+                    <img src="https://i.imgur.com/jdjyuFOl.jpg" alt="Heavy Equipment" width="640" height="488" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Heavy Equipment</h3>
                         <p>Construction | Industrial</p>
@@ -1231,8 +1309,8 @@
                     { name: 'Class B RV (Camper Van)', price: '✓' },
                     { name: 'Class A RV (Motorhome)', price: '✓' },
                     { name: 'Boat (Up to 40ft)', price: '✓' }
-                ], 'https://i.imgur.com/9usP62E.png?maxwidth=10000&fidelity=high')">
-                    <img src="https://i.imgur.com/9usP62E.png?maxwidth=10000&fidelity=high" alt="RVs & Boats" class="service-bg">
+                ], 'https://i.imgur.com/9usP62El.png')">
+                    <img src="https://i.imgur.com/9usP62El.png" alt="RVs & Boats" width="640" height="488" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>RVs & Boats</h3>
                         <p>RVs | Boats | Watercraft</p>
@@ -1245,8 +1323,8 @@
                     { name: 'Residential Solar Array (Up to 20 Panels)', price: '$300' },
                     { name: 'Residential Solar Array (21–40 Panels)', price: '$600' },
                     { name: 'Commercial Solar Array / Farm', price: 'Custom Quote' }
-                ], 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80')">
-                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" alt="Solar Panels Cleaning" class="service-bg">
+                ], 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=550&q=70&fm=webp')">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=550&q=70&fm=webp" alt="Solar Panels Cleaning" width="550" height="419" loading="lazy" decoding="async" class="service-bg">
                     <div class="service-info">
                         <h3>Solar Panel Cleaning</h3>
                         <p>Residential & Commercial Arrays</p>
@@ -1424,7 +1502,6 @@
                 <!-- SECTION 1 -->
                 <div class="policy-section-block">
                     <h4>SECTION 1 — LIMITED 48-HOUR RAIN PROTECTION GUARANTEE</h4>
-                    
                     <h5>1.1. Policy Statement</h5>
                     <p>KW Commercial Fleet Washing &amp; Mobile Detailing LLC ("Company") offers a limited Rain Protection Guarantee exclusively to customers purchasing an eligible Full Detail Service.</p>
                     <p>Should qualifying rainfall occur within forty-eight (48) hours following completion of the service, the customer may receive one (1) complimentary exterior maintenance wash, strictly subject to the eligibility requirements and conditions established herein.</p>
@@ -1473,7 +1550,6 @@
                 <!-- SECTION 2 -->
                 <div class="policy-section-block">
                     <h4>SECTION 2 — MONTHLY MEMBERSHIP &amp; NON-REFUNDABLE PAYMENTS</h4>
-
                     <h5>2.1. Membership Agreement</h5>
                     <p>By enrolling in a recurring monthly membership, the customer expressly authorizes KW Commercial Fleet Washing &amp; Mobile Detailing LLC to charge the designated payment method for the disclosed membership fees and any separately authorized enrollment or additional service charges.</p>
 
@@ -1518,7 +1594,6 @@
                 <!-- SECTION 3 -->
                 <div class="policy-section-block">
                     <h4>SECTION 3 — SERVICE COMPLETION &amp; CUSTOMER RESPONSIBILITIES</h4>
-
                     <h5>3.1. Service Verification</h5>
                     <p>Customers are encouraged to inspect their vehicles upon completion of detailing services and promptly report any workmanship concerns.</p>
 
@@ -1553,7 +1628,7 @@
                     <div style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #262626;">
                         <div style="font-weight: 700; color: #ffffff; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;">KW COMMERCIAL FLEET WASHING &amp; MOBILE DETAILING LLC</div>
                         <div style="color: var(--kw-gold); font-size: 0.8rem; font-weight: 600; margin-top: 4px;">Professional Standards. Operational Excellence. Uncompromising Quality.</div>
-                        <div style="color: #777; font-size: 0.75rem; margin-top: 4px;">Company Policy — All Rights Reserved</div>
+                        <div style="color: #9e9e9e; font-size: 0.75rem; margin-top: 4px;">Company Policy — All Rights Reserved</div>
                     </div>
                 </div>
             </div>
@@ -1574,21 +1649,27 @@
             <div class="modal-body">
                 <div class="contact-info-list">
                     <div class="contact-item">
-                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-icon">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
                         <div class="contact-details">
                             <h4>Phone / Text</h4>
                             <a href="tel:2398986008">239-898-6008</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-icon">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
                         <div class="contact-details">
                             <h4>Email Address</h4>
                             <a href="mailto:kwfleetcare@gmail.com">kwfleetcare@gmail.com</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="contact-icon">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        </div>
                         <div class="contact-details">
                             <h4>Operating Schedule</h4>
                             <p>Monday – Saturday<br><span class="text-gold font-semibold">5:00 AM – 6:00 PM</span></p>
@@ -1606,7 +1687,7 @@
     <div class="modal-overlay" id="galleryModal">
         <div class="modal-content lightbox-content">
             <div class="lightbox-header">
-                <span class="lightbox-vip-title" id="lightboxHeaderTitle"><i class="fa-solid fa-crown"></i> KW SIGNATURE LUXURY COLLECTION VIP</span>
+                <span class="lightbox-vip-title" id="lightboxHeaderTitle"><svg class="ico" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> KW SIGNATURE LUXURY COLLECTION VIP</span>
                 <button class="close-btn" onclick="closeGalleryModal()" aria-label="Close">&times;</button>
             </div>
             <div class="lightbox-img-wrap">
@@ -1619,7 +1700,7 @@
         </div>
     </div>
 
-    <!-- MEMBERSHIP & ADD-ONS SECTION -->
+    <!-- MEMBERSHIP & ADD-ONS SECTION (Sequential h3 -> h4 Heading Hierarchy) -->
     <section id="membership" class="master-membership-section">
         <div class="container">
             <div class="section-heading">
@@ -1627,7 +1708,6 @@
                 <p>Recurring Packages & White-Glove Detailing</p>
             </div>
 
-            <!-- Interactive Tier Selector Tabs -->
             <div class="tier-switcher-wrap">
                 <button type="button" class="tier-tab-btn active" onclick="filterPlans('all', this)">All Plans</button>
                 <button type="button" class="tier-tab-btn" onclick="filterPlans('signature', this)">KW Signature Wash 365</button>
@@ -1636,17 +1716,14 @@
             </div>
 
             <div class="membership-open-wrap">
-                
-                <!-- VERTICALLY STACKED PLANS -->
                 <div class="vertical-plans-stack">
-                    
-                    <!-- Plan 1: KW Signature Wash 365 ($220+ / month) -->
+                    <!-- Plan 1: KW Signature Wash 365 -->
                     <div class="vertical-plan-row" data-plan="signature">
                         <div class="v-price-side">
                             <div class="price"><span>$</span>220<span>+</span></div>
                             <div class="term">2 Premium Services</div>
-                            <div class="duration"><i class="fa-regular fa-clock"></i> Duration: 1 hr 30 mins</div>
-                            <div class="setup-tag">+ <span>$50</span> Subscription <small style="color:#aaa;">(Non-refundable)</small></div>
+                            <div class="duration">Duration: 1 hr 30 mins</div>
+                            <div class="setup-tag">+ <span>$50</span> Subscription <small style="color:#bbb;">(Non-refundable)</small></div>
                             <a href="tel:2398986008" class="btn btn-gold">Book Signature Wash</a>
                             <div class="cancel-note">Cancel anytime</div>
                         </div>
@@ -1673,7 +1750,7 @@
 
                             <div class="v-features">
                                 <div class="v-col">
-                                    <h5>Exterior Wash</h5>
+                                    <h4>Exterior Wash</h4>
                                     <ul>
                                         <li>Exterior hand wash</li>
                                         <li>Wheel & rim cleaning</li>
@@ -1682,7 +1759,7 @@
                                     </ul>
                                 </div>
                                 <div class="v-col">
-                                    <h5>Interior Basic</h5>
+                                    <h4>Interior Basic</h4>
                                     <ul>
                                         <li>Interior vacuum</li>
                                         <li>Dashboard wipe-down</li>
@@ -1694,13 +1771,13 @@
                         </div>
                     </div>
 
-                    <!-- Plan 2: 365 AutoCare ($280+ / month) -->
+                    <!-- Plan 2: 365 AutoCare -->
                     <div class="vertical-plan-row" data-plan="autocare">
                         <div class="v-price-side">
                             <div class="price"><span>$</span>280<span>+</span></div>
                             <div class="term">2 Luxury Services</div>
-                            <div class="duration"><i class="fa-regular fa-clock"></i> Duration: 2 hr – 3 hr</div>
-                            <div class="setup-tag">+ <span>$50</span> Subscription <small style="color:#aaa;">(Non-refundable)</small></div>
+                            <div class="duration">Duration: 2 hr – 3 hr</div>
+                            <div class="setup-tag">+ <span>$50</span> Subscription <small style="color:#bbb;">(Non-refundable)</small></div>
                             <a href="tel:2398986008" class="btn btn-gold">Book 365 AutoCare</a>
                             <div class="cancel-note">Cancel anytime</div>
                         </div>
@@ -1727,7 +1804,7 @@
 
                             <div class="v-features">
                                 <div class="v-col">
-                                    <h5>Premium Interior</h5>
+                                    <h4>Premium Interior</h4>
                                     <ul>
                                         <li>Complete interior vacuum</li>
                                         <li>Dashboard & console clean</li>
@@ -1741,7 +1818,7 @@
                                     </ul>
                                 </div>
                                 <div class="v-col">
-                                    <h5>Premium Exterior</h5>
+                                    <h4>Premium Exterior</h4>
                                     <ul>
                                         <li>Complete hand wash</li>
                                         <li>Wheels & tire protection</li>
@@ -1756,20 +1833,20 @@
                         </div>
                     </div>
 
-                    <!-- Plan 3: Black Label 365 ($449 - $700 / month) -->
+                    <!-- Plan 3: Black Label 365 -->
                     <div class="vertical-plan-row" data-plan="blacklabel" style="border-color: rgba(197, 155, 39, 0.65);">
                         <div class="v-price-side" style="background: linear-gradient(180deg, #1b1507 0%, #090909 100%);">
                             <div class="price" style="font-size:2.75rem; margin-top:10px;"><span>$</span>449 - <span>$</span>700</div>
                             <div class="term">2 VIP Visits / Month</div>
-                            <div class="duration"><i class="fa-regular fa-clock"></i> Duration: 3 hr – 4 hr</div>
-                            <div class="setup-tag">+ <span>$50</span> Subscription <small style="color:#aaa;">(Non-refundable)</small></div>
+                            <div class="duration">Duration: 3 hr – 4 hr</div>
+                            <div class="setup-tag">+ <span>$50</span> Subscription <small style="color:#bbb;">(Non-refundable)</small></div>
                             <a href="tel:2398986008" class="btn btn-red">Secure Black Label</a>
                             <div class="cancel-note">Month-to-Month • Cancel Anytime</div>
                         </div>
                         <div class="v-details-side">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
                                 <div style="font-size: 0.8rem; letter-spacing: 3px; color: var(--kw-gold); text-transform: uppercase; font-weight: 600;">KW Signature Luxury Collection</div>
-                                <div class="vip-status-badge"><i class="fa-solid fa-crown"></i> VIP STATUS</div>
+                                <div class="vip-status-badge"><svg class="ico" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> VIP STATUS</div>
                             </div>
                             <h3>BLACK LABEL 365</h3>
                             <div class="plan-hook-tagline">Book once enjoy two complete Superior interior/exterior details for one incredible price.</div>
@@ -1794,7 +1871,7 @@
 
                             <div class="v-features">
                                 <div class="v-col">
-                                    <h5>Superior Exterior Care</h5>
+                                    <h4>Superior Exterior Care</h4>
                                     <ul>
                                         <li>Luxury foam hand wash & microfiber dry</li>
                                         <li>Wheel, tire & wheel-well cleaning</li>
@@ -1807,7 +1884,7 @@
                                     </ul>
                                 </div>
                                 <div class="v-col">
-                                    <h5>Luxury Interior Care</h5>
+                                    <h4>Luxury Interior Care</h4>
                                     <ul>
                                         <li>Complete cabin & trunk vacuuming</li>
                                         <li>Leather seat cleaning & conditioning</li>
@@ -1822,7 +1899,7 @@
                             </div>
 
                             <div style="margin-top: 25px; border-top: 1px solid #262626; padding-top: 20px;">
-                                <h5 style="color: var(--kw-gold); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 2px; margin-bottom: 12px; font-weight: 700;">Exclusive Black Label Treatments</h5>
+                                <h4 class="v-subhead">Exclusive Black Label Treatments</h4>
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem; color: #cccccc;">
                                     <div>&bull; Initial interior steam detailing</div>
                                     <div>&bull; Deep interior crevice & trim detailing</div>
@@ -1832,10 +1909,8 @@
                                     <div>&bull; Before-and-after quality check</div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
 
                 <!-- ADD-ONS SECTION -->
@@ -1857,43 +1932,41 @@
                         </label>
                     </div>
 
-                    <!-- HORIZONTAL ADD-ON GRID -->
                     <div class="horizontal-addons-grid">
                         <div class="h-addon-card">
                             <span class="h-addon-name">Pet Hair Removal</span>
-                            <span class="h-addon-price" data-base="50 - 90" data-min="50" data-max="90">$50 - $90</span>
+                            <span class="h-addon-price" data-min="50" data-max="90">$50 - $90</span>
                         </div>
                         <div class="h-addon-card">
                             <span class="h-addon-name">Seat Shampoo / Extraction</span>
-                            <span class="h-addon-price" data-base="100 - 140" data-min="100" data-max="140">$100 - $140</span>
+                            <span class="h-addon-price" data-min="100" data-max="140">$100 - $140</span>
                         </div>
                         <div class="h-addon-card">
                             <span class="h-addon-name">Engine Bay Cleaning</span>
-                            <span class="h-addon-price" data-base="100 - 150" data-min="100" data-max="150">$100 - $150</span>
+                            <span class="h-addon-price" data-min="100" data-max="150">$100 - $150</span>
                         </div>
                         <div class="h-addon-card">
                             <span class="h-addon-name">Excessive Soil Removal</span>
-                            <span class="h-addon-price" data-base="70 - 100" data-min="70" data-max="100">$70 - $100</span>
+                            <span class="h-addon-price" data-min="70" data-max="100">$70 - $100</span>
                         </div>
                         <div class="h-addon-card">
                             <span class="h-addon-name">Headlight Restoration</span>
-                            <span class="h-addon-price" data-base="145 - 210" data-min="145" data-max="210">$145 - $210</span>
+                            <span class="h-addon-price" data-min="145" data-max="210">$145 - $210</span>
                         </div>
                         <div class="h-addon-card" onclick="openCorrectionModal()" style="border-color: rgba(197, 155, 39, 0.45); background: linear-gradient(135deg, #17140c 0%, #111111 100%);">
-                            <span class="h-addon-name" style="color: var(--kw-white);"><i class="fa-solid fa-wand-magic-sparkles text-gold" style="margin-right: 6px;"></i> Paint Correction (1 & 2 Step)</span>
+                            <span class="h-addon-name" style="color: var(--kw-white);">Paint Correction (1 & 2 Step)</span>
                             <span class="h-addon-price" style="font-size: 0.9rem; text-decoration: underline;">View Details & Pricing &rarr;</span>
                         </div>
                         <div class="h-addon-card" onclick="openCeramicModal()" style="border-color: rgba(197, 155, 39, 0.45); background: linear-gradient(135deg, #17140c 0%, #111111 100%);">
-                            <span class="h-addon-name" style="color: var(--kw-white);"><i class="fa-solid fa-shield-halved text-gold" style="margin-right: 6px;"></i> Ceramic Coatings (1–5 Yr Protection)</span>
+                            <span class="h-addon-name" style="color: var(--kw-white);">Ceramic Coatings (1–5 Yr Protection)</span>
                             <span class="h-addon-price" style="font-size: 0.9rem; text-decoration: underline;">View Details & Pricing &rarr;</span>
                         </div>
                     </div>
 
-                    <!-- RAIN PROTECTION & POLICIES CALLOUT BAR -->
                     <div style="margin-top: 34px; background: #111111; border: 1px solid rgba(197, 155, 39, 0.35); border-radius: 8px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                         <div style="display: flex; align-items: center; gap: 14px;">
                             <div style="width: 40px; height: 40px; border-radius: 6px; background: rgba(197, 155, 39, 0.14); border: 1px solid rgba(197, 155, 39, 0.45); display: flex; align-items: center; justify-content: center; color: var(--kw-gold); flex-shrink: 0;">
-                                <i class="fa-solid fa-cloud-rain"></i>
+                                <svg class="ico" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
                             </div>
                             <div>
                                 <div style="font-weight: 700; color: #ffffff; font-size: 0.98rem;">Limited 48-Hour Rain Protection Guarantee &amp; Official Service Policies</div>
@@ -1903,7 +1976,6 @@
                         <button type="button" onclick="openPoliciesModal()" class="btn btn-outline" style="padding: 12px 22px; font-size: 0.78rem;">View Official Policies &rarr;</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -1918,220 +1990,148 @@
 
             <div class="gallery-carousel-wrapper fade-in">
                 <div class="gallery-track" id="workGalleryTrack">
-                    <!-- 1. Featured Photo -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/3vIb0pL.png?maxwidth=10000&fidelity=high', 'On-site exterior wash & showroom finish', 'KW SIGNATURE LUXURY COLLECTION VIP')">
-                        <img src="https://i.imgur.com/3vIb0pL.png?maxwidth=10000&fidelity=high" alt="On-Site Exterior Detail" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/3vIb0pLh.png', 'On-site exterior wash & showroom finish', 'KW SIGNATURE LUXURY COLLECTION VIP')">
+                        <img src="https://i.imgur.com/3vIb0pLl.png" alt="On-Site Exterior Detail" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Featured Work</span>
-                            <div class="gallery-caption">
-                                <span>On-Site Exterior Detail</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>On-Site Exterior Detail</span></div>
                         </div>
                     </div>
 
-                    <!-- 2. Interior Premium Detail -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/HabJEOW.png?maxwidth=10000&fidelity=high', 'Interior Premium Detail — Deep cabin & leather care', '')">
-                        <img src="https://i.imgur.com/HabJEOW.png?maxwidth=10000&fidelity=high" alt="Interior Premium Detail" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/HabJEOWl.png', 'Interior Premium Detail — Deep cabin & leather care', '')">
+                        <img src="https://i.imgur.com/HabJEOWl.png" alt="Interior Premium Detail" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Interior Premium Detail</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Interior Premium Detail</span></div>
                         </div>
                     </div>
 
-                    <!-- 3. Basic Interior Care -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/qXN2wGJ.png?maxwidth=10000&fidelity=high', 'Basic Interior Care — Thorough vacuum & surface wipe-down', '')">
-                        <img src="https://i.imgur.com/qXN2wGJ.png?maxwidth=10000&fidelity=high" alt="Basic Interior Care" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/qXN2wGJl.png', 'Basic Interior Care — Thorough vacuum & surface wipe-down', '')">
+                        <img src="https://i.imgur.com/qXN2wGJl.png" alt="Basic Interior Care" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Basic Interior Care</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Basic Interior Care</span></div>
                         </div>
                     </div>
 
-                    <!-- 4. Clarity Pet Hair Removal -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/aDgiAdo.png?maxwidth=10000&fidelity=high', 'Clarity Pet Hair Removal — Deep upholstery & carpet restoration', '')">
-                        <img src="https://i.imgur.com/aDgiAdo.png?maxwidth=10000&fidelity=high" alt="Clarity Pet Hair Removal" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/aDgiAdol.png', 'Clarity Pet Hair Removal — Deep upholstery & carpet restoration', '')">
+                        <img src="https://i.imgur.com/aDgiAdol.png" alt="Clarity Pet Hair Removal" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Clarity Pet Hair Removal</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Clarity Pet Hair Removal</span></div>
                         </div>
                     </div>
 
-                    <!-- 5. Full Signature Detail -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/pZ5VFVd.png?maxwidth=10000&fidelity=high', 'Full Signature Detail — Complete white-glove showroom finish', '')">
-                        <img src="https://i.imgur.com/pZ5VFVd.png?maxwidth=10000&fidelity=high" alt="Full Signature Detail" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/pZ5VFVdl.png', 'Full Signature Detail — Complete white-glove showroom finish', '')">
+                        <img src="https://i.imgur.com/pZ5VFVdl.png" alt="Full Signature Detail" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Full Signature Detail</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Full Signature Detail</span></div>
                         </div>
                     </div>
 
-                    <!-- 6. Tire dress & trim protection -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/CyqBRl8.png?maxwidth=10000&fidelity=high', 'Tire dress & trim protection — Deep satin finish & UV conditioning', '')">
-                        <img src="https://i.imgur.com/CyqBRl8.png?maxwidth=10000&fidelity=high" alt="Tire dress & trim protection" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/CyqBRl8l.png', 'Tire dress & trim protection — Deep satin finish & UV conditioning', '')">
+                        <img src="https://i.imgur.com/CyqBRl8l.png" alt="Tire dress & trim protection" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Tire dress & trim protection</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Tire dress & trim protection</span></div>
                         </div>
                     </div>
 
-                    <!-- 7. Engine Bay Cleaning -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/SHmIDw8.png?maxwidth=10000&fidelity=high', 'Engine Bay Cleaning — Safe degreasing & factory-fresh dressing', '')">
-                        <img src="https://i.imgur.com/SHmIDw8.png?maxwidth=10000&fidelity=high" alt="Engine Bay Cleaning" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/SHmIDw8l.png', 'Engine Bay Cleaning — Safe degreasing & factory-fresh dressing', '')">
+                        <img src="https://i.imgur.com/SHmIDw8l.png" alt="Engine Bay Cleaning" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Engine Bay Cleaning</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Engine Bay Cleaning</span></div>
                         </div>
                     </div>
 
-                    <!-- 8. Deep Gloss & Protection -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/yui473I.png?maxwidth=10000&fidelity=high', 'Deep Gloss & Protection — Flawless exterior surface care', '')">
-                        <img src="https://i.imgur.com/yui473I.png?maxwidth=10000&fidelity=high" alt="Deep Gloss & Protection" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/yui473Il.png', 'Deep Gloss & Protection — Flawless exterior surface care', '')">
+                        <img src="https://i.imgur.com/yui473Il.png" alt="Deep Gloss & Protection" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Deep Gloss & Protection</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Deep Gloss & Protection</span></div>
                         </div>
                     </div>
 
-                    <!-- 9. Tires Dressing & Protection -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/zfcXS0M.png?maxwidth=10000&fidelity=high', 'Tires Dressing & Protection — Spotless finish inside and out', '')">
-                        <img src="https://i.imgur.com/zfcXS0M.png?maxwidth=10000&fidelity=high" alt="Tires Dressing & Protection" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/zfcXS0Ml.png', 'Tires Dressing & Protection — Spotless finish inside and out', '')">
+                        <img src="https://i.imgur.com/zfcXS0Ml.png" alt="Tires Dressing & Protection" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Tires Dressing &amp; Protection</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Tires Dressing &amp; Protection</span></div>
                         </div>
                     </div>
 
-                    <!-- 10. Professional Elite Touch -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/9usP62E.png?maxwidth=10000&fidelity=high', 'Professional Elite Touch — Master-level detailing perfection', '')">
-                        <img src="https://i.imgur.com/9usP62E.png?maxwidth=10000&fidelity=high" alt="Professional Elite Touch" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/9usP62El.png', 'Professional Elite Touch — Master-level detailing perfection', '')">
+                        <img src="https://i.imgur.com/9usP62El.png" alt="Professional Elite Touch" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Professional Elite Touch</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Professional Elite Touch</span></div>
                         </div>
                     </div>
 
-                    <!-- 11. Black Label VIP- Ultra Prestige Edition Wash -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/jRcbvM5.png?maxwidth=10000&fidelity=high', 'Black Label VIP- Ultra Prestige Edition Wash — Spot-free exterior wash & shine', '')">
-                        <img src="https://i.imgur.com/jRcbvM5.png?maxwidth=10000&fidelity=high" alt="Black Label VIP- Ultra Prestige Edition Wash" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/jRcbvM5l.png', 'Black Label VIP- Ultra Prestige Edition Wash — Spot-free exterior wash & shine', '')">
+                        <img src="https://i.imgur.com/jRcbvM5l.png" alt="Black Label VIP- Ultra Prestige Edition Wash" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Black Label VIP- Ultra Prestige Edition Wash</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Black Label VIP- Ultra Prestige Edition Wash</span></div>
                         </div>
                     </div>
 
-                    <!-- 12. Luxury Cabin Restoration -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/HaDnV1o.png?maxwidth=10000&fidelity=high', 'Luxury Cabin Restoration — Deep interior sanitization & conditioning', '')">
-                        <img src="https://i.imgur.com/HaDnV1o.png?maxwidth=10000&fidelity=high" alt="Luxury Cabin Restoration" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/HaDnV1ol.png', 'Luxury Cabin Restoration — Deep interior sanitization & conditioning', '')">
+                        <img src="https://i.imgur.com/HaDnV1ol.png" alt="Luxury Cabin Restoration" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Luxury Cabin Restoration</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Luxury Cabin Restoration</span></div>
                         </div>
                     </div>
 
-                    <!-- 13. Before: Ultra Prestige Restoration Care -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/SMN7LYM.png?maxwidth=10000&fidelity=high', 'Before — Ultra Prestige Restoration Care', 'BEFORE')">
-                        <img src="https://i.imgur.com/SMN7LYM.png?maxwidth=10000&fidelity=high" alt="Before - Ultra Prestige Restoration Care" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/SMN7LYMl.png', 'Before — Ultra Prestige Restoration Care', 'BEFORE')">
+                        <img src="https://i.imgur.com/SMN7LYMl.png" alt="Before - Ultra Prestige Restoration Care" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Before</span>
-                            <div class="gallery-caption">
-                                <span>Ultra Prestige Restoration Care</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Ultra Prestige Restoration Care</span></div>
                         </div>
                     </div>
 
-                    <!-- 14. After: Ultra Prestige Restoration Care -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/BQvkFBH.png?maxwidth=10000&fidelity=high', 'After — Ultra Prestige Restoration Care', 'AFTER')">
-                        <img src="https://i.imgur.com/BQvkFBH.png?maxwidth=10000&fidelity=high" alt="After - Ultra Prestige Restoration Care" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/BQvkFBHl.png', 'After — Ultra Prestige Restoration Care', 'AFTER')">
+                        <img src="https://i.imgur.com/BQvkFBHl.png" alt="After - Ultra Prestige Restoration Care" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag" style="background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.55); color: #4ade80;">After</span>
-                            <div class="gallery-caption">
-                                <span>Ultra Prestige Restoration Care</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Ultra Prestige Restoration Care</span></div>
                         </div>
                     </div>
 
-                    <!-- 15. Before: Showroom Exterior Protection -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/AOV31PD.png?maxwidth=10000&fidelity=high', 'Before — Showroom Exterior Protection', 'BEFORE')">
-                        <img src="https://i.imgur.com/AOV31PD.png?maxwidth=10000&fidelity=high" alt="Before - Showroom Exterior Protection" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/AOV31PDl.png', 'Before — Showroom Exterior Protection', 'BEFORE')">
+                        <img src="https://i.imgur.com/AOV31PDl.png" alt="Before - Showroom Exterior Protection" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Before</span>
-                            <div class="gallery-caption">
-                                <span>Showroom Exterior Protection</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Showroom Exterior Protection</span></div>
                         </div>
                     </div>
 
-                    <!-- 16. After: Showroom Exterior Protection -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/Fwdx4YB.png?maxwidth=10000&fidelity=high', 'After — Showroom Exterior Protection', 'AFTER')">
-                        <img src="https://i.imgur.com/Fwdx4YB.png?maxwidth=10000&fidelity=high" alt="After - Showroom Exterior Protection" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/Fwdx4YBl.png', 'After — Showroom Exterior Protection', 'AFTER')">
+                        <img src="https://i.imgur.com/Fwdx4YBl.png" alt="After - Showroom Exterior Protection" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag" style="background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.55); color: #4ade80;">After</span>
-                            <div class="gallery-caption">
-                                <span>Showroom Exterior Protection</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Showroom Exterior Protection</span></div>
                         </div>
                     </div>
 
-                    <!-- 17. Signature Gloss & Clarity -->
-                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/3ZiAEVI.png?maxwidth=10000&fidelity=high', 'Signature Gloss & Clarity — Master-level exterior finish', '')">
-                        <img src="https://i.imgur.com/3ZiAEVI.png?maxwidth=10000&fidelity=high" alt="Signature Gloss & Clarity" loading="lazy">
+                    <div class="gallery-card" onclick="openGalleryModal('https://i.imgur.com/3ZiAEVIl.png', 'Signature Gloss & Clarity — Master-level exterior finish', '')">
+                        <img src="https://i.imgur.com/3ZiAEVIl.png" alt="Signature Gloss & Clarity" width="450" height="281" loading="lazy" decoding="async">
                         <div class="gallery-overlay">
                             <span class="gallery-tag">Gallery</span>
-                            <div class="gallery-caption">
-                                <span>Signature Gloss & Clarity</span>
-                                <i class="fa-solid fa-expand"></i>
-                            </div>
+                            <div class="gallery-caption"><span>Signature Gloss & Clarity</span></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="gallery-controls">
-                    <span class="gallery-swipe-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe or scroll sideways</span>
+                    <span class="gallery-swipe-hint">&larr; Swipe or scroll sideways &rarr;</span>
                     <div class="gallery-nav-btns">
-                        <button type="button" class="gallery-nav-btn" onclick="scrollGallery(-1)" aria-label="Scroll Left">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                        <button type="button" class="gallery-nav-btn" onclick="scrollGallery(1)" aria-label="Scroll Right">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
+                        <button type="button" class="gallery-nav-btn" onclick="scrollGallery(-1)" aria-label="Scroll Left">&lsaquo;</button>
+                        <button type="button" class="gallery-nav-btn" onclick="scrollGallery(1)" aria-label="Scroll Right">&rsaquo;</button>
                     </div>
                 </div>
             </div>
@@ -2139,69 +2139,71 @@
     </section>
 
     <!-- SERVICE TERRITORIES SECTION -->
-    <section id="location" class="py-20 bg-brandDark border-t border-neutral-900">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2" style="font-family: var(--font-serif);">Our Florida <span class="text-gold">Service Territories</span></h2>
-                <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base">
-                    Click any hub marker on the Florida map below to view coverage details and book your mobile detailing or commercial fleet wash service.
-                </p>
+    <section id="location" class="territories-section">
+        <div class="territories-inner">
+            <div class="territories-header">
+                <h2>Our Florida <span class="text-gold">Service Territories</span></h2>
+                <p>Click any hub marker on the Florida map below to view coverage details and book your mobile detailing or commercial fleet wash service.</p>
             </div>
 
-            <div class="bg-brandCard border border-brandGold/30 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-center gap-4 shadow-lg shadow-brandGold/5">
-                <div class="bg-brandGold/10 text-brandGold p-3.5 rounded-xl text-xl flex-shrink-0">
-                    <i class="fa-solid fa-truck-fast"></i>
+            <div class="mobile-only-banner">
+                <div class="mobile-only-icon">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
                 </div>
-                <div class="text-center sm:text-left">
-                    <h3 class="text-white font-bold text-base sm:text-lg mb-1">Mobile Service Only</h3>
-                    <p class="text-neutral-400 text-sm">We bring our fully equipped mobile detailing units directly to your location, yard, or facility. No shop visit required—we come to you!</p>
+                <div>
+                    <h3>Mobile Service Only</h3>
+                    <p>We bring our fully equipped mobile detailing units directly to your location, yard, or facility. No shop visit required—we come to you!</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 bg-brandCard border border-brandBorder rounded-2xl overflow-hidden shadow-xl flex flex-col">
-                    <div class="px-5 py-3.5 border-b border-brandBorder flex items-center justify-between bg-neutral-900/80">
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
-                            <span class="w-2.5 h-2.5 rounded-full bg-brandGold inline-block animate-pulse"></span>
+            <div class="territories-grid">
+                <div class="map-card">
+                    <div class="map-card-top">
+                        <div class="map-live-indicator">
+                            <span class="map-live-dot"></span>
                             <span>Interactive Florida Coverage Map (13 Service Hubs)</span>
                         </div>
-                        <span class="text-xs text-neutral-400">Click a marker</span>
+                        <span style="font-size: 0.75rem; color: #b5b5b5;">Click a marker</span>
                     </div>
-                    <div id="florida-map"></div>
-                    <div id="city-pills" class="p-3.5 bg-neutral-950 border-t border-brandBorder flex flex-wrap gap-2"></div>
+                    <div id="florida-map">Loading Florida Coverage Map...</div>
+                    <div id="city-pills" class="city-pills-bar"></div>
                 </div>
 
-                <div class="bg-brandCard border border-brandBorder rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+                <div class="hub-details-card">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span id="primary-badge" class="bg-brandGold/20 text-brandGold text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-brandGold/35 hidden">Primary Hub</span>
-                            <i class="fa-solid fa-shield-halved text-brandGold/70 ml-auto"></i>
+                        <div class="hub-top-row">
+                            <span id="primary-badge" class="primary-hub-badge">Primary Hub</span>
+                            <svg class="ico text-gold" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
                         </div>
-                        <h3 id="selected-city-name" class="text-2xl font-bold mb-1 text-white">Saint Petersburg</h3>
-                        <p id="selected-city-county" class="text-xs font-semibold uppercase tracking-wider text-brandGold mb-3">Pinellas County (Primary Hub)</p>
-                        <p id="selected-city-region" class="text-sm text-neutral-400 mb-6">Our main headquarters and primary service hub for Pinellas County residential and commercial fleets.</p>
+                        <h3 id="selected-city-name">Saint Petersburg</h3>
+                        <p id="selected-city-county" class="hub-county">Pinellas County (Primary Hub)</p>
+                        <p id="selected-city-region" class="hub-desc">Our main headquarters and primary service hub for Pinellas County residential and commercial fleets.</p>
                         
-                        <div class="space-y-4 border-t border-brandBorder pt-4 text-sm">
-                            <div class="flex items-start gap-3">
-                                <div class="bg-neutral-800 p-2.5 rounded-lg text-brandGold mt-0.5"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div class="hub-meta-list">
+                            <div class="hub-meta-item">
+                                <div class="hub-meta-ico">
+                                    <svg class="ico" viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4z"/></svg>
+                                </div>
                                 <div>
-                                    <h4 class="font-semibold text-white">Mobile On-Site Service</h4>
-                                    <p class="text-neutral-400 text-xs mt-0.5">Fully equipped mobile units come directly to your home, office, or fleet yard.</p>
+                                    <h4>Mobile On-Site Service</h4>
+                                    <p>Fully equipped mobile units come directly to your home, office, or fleet yard.</p>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-3">
-                                <div class="bg-neutral-800 p-2.5 rounded-lg text-brandGold mt-0.5"><i class="fa-solid fa-phone"></i></div>
+                            <div class="hub-meta-item">
+                                <div class="hub-meta-ico">
+                                    <svg class="ico" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                                </div>
                                 <div>
-                                    <h4 class="font-semibold text-white">Direct Booking Line</h4>
-                                    <p class="text-neutral-400 text-xs mt-0.5">Call or text us at <span class="text-white font-medium">239-898-6008</span></p>
+                                    <h4>Direct Booking Line</h4>
+                                    <p>Call or text us at <span style="color:#fff; font-weight:600;">239-898-6008</span></p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-8">
-                        <a href="tel:2398986008" class="w-full bg-brandRed hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 shadow-lg shadow-brandRed/20 text-sm">
-                            <i class="fa-solid fa-calendar-check"></i> Book Service in <span id="btn-city-name">Saint Petersburg</span>
+                    <div style="margin-top: 28px;">
+                        <a href="tel:2398986008" class="btn btn-red" style="width:100%;">
+                            Book Service in <span id="btn-city-name">Saint Petersburg</span>
                         </a>
                     </div>
                 </div>
@@ -2210,20 +2212,17 @@
     </section>
 
     <!-- OUR MISSION SECTION -->
-    <section id="mission" class="py-20 bg-neutral-950 border-t border-neutral-900">
-        <div class="max-w-4xl mx-auto px-4 fade-in">
-            <div class="bg-brandCard border border-brandBorder rounded-2xl p-8 sm:p-12 text-center shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brandGold to-transparent"></div>
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brandGold/10 border border-brandGold/35 text-brandGold mb-5">
-                    <i class="fa-solid fa-bullseye text-lg"></i>
+    <section id="mission" class="mission-section">
+        <div class="mission-inner fade-in">
+            <div class="mission-box">
+                <div class="mission-icon-circle">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10 10-4.49 10-10S17.51 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3-8c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/></svg>
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-6" style="font-family: var(--font-serif);">
-                    Our <span class="text-gold">Mission</span>
-                </h2>
-                <p class="text-neutral-200 text-base sm:text-lg leading-relaxed mb-5 font-normal">
-                    At <strong class="text-white font-semibold">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong>, our mission is to deliver exceptional commercial fleet washing and premium automotive detailing services through operational excellence, reliability, and uncompromising quality.
+                <h2>Our <span class="text-gold">Mission</span></h2>
+                <p>
+                    At <strong style="color:#fff;">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong>, our mission is to deliver exceptional commercial fleet washing and premium automotive detailing services through operational excellence, reliability, and uncompromising quality.
                 </p>
-                <p class="text-neutral-400 text-base sm:text-lg leading-relaxed font-light">
+                <p>
                     We are committed to protecting our clients' investments, enhancing vehicle presentation, and building lasting partnerships through innovative solutions, professionalism, and superior customer service.
                 </p>
             </div>
@@ -2233,36 +2232,32 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <img src="https://i.imgur.com/nwFSbwf.png?maxwidth=10000&fidelity=high" alt="KW Commercial LLC Logo" class="footer-logo">
+            <img src="https://i.imgur.com/nwFSbwfm.png" alt="KW Commercial LLC Logo" width="97" height="64" loading="lazy" decoding="async" class="footer-logo">
             <p>&copy; 2024 KW COMMERCIAL FLEET WASHING & MOBILE DETAILING LLC</p>
             <div class="footer-address">7901 4th St N St 300 &bull; St Petersburg, FL 33702</div>
             <div class="footer-policy-links">
                 <button type="button" class="footer-policy-btn" onclick="openPoliciesModal()">Official Service Policies &amp; Customer Terms</button>
                 <button type="button" class="footer-policy-btn" onclick="openPoliciesModal()">48-Hour Rain Protection Guarantee</button>
             </div>
-            <img src="https://i.imgur.com/VzYizHJ.png?maxwidth=10000&fidelity=high" alt="Accepted Payment Methods: Credit cards, debit card, Visa, Mastercard, Apple Pay, Cash App, Zelle, Cash" class="footer-payment-img">
+            <img src="https://i.imgur.com/VzYizHJm.png" alt="Accepted Payment Methods: Credit cards, debit card, Visa, Mastercard, Apple Pay, Cash App, Zelle, Cash" width="300" height="42" loading="lazy" decoding="async" class="footer-payment-img">
         </div>
     </footer>
 
-    <!-- MOBILE STICKY CONCIERGE BAR (MOBILE ONLY) -->
+    <!-- MOBILE STICKY CONCIERGE BAR -->
     <div class="mobile-sticky-bar">
         <a href="#services" class="mobile-bar-btn" style="background: #161616; color: #ffffff; border: 1px solid #2b2b2b;">
-            <i class="fa-solid fa-layer-group text-gold"></i>
             <span>Services</span>
         </a>
         <a href="#membership" class="mobile-bar-btn" style="background: #161616; color: #ffffff; border: 1px solid #2b2b2b;">
-            <i class="fa-solid fa-crown text-gold"></i>
             <span>VIP Plans</span>
         </a>
         <a href="tel:2398986008" class="mobile-bar-btn" style="background: #E31B23; color: #ffffff;">
-            <i class="fa-solid fa-phone"></i>
             <span>Book Us</span>
         </a>
     </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- JAVASCRIPT (Deferred Execution + Lazy Map Initialization with API Key Restored) -->
     <script>
-        // Pressure-Wash / Showroom Polish Wipe Rotator (Dirty-to-Clean Sweep)
         (function initHeroWashWipe() {
             const washStage = document.getElementById('heroWashStage');
             const heroTitleEl = document.getElementById('heroDynamicTitle');
@@ -2282,28 +2277,27 @@
             let currentIdx = 0;
 
             setInterval(() => {
-                // Step 1: Slightly mist/blur outgoing text before spray jet passes
                 heroTitleEl.classList.remove('rinsing-in');
                 heroTextEl.classList.remove('rinsing-in');
                 heroTitleEl.classList.add('dirty-mist');
                 heroTextEl.classList.add('dirty-mist');
 
                 setTimeout(() => {
-                    // Step 2: Swap copy and trigger high-pressure polish sweep across stage
                     currentIdx = (currentIdx + 1) % slides.length;
                     heroTitleEl.innerHTML = slides[currentIdx].title;
                     heroTextEl.innerHTML = slides[currentIdx].subtext;
 
                     heroTitleEl.classList.remove('dirty-mist');
                     heroTextEl.classList.remove('dirty-mist');
-
-                    // Restart CSS keyframe sweep cleanly
                     washStage.classList.remove('spraying');
-                    void washStage.offsetWidth;
-                    washStage.classList.add('spraying');
 
-                    heroTitleEl.classList.add('rinsing-in');
-                    heroTextEl.classList.add('rinsing-in');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            washStage.classList.add('spraying');
+                            heroTitleEl.classList.add('rinsing-in');
+                            heroTextEl.classList.add('rinsing-in');
+                        });
+                    });
                 }, 320);
             }, 4800);
         })();
@@ -2312,43 +2306,26 @@
             const now = new Date();
             const day = now.getDay();
             const hour = now.getHours();
-
             const statusDot = document.getElementById('statusDot');
             const statusText = document.getElementById('statusText');
+            if (!statusDot || !statusText) return;
 
             const isWorkingDay = (day >= 1 && day <= 6);
             const isWorkingHour = (hour >= 5 && hour < 18);
-
-            if (isWorkingDay && isWorkingHour) {
-                statusDot.className = 'status-dot open';
-                statusText.innerText = 'Open Now';
-            } else {
-                statusDot.className = 'status-dot closed';
-                statusText.innerText = 'Closed Now';
-            }
+            statusDot.className = isWorkingDay && isWorkingHour ? 'status-dot open' : 'status-dot closed';
+            statusText.innerText = isWorkingDay && isWorkingHour ? 'Open Now' : 'Closed Now';
         }
-
         updateBusinessStatus();
         setInterval(updateBusinessStatus, 60000);
 
         const menuToggle = document.getElementById('menuToggle');
         const mainNav = document.getElementById('mainNav').querySelector('ul');
+        menuToggle.addEventListener('click', () => mainNav.classList.toggle('active'));
+        mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mainNav.classList.remove('active')));
 
-        menuToggle.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
-        });
-
-        mainNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mainNav.classList.remove('active');
-            });
-        });
-
-        // Interactive Tier Filter Switcher
         function filterPlans(planKey, btn) {
             document.querySelectorAll('.tier-tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
             document.querySelectorAll('.vertical-plan-row').forEach(row => {
                 if (planKey === 'all' || row.getAttribute('data-plan') === planKey) {
                     row.classList.remove('hidden-plan');
@@ -2360,23 +2337,15 @@
 
         function toggleMemberDiscount() {
             const isChecked = document.getElementById('discountToggle').checked;
-            const priceElements = document.querySelectorAll('.h-addon-price');
-
-            priceElements.forEach(el => {
+            document.querySelectorAll('.h-addon-price').forEach(el => {
                 const minAttr = el.getAttribute('data-min');
                 const maxAttr = el.getAttribute('data-max');
-
                 if (minAttr && maxAttr) {
                     const min = parseFloat(minAttr);
                     const max = parseFloat(maxAttr);
-
-                    if (isChecked) {
-                        const discountedMin = Math.round(min * 0.75);
-                        const discountedMax = Math.round(max * 0.75);
-                        el.innerText = `$${discountedMin} - $${discountedMax}`;
-                    } else {
-                        el.innerText = `$${min} - $${max}`;
-                    }
+                    el.innerText = isChecked
+                        ? `$${Math.round(min * 0.75)} - $${Math.round(max * 0.75)}`
+                        : `$${min} - $${max}`;
                 }
             });
         }
@@ -2390,11 +2359,9 @@
 
         function openModal(title, items, imageUrl) {
             modalTitle.innerText = title;
-
             if (modalVipPrompt) {
                 modalVipPrompt.style.display = (title === 'Cars & Standard Vehicles') ? 'block' : 'none';
             }
-
             if (imageUrl) {
                 modalImage.src = imageUrl;
                 modalImage.alt = title;
@@ -2403,44 +2370,36 @@
                 modalImageWrap.style.display = 'none';
                 modalImage.src = '';
             }
-
-            modalPriceList.innerHTML = '';
-            items.forEach(item => {
-                const name = typeof item === 'object' ? item.name : item;
-                const price = typeof item === 'object' ? item.price : '';
-                const tierHTML = `
-                    <div class="vehicle-tier">
-                        <span class="tier-name">${name}</span>
-                        <span class="tier-price">${price}</span>
-                    </div>
-                `;
-                modalPriceList.innerHTML += tierHTML;
-            });
+            modalPriceList.innerHTML = items.map(item => `
+                <div class="vehicle-tier">
+                    <span class="tier-name">${typeof item === 'object' ? item.name : item}</span>
+                    <span class="tier-price">${typeof item === 'object' ? item.price : ''}</span>
+                </div>
+            `).join('');
             modal.classList.add('active');
         }
-
         function closeModal() { modal.classList.remove('active'); }
-        modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
         const correctionModal = document.getElementById('correctionModal');
         function openCorrectionModal() { correctionModal.classList.add('active'); }
         function closeCorrectionModal() { correctionModal.classList.remove('active'); }
-        correctionModal.addEventListener('click', function(e) { if (e.target === correctionModal) closeCorrectionModal(); });
+        correctionModal.addEventListener('click', e => { if (e.target === correctionModal) closeCorrectionModal(); });
 
         const ceramicModal = document.getElementById('ceramicModal');
         function openCeramicModal() { ceramicModal.classList.add('active'); }
         function closeCeramicModal() { ceramicModal.classList.remove('active'); }
-        ceramicModal.addEventListener('click', function(e) { if (e.target === ceramicModal) closeCeramicModal(); });
+        ceramicModal.addEventListener('click', e => { if (e.target === ceramicModal) closeCeramicModal(); });
 
         const policiesModal = document.getElementById('policiesModal');
         function openPoliciesModal() { policiesModal.classList.add('active'); }
         function closePoliciesModal() { policiesModal.classList.remove('active'); }
-        policiesModal.addEventListener('click', function(e) { if (e.target === policiesModal) closePoliciesModal(); });
+        policiesModal.addEventListener('click', e => { if (e.target === policiesModal) closePoliciesModal(); });
 
         const contactModal = document.getElementById('contactModal');
         function openContactModal() { contactModal.classList.add('active'); }
         function closeContactModal() { contactModal.classList.remove('active'); }
-        contactModal.addEventListener('click', function(e) { if (e.target === contactModal) closeContactModal(); });
+        contactModal.addEventListener('click', e => { if (e.target === contactModal) closeContactModal(); });
 
         function scrollGallery(direction) {
             const track = document.getElementById('workGalleryTrack');
@@ -2458,17 +2417,17 @@
             lightboxImg.src = imgSrc;
             lightboxCaption.innerText = caption || '';
             if (headerText) {
-                lightboxHeaderTitle.innerHTML = `<i class="fa-solid fa-crown"></i> ${headerText}`;
+                lightboxHeaderTitle.innerHTML = `<svg class="ico" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> ${headerText}`;
                 lightboxHeaderTitle.style.display = 'inline-flex';
             } else {
                 lightboxHeaderTitle.style.display = 'none';
             }
             galleryModal.classList.add('active');
         }
-
         function closeGalleryModal() { galleryModal.classList.remove('active'); }
-        galleryModal.addEventListener('click', function(e) { if (e.target === galleryModal) closeGalleryModal(); });
+        galleryModal.addEventListener('click', e => { if (e.target === galleryModal) closeGalleryModal(); });
 
+        /* --- CITIES & LAZY-LOADED LEAFLET MAP --- */
         const cities = [
             { name: "Saint Petersburg", lat: 27.7676, lng: -82.6403, region: "Pinellas County (Primary Hub)", desc: "Our main headquarters and primary service hub for Pinellas County residential and commercial fleets.", isPrimary: true },
             { name: "Tampa", lat: 27.9506, lng: -82.4572, region: "Hillsborough County", desc: "Full commercial fleet washing and mobile detailing across Tampa Bay and surrounding business parks.", isPrimary: false },
@@ -2487,59 +2446,17 @@
 
         let activeCityIndex = 0;
         let mapMarkers = [];
-
-        const floridaMap = L.map('florida-map', {
-            center: [27.35, -81.45],
-            zoom: 7,
-            scrollWheelZoom: false
-        });
-
-        L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_581f_1_33ea9c270abd01855e4ca056', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            maxZoom: 18
-        }).addTo(floridaMap);
-
-        function createMapDotIcon(isActive) {
-            const size = isActive ? 20 : 15;
-            return L.divIcon({
-                className: '',
-                html: `<div class="kw-map-dot ${isActive ? 'active' : ''}"></div>`,
-                iconSize: [size, size],
-                iconAnchor: [size / 2, size / 2]
-            });
-        }
-
-        cities.forEach((city, index) => {
-            const marker = L.marker([city.lat, city.lng], {
-                icon: createMapDotIcon(index === activeCityIndex)
-            }).addTo(floridaMap);
-
-            marker.bindTooltip(city.name, {
-                direction: 'top',
-                offset: [0, -10],
-                className: 'kw-map-tooltip'
-            });
-
-            marker.on('click', () => { selectCity(index); });
-            mapMarkers.push(marker);
-        });
-
-        mapMarkers[0].openTooltip();
+        let leafletInitialized = false;
 
         function renderCityPills() {
             const pillsContainer = document.getElementById('city-pills');
             pillsContainer.innerHTML = '';
-
             cities.forEach((city, index) => {
                 const isSelected = index === activeCityIndex;
                 const pill = document.createElement('button');
                 pill.type = 'button';
-                pill.className = `px-2.5 py-1 rounded-full text-xs font-medium transition flex items-center gap-1.5 border ${
-                    isSelected
-                        ? 'bg-brandGold text-black font-semibold border-brandGold shadow-md shadow-brandGold/30'
-                        : 'bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-brandGold/60 hover:text-white'
-                }`;
-                pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-brandRed' : 'bg-brandGold'}"></span>${city.name}`;
+                pill.className = `city-pill-btn ${isSelected ? 'selected' : ''}`;
+                pill.innerHTML = `<span class="city-pill-dot"></span>${city.name}`;
                 pill.onclick = () => selectCity(index);
                 pillsContainer.appendChild(pill);
             });
@@ -2561,31 +2478,102 @@
                 primaryBadge.classList.add('hidden');
             }
 
-            mapMarkers.forEach((marker, i) => {
-                marker.setIcon(createMapDotIcon(i === index));
-                if (i === index) {
-                    marker.openTooltip();
-                } else {
-                    marker.closeTooltip();
-                }
-            });
-
+            if (leafletInitialized && window.L) {
+                mapMarkers.forEach((marker, i) => {
+                    const isAct = i === index;
+                    const size = isAct ? 20 : 15;
+                    marker.setIcon(L.divIcon({
+                        className: '',
+                        html: `<div class="kw-map-dot ${isAct ? 'active' : ''}"></div>`,
+                        iconSize: [size, size],
+                        iconAnchor: [size / 2, size / 2]
+                    }));
+                    if (isAct) marker.openTooltip();
+                    else marker.closeTooltip();
+                });
+            }
             renderCityPills();
         }
 
         renderCityPills();
 
-        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.01 };
-        const observer = new IntersectionObserver((entries, observer) => {
+        function loadLeafletAndInitMap() {
+            if (leafletInitialized) return;
+            leafletInitialized = true;
+
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            document.head.appendChild(link);
+
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            script.onload = () => {
+                const mapEl = document.getElementById('florida-map');
+                mapEl.innerHTML = '';
+                const floridaMap = L.map('florida-map', {
+                    center: [27.35, -81.45],
+                    zoom: 7,
+                    scrollWheelZoom: false
+                });
+
+                L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_581f_1_33ea9c270abd01855e4ca056', {
+                    attribution: '&copy; OpenStreetMap &copy; CARTO',
+                    maxZoom: 18
+                }).addTo(floridaMap);
+
+                cities.forEach((city, index) => {
+                    const isAct = index === activeCityIndex;
+                    const size = isAct ? 20 : 15;
+                    const marker = L.marker([city.lat, city.lng], {
+                        icon: L.divIcon({
+                            className: '',
+                            html: `<div class="kw-map-dot ${isAct ? 'active' : ''}"></div>`,
+                            iconSize: [size, size],
+                            iconAnchor: [size / 2, size / 2]
+                        })
+                    }).addTo(floridaMap);
+
+                    marker.bindTooltip(city.name, {
+                        direction: 'top',
+                        offset: [0, -10],
+                        className: 'kw-map-tooltip'
+                    });
+
+                    marker.on('click', () => selectCity(index));
+                    mapMarkers.push(marker);
+                });
+
+                if (mapMarkers[activeCityIndex]) {
+                    mapMarkers[activeCityIndex].openTooltip();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        const locationSection = document.getElementById('location');
+        if ('IntersectionObserver' in window && locationSection) {
+            const mapObserver = new IntersectionObserver((entries, obs) => {
+                if (entries[0].isIntersecting) {
+                    loadLeafletAndInitMap();
+                    obs.disconnect();
+                }
+            }, { rootMargin: '300px' });
+            mapObserver.observe(locationSection);
+        } else {
+            loadLeafletAndInitMap();
+        }
+
+        const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
+                    obs.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { rootMargin: '0px', threshold: 0.01 });
 
-        document.querySelectorAll('.fade-in').forEach(element => { observer.observe(element); });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
 
 </body>
