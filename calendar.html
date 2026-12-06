@@ -6,111 +6,485 @@
   <meta name="description" content="Book luxury mobile fleet washing and commercial auto detailing online with KW Commercial Fleet Washing & Mobile Detailing LLC.">
   <title>KW Commercial Fleet Washing & Mobile Detailing LLC - Book & Pay</title>
 
-  <!-- Parallel Preconnect Hints (Max 3 Critical Origins for Mobile First Paint) -->
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <!-- Parallel Preconnect Hints (Critical Origins for Mobile First Paint) -->
   <link rel="preconnect" href="https://rqvxkvbkgrplhrsvibve.supabase.co" crossorigin>
   <link rel="preconnect" href="https://i.imgur.com" crossorigin>
 
-  <!-- Critical Inline Base Styles so First Contentful Paint Fires Immediately -->
+  <!-- Self-Contained Pre-Compiled Tailwind & Custom Styles (Zero Render-Blocking Requests) -->
   <style>
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #27272a; }
     html, body {
       background-color: #000000;
       color: #ffffff;
       margin: 0;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-  </style>
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    button, input, select { font-family: inherit; font-size: 100%; color: inherit; }
+    button { background-color: transparent; background-image: none; cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    img, svg { display: block; vertical-align: middle; }
+    a { color: inherit; text-decoration: inherit; }
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS Client Library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    /* Display & Layout */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline { display: inline; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .inset-0 { inset: 0px; }
+    .inset-y-0 { top: 0px; bottom: 0px; }
+    .top-4 { top: 1rem; }
+    .top-full { top: 100%; }
+    .right-2\.5 { right: 0.625rem; }
+    .right-4 { right: 1rem; }
+    .left-0 { left: 0px; }
+    .left-3 { left: 0.75rem; }
+    .right-0 { right: 0px; }
+    .z-50 { z-index: 50; }
 
-  <style>
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    /* Flexbox & Grid */
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-shrink { flex-shrink: 1; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .flex-grow { flex-grow: 1; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-start { justify-content: flex-start; }
+    .justify-end { justify-content: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+
+    /* Gaps & Spacing */
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-2\.5 { column-gap: 0.625rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-zinc-800\/60 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(39, 39, 42, 0.6); }
+
+    /* Sizing */
+    .w-1\.5 { width: 0.375rem; }
+    .w-2 { width: 0.5rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .w-1\/3 { width: 33.333333%; }
+    .w-auto { width: auto; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0px; }
+    .max-w-\[130px\] { max-width: 130px; }
+    .max-w-\[175px\] { max-width: 175px; }
+    .max-w-\[190px\] { max-width: 190px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-11 { height: 2.75rem; }
+    .min-h-\[20px\] { min-height: 20px; }
+    .min-h-\[260px\] { min-height: 260px; }
+    .min-h-screen { min-height: 100vh; }
+    .max-h-36 { max-height: 9rem; }
+    .max-h-44 { max-height: 11rem; }
+    .max-h-48 { max-height: 12rem; }
+    .max-h-56 { max-height: 14rem; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+
+    /* Padding & Margin */
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-3\.5 { padding-top: 0.875rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pl-0\.5 { padding-left: 0.125rem; }
+    .pl-9 { padding-left: 2.25rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-3 { padding-right: 0.75rem; }
+    .pr-14 { padding-right: 3.5rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+    .mx-3 { margin-left: 0.75rem; margin-right: 0.75rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .ml-2 { margin-left: 0.5rem; }
+
+    /* Typography */
+    .font-sans { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-\[8px\] { font-size: 8px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-\[15px\] { font-size: 15px; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .uppercase { text-transform: uppercase; }
+    .normal-case { text-transform: none; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .underline { text-decoration-line: underline; }
+    .line-through { text-decoration-line: line-through; }
+    .underline-offset-2 { text-underline-offset: 2px; }
+    .decoration-zinc-600 { text-decoration-color: #52525b; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Colors & Backgrounds */
+    .bg-black { background-color: #000000; }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+    .bg-black\/85 { background-color: rgba(0, 0, 0, 0.85); }
+    .bg-black\/90 { background-color: rgba(0, 0, 0, 0.9); }
+    .bg-zinc-950 { background-color: #09090b; }
+    .bg-zinc-950\/30 { background-color: rgba(9, 9, 11, 0.3); }
+    .bg-zinc-950\/60 { background-color: rgba(9, 9, 11, 0.6); }
+    .bg-zinc-950\/70 { background-color: rgba(9, 9, 11, 0.7); }
+    .bg-zinc-950\/90 { background-color: rgba(9, 9, 11, 0.9); }
+    .bg-zinc-900 { background-color: #18181b; }
+    .bg-zinc-900\/90 { background-color: rgba(24, 24, 27, 0.9); }
+    .bg-zinc-800 { background-color: #27272a; }
+    .bg-zinc-600 { background-color: #52525b; }
+    .bg-white { background-color: #ffffff; }
+    .bg-red-800 { background-color: #991b1b; }
+    .bg-red-600 { background-color: #dc2626; }
+    .bg-red-600\/20 { background-color: rgba(220, 38, 38, 0.2); }
+    .bg-red-400 { background-color: #f87171; }
+    .bg-red-950\/30 { background-color: rgba(69, 10, 10, 0.3); }
+    .bg-emerald-950\/25 { background-color: rgba(2, 44, 34, 0.25); }
+    .bg-emerald-950\/30 { background-color: rgba(2, 44, 34, 0.3); }
+    .bg-emerald-950\/60 { background-color: rgba(2, 44, 34, 0.6); }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-\[\#C59B27\] { background-color: #C59B27; }
+    .bg-\[\#C59B27\]\/10 { background-color: rgba(197, 155, 39, 0.1); }
+    .bg-\[\#C59B27\]\/15 { background-color: rgba(197, 155, 39, 0.15); }
+    .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+    .from-zinc-950 { --tw-gradient-from: #09090b; --tw-gradient-to: rgba(9, 9, 11, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-zinc-900\/80 { --tw-gradient-to: rgba(24, 24, 27, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(24, 24, 27, 0.8), var(--tw-gradient-to); }
+    .to-zinc-950 { --tw-gradient-to: #09090b; }
+
+    /* Text Colors (High-Contrast WCAG AA Compliant) */
+    .text-white { color: #ffffff; }
+    .text-black { color: #000000; }
+    .text-zinc-100 { color: #f4f4f5; }
+    .text-zinc-200 { color: #e4e4e7; }
+    .text-zinc-300 { color: #d4d4d8; }
+    .text-zinc-400 { color: #a1a1aa; }
+    .text-zinc-500 { color: #71717a; }
+    .text-red-100 { color: #fee2e2; }
+    .text-red-300 { color: #fca5a5; }
+    .text-red-400 { color: #f87171; }
+    .text-red-500 { color: #ef4444; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-\[\#C59B27\] { color: #C59B27; }
+    .placeholder-zinc-500::placeholder { color: #71717a; }
+    .accent-red-600 { accent-color: #dc2626; }
+    .accent-\[\#C59B27\] { accent-color: #C59B27; }
+    .selection\:bg-\[\#C59B27\]::selection { background-color: #C59B27; }
+    .selection\:text-black::selection { color: #000000; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-x { border-left-width: 1px; border-right-width: 1px; }
+    .border-dashed { border-style: dashed; }
+    .border-zinc-900 { border-color: #18181b; }
+    .border-zinc-900\/50 { border-color: rgba(24, 24, 27, 0.5); }
+    .border-zinc-900\/90 { border-color: rgba(24, 24, 27, 0.9); }
+    .border-zinc-800 { border-color: #27272a; }
+    .border-zinc-800\/80 { border-color: rgba(39, 39, 42, 0.8); }
+    .border-zinc-800\/90 { border-color: rgba(39, 39, 42, 0.9); }
+    .border-zinc-700 { border-color: #3f3f46; }
+    .border-red-500 { border-color: #ef4444; }
+    .border-red-500\/60 { border-color: rgba(239, 68, 68, 0.6); }
+    .border-red-600 { border-color: #dc2626; }
+    .border-red-600\/40 { border-color: rgba(220, 38, 38, 0.4); }
+    .border-red-600\/50 { border-color: rgba(220, 38, 38, 0.5); }
+    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3); }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+    .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.5); }
+    .border-\[\#8A6814\]\/40 { border-color: rgba(138, 104, 20, 0.4); }
+    .border-\[\#8A6814\]\/50 { border-color: rgba(138, 104, 20, 0.5); }
+    .border-\[\#8A6814\]\/60 { border-color: rgba(138, 104, 20, 0.6); }
+    .border-\[\#C59B27\] { border-color: #C59B27; }
+    .border-\[\#C59B27\]\/40 { border-color: rgba(197, 155, 39, 0.4); }
+    .border-\[\#C59B27\]\/45 { border-color: rgba(197, 155, 39, 0.45); }
+    .border-\[\#C59B27\]\/50 { border-color: rgba(197, 155, 39, 0.5); }
+    .border-\[\#C59B27\]\/55 { border-color: rgba(197, 155, 39, 0.55); }
+    .border-\[\#C59B27\]\/60 { border-color: rgba(197, 155, 39, 0.6); }
+    .border-\[\#C59B27\]\/70 { border-color: rgba(197, 155, 39, 0.7); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Effects, Transforms, Overflow & Interactivity */
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75); }
+    .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.35); }
+    .shadow-red-950\/50 { --tw-shadow-color: rgba(69, 10, 10, 0.5); }
+    .shadow-red-950\/70 { --tw-shadow-color: rgba(69, 10, 10, 0.7); }
+    .shadow-\[\#C59B27\]\/10 { --tw-shadow-color: rgba(197, 155, 39, 0.1); }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-85 { opacity: 0.85; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .object-contain { object-fit: contain; }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .filter { filter: var(--tw-drop-shadow); }
+    .drop-shadow-\[0_0_12px_rgba\(197\,155\,39\,0\.28\)\] { --tw-drop-shadow: drop-shadow(0 0 12px rgba(197, 155, 39, 0.28)); filter: var(--tw-drop-shadow); }
+    .scale-75 { transform: scale(0.75); }
+    .scale-\[1\.03\] { transform: scale(1.03); }
+    .origin-left { transform-origin: left; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .pointer-events-none { pointer-events: none; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+
+    /* Hover, Focus & Disabled States */
+    .hover\:bg-red-700:hover { background-color: #b91c1c; }
+    .hover\:bg-red-600\/30:hover { background-color: rgba(220, 38, 38, 0.3); }
+    .hover\:bg-\[\#d8ad34\]:hover { background-color: #d8ad34; }
+    .hover\:bg-\[\#C59B27\]\/25:hover { background-color: rgba(197, 155, 39, 0.25); }
+    .hover\:bg-zinc-950:hover { background-color: #09090b; }
+    .hover\:bg-zinc-900:hover { background-color: #18181b; }
+    .hover\:bg-zinc-800:hover { background-color: #27272a; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-\[\#C59B27\]:hover { color: #C59B27; }
+    .hover\:text-\[\#e0b73b\]:hover { color: #e0b73b; }
+    .hover\:text-red-400:hover { color: #f87171; }
+    .hover\:text-emerald-300:hover { color: #6ee7b7; }
+    .hover\:border-zinc-700:hover { border-color: #3f3f46; }
+    .hover\:border-zinc-600:hover { border-color: #52525b; }
+    .hover\:border-red-600\/50:hover { border-color: rgba(220, 38, 38, 0.5); }
+    .hover\:border-\[\#C59B27\]:hover { border-color: #C59B27; }
+    .hover\:border-\[\#C59B27\]\/60:hover { border-color: rgba(197, 155, 39, 0.6); }
+    .hover\:border-emerald-400\/60:hover { border-color: rgba(52, 211, 153, 0.6); }
+    .hover\:underline:hover { text-decoration-line: underline; }
+    .hover\:decoration-\[\#C59B27\]:hover { text-decoration-color: #C59B27; }
+    .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+    .focus\:border-\[\#C59B27\]:focus { border-color: #C59B27; }
+    .disabled\:bg-zinc-900:disabled { background-color: #18181b; }
+    .disabled\:text-zinc-300:disabled { color: #d4d4d8; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:justify-end { justify-content: flex-end; }
+      .sm\:w-1\/2 { width: 50%; }
+      .sm\:w-auto { width: auto; }
+      .sm\:h-11 { height: 2.75rem; }
+      .sm\:h-13 { height: 3.25rem; }
+      .sm\:min-h-\[296px\] { min-height: 296px; }
+      .sm\:max-w-\[190px\] { max-width: 190px; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:text-left { text-align: left; }
+      .sm\:text-\[11px\] { font-size: 11px; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-\[15px\] { font-size: 15px; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
     }
-    ::-webkit-scrollbar-track {
-      background: #09090b;
+
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:justify-end { justify-content: flex-end; }
+      .md\:w-auto { width: auto; }
+      .md\:h-12 { height: 3rem; }
+      .md\:min-h-\[312px\] { min-height: 312px; }
+      .md\:px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+      .md\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
     }
-    ::-webkit-scrollbar-thumb {
-      background: #423310;
-      border-radius: 3px;
+
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none !important; }
+      .lg\:block { display: block !important; }
+      .lg\:sticky { position: sticky; }
+      .lg\:top-4 { top: 1rem; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:gap-5 { gap: 1.25rem; }
+      .lg\:p-6 { padding: 1.5rem; }
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C59B27;
+
+    /* Keyframes & Custom Scrollbar */
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
     }
+    @keyframes pulse {
+      50% { opacity: 0.5; }
+    }
+    .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #423310; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C59B27; }
 
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes modalPopIn {
-      from {
-        opacity: 0;
-        transform: scale(0.95) translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-
     @keyframes goldGlowPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.22);
-      }
-      50% {
-        box-shadow: 0 0 16px 2px rgba(197, 155, 39, 0.32);
-      }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.22); }
+      50% { box-shadow: 0 0 16px 2px rgba(197, 155, 39, 0.32); }
     }
-
-    .animate-fade-up {
-      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .animate-modal-pop {
-      animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .animate-gold-glow {
-      animation: goldGlowPulse 2.8s ease-in-out infinite;
-    }
+    .animate-fade-up { animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-modal-pop { animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-gold-glow { animation: goldGlowPulse 2.8s ease-in-out infinite; }
 
     .calendar-day-btn {
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .calendar-day-btn:not(:disabled):hover {
-      transform: translateY(-2px) scale(1.03);
-    }
-    .calendar-day-btn:not(:disabled):active {
-      transform: scale(0.96);
-    }
+    .calendar-day-btn:not(:disabled):hover { transform: translateY(-2px) scale(1.03); }
+    .calendar-day-btn:not(:disabled):active { transform: scale(0.96); }
 
     .time-slot-btn, .vehicle-card-btn {
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .time-slot-btn:not(:disabled):hover, .vehicle-card-btn:hover {
-      transform: translateY(-2px);
-    }
-    .time-slot-btn:not(:disabled):active, .vehicle-card-btn:active {
-      transform: scale(0.98);
-    }
+    .time-slot-btn:not(:disabled):hover, .vehicle-card-btn:hover { transform: translateY(-2px); }
+    .time-slot-btn:not(:disabled):active, .vehicle-card-btn:active { transform: scale(0.98); }
   </style>
+
+  <!-- Supabase JS Client Library (Deferred so Render is Never Blocked) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
 <body class="bg-black text-white min-h-screen px-2.5 py-3 sm:px-5 md:px-7 md:py-5 flex flex-col items-center justify-start font-sans antialiased selection:bg-[#C59B27] selection:text-black">
 
   <!-- Services Alert Notification Popup Modal -->
   <div id="servicesAlertModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-opacity duration-300">
     <div class="animate-modal-pop bg-zinc-950 border border-[#C59B27]/60 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative">
-      <button type="button" onclick="closeServicesAlert()" aria-label="Close alert" class="absolute top-4 right-4 text-zinc-400 hover:text-[#C59B27] text-lg font-bold transition">
+      <button type="button" onclick="closeServicesAlert()" aria-label="Close alert" class="absolute top-4 right-4 text-zinc-300 hover:text-[#C59B27] text-lg font-bold transition">
         &times;
       </button>
 
@@ -152,9 +526,9 @@
           <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
             Personalized Vehicle Care Profile
           </h3>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Save up to <strong class="text-[#C59B27]">4 vehicles</strong> with custom care preferences and select the vehicle for this appointment.</p>
+          <p class="text-[11px] text-zinc-300 mt-0.5">Save up to <strong class="text-[#C59B27]">4 vehicles</strong> with custom care preferences and select the vehicle for this appointment.</p>
         </div>
-        <button type="button" onclick="closeVehicleProfileModal()" aria-label="Close garage modal" class="text-zinc-400 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
+        <button type="button" onclick="closeVehicleProfileModal()" aria-label="Close garage modal" class="text-zinc-300 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
           &times;
         </button>
       </div>
@@ -175,7 +549,7 @@
       <div id="addVehicleFormBox" class="hidden animate-fade-up p-3.5 bg-black border border-[#C59B27]/50 rounded-xl space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-[#C59B27] uppercase tracking-wider">Add Vehicle to Garage (Max 4)</span>
-          <button type="button" onclick="toggleAddVehicleForm(false)" class="text-xs text-zinc-400 hover:text-white">&times; Close</button>
+          <button type="button" onclick="toggleAddVehicleForm(false)" class="text-xs text-zinc-300 hover:text-white">&times; Close</button>
         </div>
 
         <!-- Car Brand Logo Selector Grid -->
@@ -189,30 +563,30 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <div>
-            <label class="block text-[11px] text-zinc-400 mb-1">Year</label>
+            <label class="block text-[11px] text-zinc-300 mb-1">Year</label>
             <input type="text" id="vehYear" placeholder="2024" maxlength="4" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
           </div>
           <div>
-            <label class="block text-[11px] text-zinc-400 mb-1">Make / Brand *</label>
+            <label class="block text-[11px] text-zinc-300 mb-1">Make / Brand *</label>
             <input type="text" id="vehMake" oninput="handleCustomBrandInput(this.value)" placeholder="e.g. Toyota" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
           </div>
           <div class="col-span-2 sm:col-span-1">
-            <label class="block text-[11px] text-zinc-400 mb-1">Model *</label>
+            <label class="block text-[11px] text-zinc-300 mb-1">Model *</label>
             <input type="text" id="vehModel" placeholder="e.g. Camry / F-150" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
-            <label class="block text-[11px] text-zinc-400 mb-1">Exterior Color</label>
+            <label class="block text-[11px] text-zinc-300 mb-1">Exterior Color</label>
             <input type="text" id="vehColor" placeholder="e.g. Black Sapphire" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
           </div>
           <div>
-            <label class="block text-[11px] text-zinc-400 mb-1">License Plate</label>
+            <label class="block text-[11px] text-zinc-300 mb-1">License Plate</label>
             <input type="text" id="vehPlate" placeholder="Optional" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white uppercase focus:outline-none focus:border-[#C59B27]">
           </div>
           <div>
-            <label class="block text-[11px] text-zinc-400 mb-1">Vehicle Category *</label>
+            <label class="block text-[11px] text-zinc-300 mb-1">Vehicle Category *</label>
             <select id="vehCategory" class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
               <option value="Coupe">Coupe</option>
               <option value="Sedan" selected>Sedan</option>
@@ -225,7 +599,7 @@
         </div>
 
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Personalized Care Preferences &amp; Paint/Interior Notes</label>
+          <label class="block text-[11px] text-zinc-300 mb-1">Personalized Care Preferences &amp; Paint/Interior Notes</label>
           <input type="text" id="vehCareNotes" placeholder="e.g. Ceramic coated, matte PPF on hood, leather conditioner, no tire shine..." class="w-full bg-zinc-950 border border-zinc-800 rounded p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
         </div>
 
@@ -255,9 +629,9 @@
               Black Label VIP
             </span>
           </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Live Order View <span id="ovOrderNumber" class="text-zinc-400 text-xs font-mono"></span></h3>
+          <h3 class="text-base sm:text-lg font-bold text-white">Live Order View <span id="ovOrderNumber" class="text-zinc-300 text-xs font-mono"></span></h3>
         </div>
-        <button type="button" onclick="closeLiveOrderModal()" aria-label="Close live order modal" class="text-zinc-400 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
+        <button type="button" onclick="closeLiveOrderModal()" aria-label="Close live order modal" class="text-zinc-300 hover:text-white bg-black border border-zinc-800 rounded-lg px-2.5 py-1 text-base font-bold transition">
           &times;
         </button>
       </div>
@@ -266,7 +640,7 @@
       <div class="p-3 bg-black border border-zinc-800 rounded-xl space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-bold uppercase tracking-wider text-[#C59B27]">Your Account Orders</span>
-          <span class="text-[10px] text-zinc-400">Tap an order to track live</span>
+          <span class="text-[10px] text-zinc-300">Tap an order to track live</span>
         </div>
         <div id="accountOrdersList" class="space-y-1.5 max-h-36 overflow-y-auto pr-1"></div>
       </div>
@@ -274,7 +648,7 @@
       <!-- Active Order Live Detail Panel -->
       <div id="activeOrderTrackerBody" class="hidden space-y-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs text-zinc-400 font-semibold">Current Service Status</span>
+          <span class="text-xs text-zinc-300 font-semibold">Current Service Status</span>
           <span id="ovStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50">
             Confirmed
           </span>
@@ -283,8 +657,8 @@
         <!-- Live Service Duration Tracker Box -->
         <div class="p-3.5 bg-black border border-zinc-800 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
-            <p class="text-[11px] uppercase tracking-wider font-bold text-zinc-400">Service Duration Tracker</p>
-            <p id="ovTimerSubtext" class="text-xs text-zinc-400 mt-0.5">Timer starts automatically once our crew begins detailing.</p>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-zinc-300">Service Duration Tracker</p>
+            <p id="ovTimerSubtext" class="text-xs text-zinc-300 mt-0.5">Timer starts automatically once our crew begins detailing.</p>
           </div>
           <div id="ovTimerDisplay" class="text-2xl sm:text-3xl font-mono font-black text-[#C59B27] tracking-wider">
             00:00:00
@@ -297,31 +671,31 @@
             <div class="w-6 h-6 rounded-full bg-[#C59B27] text-black flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">1</div>
             <div>
               <p class="text-xs sm:text-sm font-bold text-white">Appointment Confirmed</p>
-              <p class="text-[11px] text-zinc-400">Your booking is locked in for <span id="ovScheduleText" class="text-[#C59B27] font-semibold"></span>.</p>
+              <p class="text-[11px] text-zinc-300">Your booking is locked in for <span id="ovScheduleText" class="text-[#C59B27] font-semibold"></span>.</p>
             </div>
           </div>
 
           <div id="stage-onway" class="flex items-start gap-3 p-2.5 rounded-lg border border-zinc-800 bg-black/50 opacity-50 transition">
-            <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">2</div>
+            <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">2</div>
             <div>
               <p class="text-xs sm:text-sm font-bold text-white">On My Way</p>
-              <p class="text-[11px] text-zinc-400">Our mobile detailing unit is en route to <span id="ovAddressText" class="text-zinc-200"></span>.</p>
+              <p class="text-[11px] text-zinc-300">Our mobile detailing unit is en route to <span id="ovAddressText" class="text-zinc-200"></span>.</p>
             </div>
           </div>
 
           <div id="stage-progress" class="flex items-start gap-3 p-2.5 rounded-lg border border-zinc-800 bg-black/50 opacity-50 transition">
-            <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">3</div>
+            <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">3</div>
             <div>
               <p class="text-xs sm:text-sm font-bold text-white">Detailing In Progress</p>
-              <p class="text-[11px] text-zinc-400">Our technicians are actively servicing your vehicle.</p>
+              <p class="text-[11px] text-zinc-300">Our technicians are actively servicing your vehicle.</p>
             </div>
           </div>
 
           <div id="stage-completed" class="flex items-start gap-3 p-2.5 rounded-lg border border-zinc-800 bg-black/50 opacity-50 transition">
-            <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">4</div>
+            <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5">4</div>
             <div>
               <p class="text-xs sm:text-sm font-bold text-white">Completed</p>
-              <p class="text-[11px] text-zinc-400">Service finished! Thank you for choosing KW Commercial Fleet Washing &amp; Mobile Detailing LLC.</p>
+              <p class="text-[11px] text-zinc-300">Service finished! Thank you for choosing KW Commercial Fleet Washing &amp; Mobile Detailing LLC.</p>
             </div>
           </div>
         </div>
@@ -329,15 +703,15 @@
         <!-- Order Summary Footer -->
         <div class="p-3 bg-black border border-zinc-800 rounded-xl text-xs space-y-1.5">
           <div class="flex justify-between gap-2">
-            <span class="text-zinc-400 flex-shrink-0">Service &amp; Vehicle:</span>
+            <span class="text-zinc-300 flex-shrink-0">Service &amp; Vehicle:</span>
             <span id="ovServiceSummary" class="text-white font-semibold text-right"></span>
           </div>
           <div id="ovAddonsRow" class="hidden flex justify-between gap-2">
-            <span class="text-zinc-400 flex-shrink-0">Add-Ons:</span>
+            <span class="text-zinc-300 flex-shrink-0">Add-Ons:</span>
             <span id="ovAddonsSummary" class="text-zinc-200 text-right"></span>
           </div>
           <div class="flex justify-between gap-2 pt-1 border-t border-zinc-900">
-            <span class="text-zinc-400">Total Paid / Due:</span>
+            <span class="text-zinc-300">Total Paid / Due:</span>
             <span id="ovAmountSummary" class="text-[#C59B27] font-bold"></span>
           </div>
         </div>
@@ -347,7 +721,7 @@
         <button type="button" onclick="closeLiveOrderModal()" class="sm:w-1/2 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition">
           Close Live Order View
         </button>
-        <button type="button" onclick="window.location.href = window.location.pathname" class="sm:w-1/2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-2.5 px-4 rounded-lg text-xs border border-zinc-800 transition">
+        <button type="button" onclick="window.location.href = window.location.pathname" class="sm:w-1/2 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold py-2.5 px-4 rounded-lg text-xs border border-zinc-800 transition">
           Start New Booking
         </button>
       </div>
@@ -362,7 +736,7 @@
         <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-white tracking-wide uppercase leading-tight">
           KW COMMERCIAL FLEET WASHING <span class="text-red-500">&amp;</span> <span class="text-[#C59B27]">MOBILE DETAILING LLC</span>
         </h1>
-        <p class="text-[10px] sm:text-xs text-zinc-300 mt-0.5 leading-tight">
+        <p class="text-[10px] sm:text-xs text-zinc-200 mt-0.5 leading-tight">
           Mobile Luxury Detailing Direct to Your Door <span class="text-[#C59B27] mx-1">|</span> <span class="text-[#C59B27] font-semibold">Mon–Sat: 5:00 AM – 6:00 PM</span>
         </p>
       </div>
@@ -377,7 +751,7 @@
         </span>
         <div class="text-left min-w-0">
           <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider leading-none">Live Scheduling</p>
-          <p id="bannerMemberStatus" class="text-[10px] text-zinc-300 mt-0.5 truncate max-w-[130px] sm:max-w-[190px]">
+          <p id="bannerMemberStatus" class="text-[10px] text-zinc-200 mt-0.5 truncate max-w-[130px] sm:max-w-[190px]">
             VIP garage &amp; booking
           </p>
         </div>
@@ -400,14 +774,14 @@
   <!-- Main Responsive Container (Immediate Paint, No Opacity Delay) -->
   <main class="max-w-6xl w-full bg-zinc-950 p-3 sm:p-5 lg:p-6 rounded-2xl shadow-2xl border border-[#8A6814]/40">
 
-    <!-- Compact Mobile & iPad Step Tabs (Slim Single-Row Bar to Save Vertical Space) -->
+    <!-- Compact Mobile & iPad Step Tabs (High-Contrast WCAG AA Compliant) -->
     <div id="stepProgressWrapper" class="mb-3 lg:hidden">
       <div class="grid grid-cols-2 gap-1.5 bg-black p-1 rounded-xl border border-zinc-800">
         <button type="button" id="stepIndicator1" onclick="goToStep(1)" class="py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow">
           <span>1. Date &amp; Time</span>
         </button>
 
-        <button type="button" id="stepIndicator2" onclick="if(selectedDateStr && selectedTimeSlotStr) goToStep(2)" class="py-1.5 px-2.5 rounded-lg text-zinc-400 text-[11px] font-bold transition flex items-center justify-center gap-1.5 opacity-60 cursor-not-allowed">
+        <button type="button" id="stepIndicator2" onclick="if(selectedDateStr && selectedTimeSlotStr) goToStep(2)" class="py-1.5 px-2.5 rounded-lg bg-zinc-950 text-zinc-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-not-allowed">
           <span>2. Plan &amp; Pay</span>
         </button>
       </div>
@@ -428,7 +802,7 @@
               <span class="px-1.5 py-0.5 rounded bg-[#C59B27]/15 border border-[#C59B27]/40 text-[9px] font-bold uppercase tracking-wider text-[#C59B27]">Step 1</span>
               <h2 class="text-xs sm:text-sm md:text-base font-bold text-white">Choose Date &amp; Arrival Window</h2>
             </div>
-            <p class="text-[11px] text-zinc-400 mt-0.5 hidden sm:block">Select an open date below to unlock available 3-hour arrival windows.</p>
+            <p class="text-[11px] text-zinc-300 mt-0.5 hidden sm:block">Select an open date below to unlock available 3-hour arrival windows.</p>
           </div>
 
           <button type="button" onclick="jumpToNextAvailableDate()" class="inline-flex items-center gap-1 bg-zinc-900 hover:bg-zinc-800 text-[#C59B27] border border-[#C59B27]/40 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition flex-shrink-0">
@@ -446,7 +820,7 @@
 
           <div class="text-center">
             <h3 id="monthYearDisplay" class="text-sm sm:text-base font-extrabold text-[#C59B27] tracking-wide min-h-[20px]">Loading...</h3>
-            <p class="text-[10px] text-zinc-400">Closed Sundays &bull; Limited daily appointments</p>
+            <p class="text-[10px] text-zinc-300">Closed Sundays &bull; Limited daily appointments</p>
           </div>
 
           <button type="button" id="nextMonth" class="bg-black hover:bg-zinc-900 text-[#C59B27] px-3 py-1.5 rounded-lg text-xs font-bold border border-[#8A6814]/40 transition flex items-center gap-1">
@@ -456,7 +830,7 @@
         </div>
 
         <!-- Compact Availability Legend -->
-        <div class="flex items-center justify-between px-1 text-[10px] sm:text-[11px] text-zinc-400">
+        <div class="flex items-center justify-between px-1 text-[10px] sm:text-[11px] text-zinc-300">
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center gap-1">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Open
@@ -468,7 +842,7 @@
               <span class="w-2 h-2 rounded-full bg-red-600"></span> Selected
             </span>
           </div>
-          <span class="text-[10px] text-zinc-400">Tap an open day</span>
+          <span class="text-[10px] text-zinc-300">Tap an open day</span>
         </div>
 
         <!-- Day-of-Week Headers -->
@@ -490,55 +864,55 @@
               </div>
               <div class="min-w-0">
                 <span class="text-xs font-extrabold text-white block leading-tight">Arrival Time Window</span>
-                <span id="liveClockHint" class="text-[10px] text-zinc-400 block leading-tight">3-hour mobile unit dispatch window</span>
+                <span id="liveClockHint" class="text-[10px] text-zinc-300 block leading-tight">3-hour mobile unit dispatch window</span>
               </div>
             </div>
-            <span id="step1DateBadge" class="px-2 py-1 rounded-lg bg-black border border-zinc-800 text-[10px] sm:text-[11px] font-bold text-zinc-400 flex-shrink-0">
+            <span id="step1DateBadge" class="px-2 py-1 rounded-lg bg-black border border-zinc-800 text-[10px] sm:text-[11px] font-bold text-zinc-200 flex-shrink-0">
               Select a date first
             </span>
           </div>
 
-          <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 opacity-55 pointer-events-none transition-opacity duration-300">
-            <button type="button" data-time="05:00 AM - 08:00 AM" data-start-hour="5" data-end-hour="8" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
+          <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 opacity-85 pointer-events-none transition-opacity duration-300">
+            <button type="button" data-time="05:00 AM - 08:00 AM" data-start-hour="5" data-end-hour="8" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-100 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
               <div class="flex items-center justify-center gap-2">
                 <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
                 <span class="slot-title text-sm sm:text-[15px] font-extrabold tracking-tight text-white">05:00 AM - 08:00 AM</span>
               </div>
-              <span class="slot-subtext text-[11px] text-zinc-400 font-medium">Available window</span>
+              <span class="slot-subtext text-[11px] text-zinc-200 font-medium">Available window</span>
             </button>
 
-            <button type="button" data-time="08:30 AM - 11:30 AM" data-start-hour="8.5" data-end-hour="11.5" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
+            <button type="button" data-time="08:30 AM - 11:30 AM" data-start-hour="8.5" data-end-hour="11.5" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-100 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
               <div class="flex items-center justify-center gap-2">
                 <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
                 <span class="slot-title text-sm sm:text-[15px] font-extrabold tracking-tight text-white">08:30 AM - 11:30 AM</span>
               </div>
-              <span class="slot-subtext text-[11px] text-zinc-400 font-medium">Available window</span>
+              <span class="slot-subtext text-[11px] text-zinc-200 font-medium">Available window</span>
             </button>
 
-            <button type="button" data-time="12:00 PM - 03:00 PM" data-start-hour="12" data-end-hour="15" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
+            <button type="button" data-time="12:00 PM - 03:00 PM" data-start-hour="12" data-end-hour="15" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-100 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
               <div class="flex items-center justify-center gap-2">
                 <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
                 <span class="slot-title text-sm sm:text-[15px] font-extrabold tracking-tight text-white">12:00 PM - 03:00 PM</span>
               </div>
-              <span class="slot-subtext text-[11px] text-zinc-400 font-medium">Available window</span>
+              <span class="slot-subtext text-[11px] text-zinc-200 font-medium">Available window</span>
             </button>
 
-            <button type="button" data-time="03:00 PM - 06:00 PM" data-start-hour="15" data-end-hour="18" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
+            <button type="button" data-time="03:00 PM - 06:00 PM" data-start-hour="15" data-end-hour="18" class="time-slot-btn group bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-100 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1">
               <div class="flex items-center justify-center gap-2">
                 <span class="slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
                 <span class="slot-title text-sm sm:text-[15px] font-extrabold tracking-tight text-white">03:00 PM - 06:00 PM</span>
               </div>
-              <span class="slot-subtext text-[11px] text-zinc-400 font-medium">Available window</span>
+              <span class="slot-subtext text-[11px] text-zinc-200 font-medium">Available window</span>
             </button>
           </div>
         </div>
 
         <!-- Mobile/Tablet Compact Continue Bar -->
         <div class="pt-2.5 border-t border-zinc-900 flex items-center justify-between gap-2 lg:hidden">
-          <div class="text-[11px] text-zinc-400 truncate">
+          <div class="text-[11px] text-zinc-300 truncate">
             Schedule: <span id="selectedDateDisplay" class="text-[#C59B27] font-bold">None selected</span>
           </div>
-          <button type="button" id="step1NextBtn" onclick="goToStep(2)" disabled class="bg-red-600 hover:bg-red-700 disabled:bg-zinc-900 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-lg flex-shrink-0">
+          <button type="button" id="step1NextBtn" onclick="goToStep(2)" disabled class="bg-red-600 hover:bg-red-700 disabled:bg-zinc-900 disabled:text-zinc-300 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-lg flex-shrink-0">
             Next &rarr;
           </button>
         </div>
@@ -558,11 +932,11 @@
               </svg>
             </div>
             <div class="min-w-0">
-              <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 block">Selected Appointment</span>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-300 block">Selected Appointment</span>
               <span id="summaryDateTimeText" class="text-xs text-[#C59B27] font-extrabold truncate block">Pick a date &amp; time on the left</span>
             </div>
           </div>
-          <button type="button" onclick="goToStep(1)" class="lg:hidden text-[11px] text-zinc-300 hover:text-white underline font-semibold flex-shrink-0">
+          <button type="button" onclick="goToStep(1)" class="lg:hidden text-[11px] text-zinc-200 hover:text-white underline font-semibold flex-shrink-0">
             Change
           </button>
         </div>
@@ -582,13 +956,13 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#C59B27]">Step 2</span>
-                  <span class="text-zinc-400">&bull;</span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Client Portal</span>
+                  <span class="text-zinc-300">&bull;</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-300">Client Portal</span>
                 </div>
                 <h2 class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">Client Membership Access</h2>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-zinc-400 flex-shrink-0">
+            <span class="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-[10px] font-bold text-zinc-300 flex-shrink-0">
               Encrypted
             </span>
           </div>
@@ -598,15 +972,15 @@
             <div class="grid grid-cols-3 gap-1.5 bg-zinc-950/90 border border-zinc-800/80 rounded-xl p-2 text-center">
               <div class="flex flex-col items-center justify-center gap-0.5 px-1">
                 <span class="text-[10px] font-extrabold text-[#C59B27]">4-Car Garage</span>
-                <span class="text-[9px] text-zinc-400 leading-tight">Care profiles</span>
+                <span class="text-[9px] text-zinc-300 leading-tight">Care profiles</span>
               </div>
               <div class="flex flex-col items-center justify-center gap-0.5 px-1 border-x border-zinc-800/80">
                 <span class="text-[10px] font-extrabold text-[#C59B27]">Saved Spots</span>
-                <span class="text-[9px] text-zinc-400 leading-tight">1-tap addresses</span>
+                <span class="text-[9px] text-zinc-300 leading-tight">1-tap addresses</span>
               </div>
               <div class="flex flex-col items-center justify-center gap-0.5 px-1">
                 <span class="text-[10px] font-extrabold text-[#C59B27]">Live Tracker</span>
-                <span class="text-[9px] text-zinc-400 leading-tight">Crew &amp; timer</span>
+                <span class="text-[9px] text-zinc-300 leading-tight">Crew &amp; timer</span>
               </div>
             </div>
 
@@ -615,7 +989,7 @@
               <button type="button" id="stepAuthSignInTab" onclick="switchStepAuthMode('signin')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-[#C59B27] text-black shadow transition">
                 Sign In
               </button>
-              <button type="button" id="stepAuthSignUpTab" onclick="switchStepAuthMode('signup')" class="py-2 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+              <button type="button" id="stepAuthSignUpTab" onclick="switchStepAuthMode('signup')" class="py-2 px-3 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition">
                 Create Account
               </button>
             </div>
@@ -637,7 +1011,7 @@
               <div>
                 <label class="block text-[11px] font-semibold mb-1 text-zinc-300">Email Address *</label>
                 <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-400 pointer-events-none">
+                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-300 pointer-events-none">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                     </svg>
@@ -655,13 +1029,13 @@
                   </button>
                 </div>
                 <div class="relative">
-                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-400 pointer-events-none">
+                  <span class="absolute inset-y-0 left-3 flex items-center text-zinc-300 pointer-events-none">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
                   </span>
                   <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-14 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C59B27] transition">
-                  <button type="button" id="toggleAuthPwdBtn" onclick="toggleAuthPasswordVisibility()" class="absolute inset-y-0 right-2.5 flex items-center text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-[#C59B27] px-1.5">
+                  <button type="button" id="toggleAuthPwdBtn" onclick="toggleAuthPasswordVisibility()" class="absolute inset-y-0 right-2.5 flex items-center text-[10px] font-bold uppercase tracking-wider text-zinc-300 hover:text-[#C59B27] px-1.5">
                     Show
                   </button>
                 </div>
@@ -672,7 +1046,7 @@
 
               <!-- Submit Action Row -->
               <div class="pt-1 flex gap-2">
-                <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-2.5 px-3 rounded-xl text-xs border border-zinc-800 transition">
+                <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold py-2.5 px-3 rounded-xl text-xs border border-zinc-800 transition">
                   &larr; Back
                 </button>
                 <button type="submit" id="step2AuthSubmitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition shadow-lg shadow-red-950/50">
@@ -693,7 +1067,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span id="memberProfileName" class="text-xs font-bold text-white truncate">Member</span>
-                <span id="vipStatusBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-700">
+                <span id="vipStatusBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-zinc-900 text-zinc-200 border border-zinc-700">
                   Standard
                 </span>
                 <span id="loyaltyProgressBadge" class="px-1.5 py-0.5 rounded-full bg-zinc-950 border border-[#8A6814]/50 text-[9px] font-bold text-[#C59B27]">
@@ -707,7 +1081,7 @@
               </button>
             </div>
 
-            <button type="button" onclick="signOutClientAccount()" class="text-[11px] text-zinc-400 hover:text-red-400 font-semibold flex-shrink-0 self-start">
+            <button type="button" onclick="signOutClientAccount()" class="text-[11px] text-zinc-300 hover:text-red-400 font-semibold flex-shrink-0 self-start">
               Sign Out
             </button>
           </div>
@@ -721,7 +1095,7 @@
                 <button type="button" id="modeSubscriptionBtn" onclick="setBookingMode('subscription')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition">
                   Choose Your Service
                 </button>
-                <button type="button" id="modeAddonsOnlyBtn" onclick="setBookingMode('addons_only')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+                <button type="button" id="modeAddonsOnlyBtn" onclick="setBookingMode('addons_only')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition">
                   Add-Ons Only
                 </button>
               </div>
@@ -747,7 +1121,7 @@
                 </div>
 
                 <!-- Compact Executive Premium Membership & Expandable Terms Line -->
-                <div class="flex items-center justify-between text-[11px] text-zinc-400 px-0.5 pt-0.5">
+                <div class="flex items-center justify-between text-[11px] text-zinc-300 px-0.5 pt-0.5">
                   <span><strong class="text-[#C59B27]">Executive Membership &ndash; $50/mo</strong> &bull; 30-day cycle</span>
                   <button type="button" onclick="document.getElementById('subscriptionDisclaimer').classList.toggle('hidden')" class="text-[#C59B27] underline font-semibold flex-shrink-0 ml-2">
                     Terms
@@ -757,8 +1131,8 @@
                 <div id="subscriptionDisclaimer" class="hidden p-3 bg-zinc-950 border border-[#8A6814]/40 rounded-xl text-[11px] text-zinc-300 leading-relaxed space-y-1.5">
                   <p class="font-bold text-[#C59B27]">Executive Premium Membership &ndash; $50 Monthly</p>
                   <p class="font-semibold text-white">Exclusive Privileges. Superior Value. Exceptional Service Standards.</p>
-                  <p class="text-zinc-400">Elevate your vehicle care experience with exclusive membership privileges, including two (2) complimentary premium services with every qualifying paid detailing appointment, delivering substantial savings and enhanced service value.</p>
-                  <p class="text-zinc-400"><strong class="text-white">Recurring Billing Authorization:</strong> By enrolling, you authorize <strong class="text-white">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong> to charge $50 upon enrollment and every 30 days thereafter. Additional services are billed separately. Membership may be canceled anytime before the next renewal.</p>
+                  <p class="text-zinc-300">Elevate your vehicle care experience with exclusive membership privileges, including two (2) complimentary premium services with every qualifying paid detailing appointment, delivering substantial savings and enhanced service value.</p>
+                  <p class="text-zinc-300"><strong class="text-white">Recurring Billing Authorization:</strong> By enrolling, you authorize <strong class="text-white">KW Commercial Fleet Washing &amp; Mobile Detailing LLC</strong> to charge $50 upon enrollment and every 30 days thereafter. Additional services are billed separately. Membership may be canceled anytime before the next renewal.</p>
                   <p class="font-semibold text-[#C59B27] pt-0.5">Distinguished Service. Exclusive Benefits. Exceptional Value.</p>
                 </div>
               </div>
@@ -790,7 +1164,7 @@
               <!-- Compact Pre-Filled Contact Summary + Toggleable Edit Fields -->
               <div class="pt-1 border-t border-zinc-900">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-zinc-400 truncate">
+                  <span class="text-zinc-300 truncate">
                     Contact: <strong id="compactContactSummary" class="text-zinc-200">Loading...</strong>
                   </span>
                   <button type="button" onclick="document.getElementById('contactFieldsDrawer').classList.toggle('hidden')" class="text-[11px] text-[#C59B27] hover:underline font-semibold flex-shrink-0 ml-2">
@@ -799,16 +1173,16 @@
                 </div>
                 <div id="contactFieldsDrawer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
                   <div>
-                    <label class="block text-[11px] text-zinc-400 mb-1">Full Name</label>
+                    <label class="block text-[11px] text-zinc-300 mb-1">Full Name</label>
                     <input type="text" id="clientName" required oninput="updateCompactContactSummary()" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-zinc-400 mb-1">Phone Number</label>
+                    <label class="block text-[11px] text-zinc-300 mb-1">Phone Number</label>
                     <input type="tel" id="phone" required placeholder="(555) 123-4567" oninput="updateCompactContactSummary()" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#C59B27]">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-zinc-400 mb-1">Email</label>
-                    <input type="email" id="email" required readonly class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-xs text-zinc-400 cursor-not-allowed">
+                    <label class="block text-[11px] text-zinc-300 mb-1">Email</label>
+                    <input type="email" id="email" required readonly class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-xs text-zinc-300 cursor-not-allowed">
                   </div>
                 </div>
               </div>
@@ -826,7 +1200,7 @@
                     </span>
                   </div>
                   <div class="flex items-center gap-2 flex-shrink-0">
-                    <span id="standardAddonsBadge" class="text-[11px] font-semibold text-zinc-400">Optional</span>
+                    <span id="standardAddonsBadge" class="text-[11px] font-semibold text-zinc-300">Optional</span>
                     <span id="standardAddonsArrow" class="text-xs text-[#C59B27] font-bold transition-transform">+</span>
                   </div>
                 </button>
@@ -911,14 +1285,14 @@
                     <span class="text-xs font-bold text-[#C59B27] truncate">+ KW Elite Paint Correction &amp; Ceramic</span>
                   </div>
                   <div class="flex items-center gap-2 flex-shrink-0">
-                    <span id="elitePaintBadge" class="text-[11px] font-semibold text-zinc-400">Elite Tier</span>
+                    <span id="elitePaintBadge" class="text-[11px] font-semibold text-zinc-300">Elite Tier</span>
                     <span id="elitePaintArrow" class="text-xs text-[#C59B27] font-bold transition-transform">+</span>
                   </div>
                 </button>
 
                 <div id="elitePaintBody" class="hidden px-3.5 pb-3.5 pt-1 border-t border-zinc-900 space-y-2.5 text-xs text-zinc-300 max-h-56 overflow-y-auto">
                   <div>
-                    <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Paint Correction <span class="text-zinc-400 normal-case font-normal">(Luxury/Exotic: Custom Quote)</span></p>
+                    <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Paint Correction <span class="text-zinc-300 normal-case font-normal">(Luxury/Exotic: Custom Quote)</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
                         <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Paint Correction (1-Step - Sedan/Coupe)" data-price="399" onchange="calculateTotalPrice()">
@@ -948,7 +1322,7 @@
                   </div>
 
                   <div>
-                    <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Ceramic Coating Protection <span class="text-zinc-400 normal-case font-normal">(Luxury/Exotic: $1,899+ / Custom)</span></p>
+                    <p class="text-[10px] font-bold text-[#C59B27] uppercase tracking-wider mb-1">Ceramic Coating Protection <span class="text-zinc-300 normal-case font-normal">(Luxury/Exotic: $1,899+ / Custom)</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <label class="flex items-center gap-2 cursor-pointer bg-zinc-950 p-2 rounded-lg border border-zinc-800 hover:border-[#C59B27]/60 transition">
                         <input type="checkbox" class="addon-checkbox elite-addon-cb accent-[#C59B27]" value="Premium Ceramic Coating (1-2 Year Protection - Sedan/Coupe)" data-price="499" onchange="calculateTotalPrice()">
@@ -1000,7 +1374,7 @@
                 <button type="button" id="payOnlineTab" class="py-2 px-3 text-xs font-bold rounded-xl border border-red-600 bg-red-600 text-white transition">
                   Card / Mobile Wallet
                 </button>
-                <button type="button" id="payInPersonTab" class="py-2 px-3 text-xs font-bold rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white hover:border-zinc-700 transition">
+                <button type="button" id="payInPersonTab" class="py-2 px-3 text-xs font-bold rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-300 hover:text-white hover:border-zinc-700 transition">
                   Pay in Person / Zelle
                 </button>
               </div>
@@ -1010,7 +1384,7 @@
 
                 <div class="relative flex py-0.5 items-center">
                   <div class="flex-grow border-t border-zinc-800"></div>
-                  <span class="flex-shrink mx-3 text-[10px] text-zinc-400 font-bold uppercase tracking-wider">or debit / credit card</span>
+                  <span class="flex-shrink mx-3 text-[10px] text-zinc-300 font-bold uppercase tracking-wider">or debit / credit card</span>
                   <div class="flex-grow border-t border-zinc-800"></div>
                 </div>
 
@@ -1030,7 +1404,7 @@
 
             <!-- Action Buttons -->
             <div class="flex gap-2">
-              <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold py-3 px-3 rounded-xl text-xs border border-zinc-800 transition">
+              <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold py-3 px-3 rounded-xl text-xs border border-zinc-800 transition">
                 &larr; Back
               </button>
               <button type="submit" id="submitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition duration-200 shadow-lg shadow-red-950/50">
@@ -1043,7 +1417,7 @@
     </div>
 
     <!-- Container Footer -->
-    <footer class="mt-5 pt-3.5 border-t border-zinc-900/90 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-zinc-400">
+    <footer class="mt-5 pt-3.5 border-t border-zinc-900/90 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-zinc-300">
       <div class="flex items-center gap-2">
         <a id="footerChangelogLink" href="https://fearless-mulberry-c4d.notion.site/v1-0-0-Initial-Production-Release-42120cabc8b18096b686ca1ca4cd01c9?source=copy_link" target="_blank" rel="noopener noreferrer" title="View Release Notes & Changelog" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-black border border-emerald-500/30 text-emerald-400 hover:text-emerald-300 hover:border-emerald-400/60 font-mono font-semibold transition">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -1054,7 +1428,7 @@
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-2.5 gap-y-1 text-center">
         <span>Website Design &amp; Development by <strong class="text-[#C59B27] font-semibold">Nova Web Forge</strong></span>
         <span class="hidden sm:inline text-zinc-500">&bull;</span>
-        <span>Address Verification Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-[#C59B27] underline decoration-zinc-600 hover:decoration-[#C59B27] underline-offset-2 transition">Geoapify</a></span>
+        <span>Address Verification Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-[#C59B27] underline decoration-zinc-600 hover:decoration-[#C59B27] underline-offset-2 transition">Geoapify</a></span>
       </div>
     </footer>
   </main>
@@ -1291,13 +1665,13 @@
             <button
               type="button"
               onclick="selectVisualVehicleType('${veh.id}')"
-              class="vehicle-card-btn p-2.5 rounded-xl border ${isSelected ? 'border-[#C59B27] bg-zinc-900/90 text-white shadow-md shadow-[#C59B27]/10' : 'border-zinc-800 bg-zinc-950 hover:border-zinc-700 text-zinc-300'} flex flex-col items-center justify-center text-center gap-1 transition"
+              class="vehicle-card-btn p-2.5 rounded-xl border ${isSelected ? 'border-[#C59B27] bg-zinc-900/90 text-white shadow-md shadow-[#C59B27]/10' : 'border-zinc-800 bg-zinc-950 hover:border-zinc-700 text-zinc-200'} flex flex-col items-center justify-center text-center gap-1 transition"
             >
-              <div class="${isSelected ? 'text-[#C59B27]' : 'text-zinc-300'} transition">
+              <div class="${isSelected ? 'text-[#C59B27]' : 'text-zinc-200'} transition">
                 ${veh.svg}
               </div>
               <span class="text-[11px] font-bold leading-tight">${veh.label}</span>
-              <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-400'}">$${price}</span>
+              <span class="text-[10px] font-extrabold ${isSelected ? 'text-[#C59B27]' : 'text-zinc-300'}">$${price}</span>
             </button>
           `;
         }).join('');
@@ -1379,7 +1753,7 @@
             <button
               type="button"
               onclick="selectVehicleBrandLogo('${brand.id}')"
-              class="p-2 rounded-lg border ${isSelected ? 'border-[#C59B27] bg-zinc-900 text-[#C59B27] shadow-md' : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600 hover:text-white'} flex flex-col items-center justify-center gap-1 transition"
+              class="p-2 rounded-lg border ${isSelected ? 'border-[#C59B27] bg-zinc-900 text-[#C59B27] shadow-md' : 'border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-zinc-600 hover:text-white'} flex flex-col items-center justify-center gap-1 transition"
             >
               <div class="flex items-center justify-center h-6">${brand.svg}</div>
               <span class="text-[10px] font-bold truncate w-full text-center">${brand.name}</span>
@@ -1597,7 +1971,7 @@
 
       const EXECUTIVE_MEMBERSHIP_MONTHLY = 50;
 
-      // Lazy-Loaded & Lazy-Mounted Stripe SDK (Eliminates 298 KiB Unused JS on Initial Mobile Audit)
+      // Lazy-Loaded & Lazy-Mounted Stripe SDK
       let stripe = null;
       let elements = null;
       let card = null;
@@ -1830,7 +2204,7 @@
 
         if (mode === 'signin') {
           signInTab.className = 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#C59B27] text-black shadow transition';
-          signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+          signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
           extraFields.classList.add('hidden');
           if (forgotBtn) forgotBtn.classList.remove('hidden');
           document.getElementById('authFullName').required = false;
@@ -1838,7 +2212,7 @@
           submitBtn.innerHTML = 'Sign In &amp; Unlock Checkout &rarr;';
         } else {
           signUpTab.className = 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#C59B27] text-black shadow transition';
-          signInTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+          signInTab.className = 'py-2 px-3 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
           extraFields.classList.remove('hidden');
           if (forgotBtn) forgotBtn.classList.add('hidden');
           document.getElementById('authFullName').required = true;
@@ -2124,13 +2498,13 @@
           const isActive = addr.toLowerCase() === currentTyped;
           const shortLabel = addr.length > 34 ? addr.slice(0, 34) + '…' : addr;
           return `
-            <div onclick="applySavedAddress(${idx})" title="${escapeHtml(addr)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition ${isActive ? 'bg-[#C59B27]/15 border-[#C59B27] text-[#C59B27]' : 'bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-600'}">
+            <div onclick="applySavedAddress(${idx})" title="${escapeHtml(addr)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition ${isActive ? 'bg-[#C59B27]/15 border-[#C59B27] text-[#C59B27]' : 'bg-zinc-950 border-zinc-800 text-zinc-200 hover:border-zinc-600'}">
               <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
               </svg>
               <span class="truncate max-w-[190px]">${escapeHtml(shortLabel)}</span>
-              <button type="button" onclick="removeSavedAddress(${idx}, event)" title="Remove saved address" class="text-zinc-400 hover:text-red-400 pl-0.5 font-black">&times;</button>
+              <button type="button" onclick="removeSavedAddress(${idx}, event)" title="Remove saved address" class="text-zinc-300 hover:text-red-400 pl-0.5 font-black">&times;</button>
             </div>
           `;
         }).join('');
@@ -2210,7 +2584,7 @@
           if (ovVipTag) ovVipTag.classList.add('hidden');
         } else {
           vipBadge.textContent = 'Standard';
-          vipBadge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-700';
+          vipBadge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-zinc-900 text-zinc-200 border border-zinc-700';
           if (ovVipTag) ovVipTag.classList.add('hidden');
         }
 
@@ -2245,7 +2619,7 @@
 
         if (!cachedMemberOrders || cachedMemberOrders.length === 0) {
           listEl.innerHTML = `
-            <div class="p-3 bg-zinc-950 border border-zinc-800 rounded-lg text-center text-xs text-zinc-400">
+            <div class="p-3 bg-zinc-950 border border-zinc-800 rounded-lg text-center text-xs text-zinc-300">
               No bookings on your account yet. Complete your booking to watch your live service tracker here!
             </div>
           `;
@@ -2260,7 +2634,7 @@
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-black text-white border border-zinc-700">${escapeHtml(ord.status || 'Confirmed')}</span>
               </div>
               <p class="text-[11px] text-zinc-200 font-semibold truncate">${escapeHtml(ord.service_type)}</p>
-              <div class="flex items-center justify-between text-[11px] text-zinc-400">
+              <div class="flex items-center justify-between text-[11px] text-zinc-300">
                 <span>Total: $${ord.amount_paid || 0}</span>
                 <span class="text-[#C59B27] font-bold">Track Live &rarr;</span>
               </div>
@@ -2474,7 +2848,7 @@
 
         if (clientVehicles.length >= MAX_GARAGE_VEHICLES) {
           addBtn.disabled = true;
-          addBtn.className = 'bg-zinc-900 text-zinc-400 border border-zinc-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-not-allowed';
+          addBtn.className = 'bg-zinc-900 text-zinc-300 border border-zinc-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-not-allowed';
           addBtn.textContent = 'Garage Full (4/4)';
         } else {
           addBtn.disabled = false;
@@ -2485,7 +2859,7 @@
         if (clientVehicles.length === 0) {
           listEl.innerHTML = `
             <div class="sm:col-span-2 p-4 bg-black border border-dashed border-zinc-800 rounded-xl text-center">
-              <p class="text-xs text-zinc-400">No vehicles saved in your profile yet. Click <strong class="text-[#C59B27]">+ Add Vehicle</strong> above to register up to 4 cars with brand logos and custom care preferences.</p>
+              <p class="text-xs text-zinc-300">No vehicles saved in your profile yet. Click <strong class="text-[#C59B27]">+ Add Vehicle</strong> above to register up to 4 cars with brand logos and custom care preferences.</p>
             </div>
           `;
           return;
@@ -2506,16 +2880,16 @@
                     </div>
                     <div class="min-w-0">
                       <p class="text-xs font-bold text-white truncate">${escapeHtml(title)}</p>
-                      <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${escapeHtml(metaLine)}</p>
+                      <p class="text-[11px] text-zinc-300 mt-0.5 truncate">${escapeHtml(metaLine)}</p>
                     </div>
                   </div>
-                  <button type="button" onclick="removeVehicleFromProfile('${v.id}', event)" title="Remove vehicle" class="text-zinc-400 hover:text-red-400 text-xs font-bold px-1">
+                  <button type="button" onclick="removeVehicleFromProfile('${v.id}', event)" title="Remove vehicle" class="text-zinc-300 hover:text-red-400 text-xs font-bold px-1">
                     &times;
                   </button>
                 </div>
                 ${v.care_notes ? `<p class="mt-2 pt-1.5 border-t border-zinc-900 text-[10px] text-[#C59B27] line-clamp-2">Care Note: ${escapeHtml(v.care_notes)}</p>` : ''}
                 <div class="mt-2 flex items-center justify-between">
-                  <span class="text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-[#C59B27]' : 'text-zinc-400'}">
+                  <span class="text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-[#C59B27]' : 'text-zinc-300'}">
                     ${isSelected ? '✓ Selected for Visit' : 'Tap to Select'}
                   </span>
                 </div>
@@ -2542,12 +2916,12 @@
 
         if (mode === 'subscription') {
           subBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
-          addonsBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+          addonsBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
           subSection.classList.remove('hidden');
           addonsNotice.classList.add('hidden');
         } else {
           addonsBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
-          subBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+          subBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
           subSection.classList.add('hidden');
           addonsNotice.classList.remove('hidden');
           document.getElementById('standardAddonsBody').classList.remove('hidden');
@@ -2582,9 +2956,9 @@
           const isStep2Unlocked = Boolean(selectedDateStr && selectedTimeSlotStr);
           if (step === 1) {
             tab1.className = 'py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow';
-            tab2.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${isStep2Unlocked ? 'text-zinc-200 hover:text-white cursor-pointer' : 'text-zinc-400 opacity-60 cursor-not-allowed'}`;
+            tab2.className = `py-1.5 px-2.5 rounded-lg bg-zinc-950 text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${isStep2Unlocked ? 'text-white cursor-pointer' : 'text-zinc-200 cursor-not-allowed'}`;
           } else {
-            tab1.className = 'py-1.5 px-2.5 rounded-lg text-zinc-300 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
+            tab1.className = 'py-1.5 px-2.5 rounded-lg bg-zinc-950 text-zinc-200 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer';
             tab2.className = 'py-1.5 px-2.5 rounded-lg bg-[#C59B27] text-black text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow';
           }
         }
@@ -2673,7 +3047,7 @@
                   if (!formattedAddress) return;
 
                   const li = document.createElement('li');
-                  li.className = 'p-2.5 text-xs text-zinc-300 hover:bg-zinc-900 hover:text-[#C59B27] cursor-pointer transition flex items-center gap-2';
+                  li.className = 'p-2.5 text-xs text-zinc-200 hover:bg-zinc-900 hover:text-[#C59B27] cursor-pointer transition flex items-center gap-2';
                   li.innerHTML = `
                     <svg class="w-3.5 h-3.5 text-[#C59B27] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -2755,11 +3129,11 @@
       payOnlineTab.addEventListener('click', () => {
         currentPaymentMethod = 'online';
         payOnlineTab.classList.replace('bg-zinc-950', 'bg-red-600');
-        payOnlineTab.classList.replace('text-zinc-400', 'text-white');
+        payOnlineTab.classList.replace('text-zinc-300', 'text-white');
         payOnlineTab.classList.replace('border-zinc-800', 'border-red-600');
 
         payInPersonTab.classList.replace('bg-red-600', 'bg-zinc-950');
-        payInPersonTab.classList.replace('text-white', 'text-zinc-400');
+        payInPersonTab.classList.replace('text-white', 'text-zinc-300');
         payInPersonTab.classList.replace('border-red-600', 'border-zinc-800');
 
         cardPaymentSection.classList.remove('hidden');
@@ -2771,11 +3145,11 @@
       payInPersonTab.addEventListener('click', () => {
         currentPaymentMethod = 'in_person';
         payInPersonTab.classList.replace('bg-zinc-950', 'bg-red-600');
-        payInPersonTab.classList.replace('text-zinc-400', 'text-white');
+        payInPersonTab.classList.replace('text-zinc-300', 'text-white');
         payInPersonTab.classList.replace('border-zinc-800', 'border-red-600');
 
         payOnlineTab.classList.replace('bg-red-600', 'bg-zinc-950');
-        payOnlineTab.classList.replace('text-white', 'text-zinc-400');
+        payOnlineTab.classList.replace('text-white', 'text-zinc-300');
         payOnlineTab.classList.replace('border-red-600', 'border-zinc-800');
 
         inPersonSection.classList.remove('hidden');
@@ -2828,7 +3202,7 @@
             stdBadge.className = 'text-[11px] font-bold text-[#C59B27]';
           } else {
             stdBadge.textContent = 'Optional';
-            stdBadge.className = 'text-[11px] font-semibold text-zinc-400';
+            stdBadge.className = 'text-[11px] font-semibold text-zinc-300';
           }
         }
 
@@ -2841,7 +3215,7 @@
             eliteBadge.className = 'text-[11px] font-bold text-[#C59B27]';
           } else {
             eliteBadge.textContent = 'Elite Tier';
-            eliteBadge.className = 'text-[11px] font-semibold text-zinc-400';
+            eliteBadge.className = 'text-[11px] font-semibold text-zinc-300';
           }
         }
 
@@ -2955,8 +3329,8 @@
             scheduleCard.classList.add('border-[#C59B27]', 'animate-gold-glow');
           }
           if (tab2 && currentStep === 1) {
-            tab2.classList.remove('opacity-60', 'cursor-not-allowed');
-            tab2.classList.add('text-zinc-200', 'cursor-pointer');
+            tab2.classList.remove('cursor-not-allowed');
+            tab2.classList.add('text-white', 'cursor-pointer');
           }
         } else if (selectedDateStr) {
           const label = `${formattedDisplayDateStr} (Select time slot)`;
@@ -3015,7 +3389,7 @@
         const liveClockHint = document.getElementById('liveClockHint');
         const isToday = dateStr === getLocalTodayYYYYMMDD();
 
-        slotGrid.classList.remove('opacity-55', 'pointer-events-none');
+        slotGrid.classList.remove('opacity-85', 'pointer-events-none');
         dateBadge.textContent = isToday ? `Today • ${formattedDisplayDateStr}` : formattedDisplayDateStr;
         dateBadge.className = 'px-2 py-1 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/40 text-[10px] sm:text-[11px] font-bold text-[#C59B27] flex-shrink-0';
 
@@ -3042,11 +3416,11 @@
 
           if (isPassed) {
             btn.disabled = true;
-            btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-400 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 opacity-60 cursor-not-allowed';
-            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-400';
+            btn.className = 'time-slot-btn bg-zinc-950 text-zinc-300 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 cursor-not-allowed';
+            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-300';
             if (subEl) {
               subEl.textContent = 'Window ended for today';
-              subEl.className = 'slot-subtext text-[11px] text-zinc-400 font-medium';
+              subEl.className = 'slot-subtext text-[11px] text-zinc-300 font-medium';
             }
             if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-zinc-600 flex-shrink-0';
             if (selectedTimeSlotStr === slotValue) {
@@ -3055,11 +3429,11 @@
             }
           } else if (remaining === 0) {
             btn.disabled = true;
-            btn.className = 'time-slot-btn bg-zinc-950/60 text-zinc-400 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 opacity-60 cursor-not-allowed';
-            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-400';
+            btn.className = 'time-slot-btn bg-zinc-950 text-zinc-300 px-3 py-3.5 rounded-xl border border-zinc-900 text-center flex flex-col items-center justify-center gap-1 cursor-not-allowed';
+            if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-bold tracking-tight line-through text-zinc-300';
             if (subEl) {
               subEl.textContent = 'All crews booked';
-              subEl.className = 'slot-subtext text-[11px] text-zinc-400 font-medium';
+              subEl.className = 'slot-subtext text-[11px] text-zinc-300 font-medium';
             }
             if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-red-800 flex-shrink-0';
             if (selectedTimeSlotStr === slotValue) {
@@ -3079,11 +3453,11 @@
               }
               if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-white animate-pulse flex-shrink-0';
             } else {
-              btn.className = 'time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-200 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1';
+              btn.className = 'time-slot-btn bg-zinc-950 hover:bg-zinc-900 hover:border-[#C59B27]/60 text-zinc-100 px-3 py-3.5 rounded-xl border border-zinc-800 text-center transition flex flex-col items-center justify-center gap-1';
               if (titleEl) titleEl.className = 'slot-title text-sm sm:text-[15px] font-extrabold tracking-tight text-white';
               if (subEl) {
                 subEl.textContent = 'Available window';
-                subEl.className = 'slot-subtext text-[11px] text-zinc-400 font-medium';
+                subEl.className = 'slot-subtext text-[11px] text-zinc-200 font-medium';
               }
               if (dotEl) dotEl.className = 'slot-dot w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0';
             }
@@ -3163,16 +3537,16 @@
 
           if (dateStr < todayStr) {
             dayBtn.disabled = true;
-            dayBtn.className += "text-zinc-500 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
+            dayBtn.className += "text-zinc-400 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
             dayBtn.innerHTML = `<span class="text-xs sm:text-sm">${day}</span>`;
           } else if (dayOfWeek === 0) {
             dayBtn.disabled = true;
-            dayBtn.className += "text-zinc-500 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
+            dayBtn.className += "text-zinc-400 cursor-not-allowed bg-zinc-950/30 border-zinc-900/50";
             dayBtn.title = 'Closed on Sundays';
-            dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-zinc-500 leading-none mt-0.5">Off</span>`;
+            dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-zinc-400 leading-none mt-0.5">Off</span>`;
           } else if (spotsLeft === 0 || !hasOpenWindowToday) {
             dayBtn.disabled = true;
-            dayBtn.className += "text-zinc-400 cursor-not-allowed bg-zinc-950/70 border-zinc-900";
+            dayBtn.className += "text-zinc-300 cursor-not-allowed bg-zinc-950/70 border-zinc-900";
             dayBtn.title = !hasOpenWindowToday ? 'All windows for today have passed' : 'Fully Booked';
             dayBtn.innerHTML = `<span class="text-xs sm:text-sm line-through">${day}</span><span class="text-[8px] uppercase text-red-400 leading-none mt-0.5">${!hasOpenWindowToday ? 'Done' : 'Full'}</span>`;
           } else {
@@ -3213,7 +3587,6 @@
         const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         document.getElementById('monthYearDisplay').textContent = `${monthNames[month]} ${year}`;
 
-        // Render initial calendar skeleton immediately so layout never shifts
         paintCalendarCells(year, month, currentMonthBookings);
 
         currentMonthBookings = await fetchMonthBookings(year, month);
@@ -3383,202 +3756,216 @@
         const formattedAddOns = getFormattedAddOns();
 
         const fullServiceDescription = isSubscription
-          ? (`${packageSelected} + $50/mo Executive Membership` + (formattedAddOns ? ` + Addons: [${formattedAddOns}]` : '') + vehicleTag)
-          : (`Existing Member Add-Ons Only: [${formattedAddOns || ''}]` + vehicleTag);
+          ? (`${packageSelected} + $50/mo Executive Membership` + (formattedAddOns ? ` + Addons: ${formattedAddOns}` : '') + vehicleTag)
+          : (`Existing Member Add-Ons Only: ${formattedAddOns}` + vehicleTag);
 
-        const { data, error: dbError } = await supabaseClient
+        const { data: insertedRows, error } = await supabaseClient
           .from('bookings')
           .insert([{
             client_name: clientName,
             phone: phone,
             email: email,
-            vehicle_category: vehicleCategory,
+            service_address: serviceAddress,
+            vehicle_type: vehicleCategory,
             service_type: fullServiceDescription,
             add_ons: formattedAddOns,
             service_date: selectedDateStr,
             time_slot: selectedTimeSlotStr,
-            service_address: serviceAddress,
-            payment_status: paymentStatus,
-            stripe_payment_id: stripePaymentId,
             amount_paid: amountPaid,
+            stripe_payment_id: stripePaymentId,
+            payment_status: paymentStatus,
             is_subscription: isSubscription,
-            setup_fee_charged: isSubscription ? EXECUTIVE_MEMBERSHIP_MONTHLY : 0,
             status: 'Confirmed'
           }])
           .select();
 
-        if (dbError) {
-          alert('Booking error: ' + dbError.message);
+        if (error) {
+          alert(`Payment/Booking recorded, but database sync failed: ${error.message}`);
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Retry Confirmation';
+          calculateTotalPrice();
           return;
         }
 
         await saveAddressToAccount(serviceAddress, true);
 
-        if (currentUser) {
-          await loadMemberVipAndLoyalty(currentUser);
-        }
+        const createdBooking = (insertedRows && insertedRows[0]) ? insertedRows[0] : {
+          client_name: clientName,
+          phone,
+          email,
+          service_address: serviceAddress,
+          vehicle_type: vehicleCategory,
+          service_type: fullServiceDescription,
+          add_ons: formattedAddOns,
+          service_date: selectedDateStr,
+          time_slot: selectedTimeSlotStr,
+          amount_paid: amountPaid,
+          payment_status: paymentStatus,
+          status: 'Confirmed',
+          started_at: null
+        };
 
+        await loadMemberVipAndLoyalty(currentUser);
+        await renderCalendar();
         submitBtn.disabled = false;
         calculateTotalPrice();
 
-        const savedRecord = (data && data[0]) ? data[0] : {
-          service_date: selectedDateStr,
-          time_slot: selectedTimeSlotStr,
-          service_address: serviceAddress,
-          service_type: fullServiceDescription,
-          add_ons: formattedAddOns,
-          amount_paid: amountPaid,
-          status: 'Confirmed'
-        };
-
-        openLiveOrderModal(savedRecord);
+        openLiveOrderModal(createdBooking);
       }
 
-      // ==========================================
-      // LIVE ORDER VIEW MODAL LOGIC & TIMER
-      // ==========================================
-      let activeOrderChannel = null;
-      let orderSyncInterval = null;
-      let detailingTimerInterval = null;
-      let detailingStartTime = null;
+      // ========================================================
+      // LIVE ORDER VIEW & REAL-TIME STATUS / DURATION TRACKER
+      // ========================================================
+      let liveTrackerInterval = null;
+      let realtimeBookingChannel = null;
+      let activeTrackedBooking = null;
 
-      function loadOrderIntoTrackerModal(booking) {
-        if (!currentUser || !booking) return;
+      function formatDurationHMS(totalSeconds) {
+        const secs = Math.max(0, Math.floor(totalSeconds));
+        const hrs = String(Math.floor(secs / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+        const remSecs = String(secs % 60).padStart(2, '0');
+        return `${hrs}:${mins}:${remSecs}`;
+      }
 
-        document.getElementById('activeOrderTrackerBody').classList.remove('hidden');
-        document.getElementById('ovOrderNumber').textContent = booking.id ? `#${String(booking.id).slice(0, 8).toUpperCase()}` : '';
-        document.getElementById('ovScheduleText').textContent = `${booking.service_date} (${booking.time_slot})`;
-        document.getElementById('ovAddressText').textContent = booking.service_address || 'your location';
-        document.getElementById('ovServiceSummary').textContent = booking.service_type || '';
-        document.getElementById('ovAmountSummary').textContent = `$${booking.amount_paid || 0}`;
+      function applyBookingStatusToUI(booking) {
+        if (!booking) return;
+        activeTrackedBooking = booking;
 
-        if (booking.add_ons) {
-          document.getElementById('ovAddonsRow').classList.remove('hidden');
-          document.getElementById('ovAddonsSummary').textContent = booking.add_ons;
+        const rawStatus = String(booking.status || 'Confirmed').trim();
+        const lowerStatus = rawStatus.toLowerCase();
+
+        const badgeEl = document.getElementById('ovStatusBadge');
+        badgeEl.textContent = rawStatus;
+
+        const stageConfirmed = document.getElementById('stage-confirmed');
+        const stageOnWay = document.getElementById('stage-onway');
+        const stageProgress = document.getElementById('stage-progress');
+        const stageCompleted = document.getElementById('stage-completed');
+
+        let activeStep = 1;
+        if (lowerStatus.includes('complete')) {
+          activeStep = 4;
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-950/60 text-emerald-400 border border-emerald-500/40';
+        } else if (lowerStatus.includes('progress') || lowerStatus.includes('start') || lowerStatus.includes('wash') || lowerStatus.includes('detail')) {
+          activeStep = 3;
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-950/60 text-red-400 border border-red-600/50';
+        } else if (lowerStatus.includes('way') || lowerStatus.includes('route') || lowerStatus.includes('dispatch')) {
+          activeStep = 2;
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50';
         } else {
-          document.getElementById('ovAddonsRow').classList.add('hidden');
+          activeStep = 1;
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50';
         }
 
-        if (detailingTimerInterval) {
-          clearInterval(detailingTimerInterval);
-          detailingTimerInterval = null;
-        }
-        detailingStartTime = null;
-        document.getElementById('ovTimerDisplay').textContent = '00:00:00';
-
-        applyOrderStatusUI(booking.status || 'Confirmed', booking.started_at);
-
-        if (booking.id) {
-          if (activeOrderChannel) supabaseClient.removeChannel(activeOrderChannel);
-          activeOrderChannel = supabaseClient
-            .channel(`order-status-${booking.id}`)
-            .on(
-              'postgres_changes',
-              {
-                event: 'UPDATE',
-                schema: 'public',
-                table: 'bookings',
-                filter: `id=eq.${booking.id}`,
-              },
-              (payload) => {
-                applyOrderStatusUI(payload.new.status || 'Confirmed', payload.new.started_at);
-              }
-            )
-            .subscribe();
-
-          if (orderSyncInterval) clearInterval(orderSyncInterval);
-          orderSyncInterval = setInterval(async () => {
-            const { data: fresh, error } = await supabaseClient
-              .from('bookings')
-              .select('status, started_at')
-              .eq('id', booking.id)
-              .single();
-
-            if (!error && fresh) {
-              applyOrderStatusUI(fresh.status || 'Confirmed', fresh.started_at);
-            }
-          }, 3000);
-        }
-      }
-
-      function applyOrderStatusUI(rawStatus, startedAt) {
-        const status = rawStatus.trim().toLowerCase();
-        const badge = document.getElementById('ovStatusBadge');
-        const timerSubtext = document.getElementById('ovTimerSubtext');
-
-        let stageIndex = 1;
-        if (status.includes('way')) stageIndex = 2;
-        else if (status.includes('progress') || status.includes('washing') || status.includes('detailing')) stageIndex = 3;
-        else if (status.includes('complete') || status.includes('done')) stageIndex = 4;
-
-        const stages = [
-          { id: 'stage-confirmed', label: 'Confirmed' },
-          { id: 'stage-onway', label: 'On My Way' },
-          { id: 'stage-progress', label: 'In Progress' },
-          { id: 'stage-completed', label: 'Completed' },
-        ];
-
-        badge.textContent = stages[stageIndex - 1].label;
-        badge.className =
-          stageIndex === 3
-            ? 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/60 animate-pulse'
-            : 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C59B27]/15 text-[#C59B27] border border-[#C59B27]/50';
-
-        stages.forEach((st, idx) => {
-          const el = document.getElementById(st.id);
-          const circle = el.querySelector('div:first-child');
-          const stepNum = idx + 1;
-
-          if (stepNum < stageIndex) {
-            el.className = 'flex items-start gap-3 p-2.5 rounded-lg border border-red-600/40 bg-black transition';
-            circle.className = 'w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5';
-            circle.textContent = '✓';
-          } else if (stepNum === stageIndex) {
-            el.className = 'flex items-start gap-3 p-2.5 rounded-lg border border-[#C59B27] bg-black shadow-md transition';
+        [
+          { el: stageConfirmed, step: 1 },
+          { el: stageOnWay, step: 2 },
+          { el: stageProgress, step: 3 },
+          { el: stageCompleted, step: 4 }
+        ].forEach(({ el, step }) => {
+          const circle = el.querySelector('div');
+          if (step <= activeStep) {
+            el.classList.remove('opacity-50', 'border-zinc-800', 'bg-black/50');
+            el.classList.add('border-[#C59B27]/50', 'bg-black');
             circle.className = 'w-6 h-6 rounded-full bg-[#C59B27] text-black flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5';
-            circle.textContent = String(stepNum);
           } else {
-            el.className = 'flex items-start gap-3 p-2.5 rounded-lg border border-zinc-800 bg-black/50 opacity-50 transition';
-            circle.className = 'w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5';
-            circle.textContent = String(stepNum);
+            el.classList.add('opacity-50', 'border-zinc-800', 'bg-black/50');
+            el.classList.remove('border-[#C59B27]/50', 'bg-black');
+            circle.className = 'w-6 h-6 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center text-xs font-black flex-shrink-0 mt-0.5';
           }
         });
 
-        if (stageIndex === 3) {
-          if (!detailingTimerInterval) {
-            detailingStartTime = startedAt ? new Date(startedAt).getTime() : Date.now();
-            timerSubtext.textContent = 'Live detailing session in progress...';
-            timerSubtext.className = 'text-xs text-red-300 font-semibold mt-0.5';
-            updateDetailingTimerDisplay();
-            detailingTimerInterval = setInterval(updateDetailingTimerDisplay, 1000);
-          }
-        } else if (stageIndex === 4) {
-          if (detailingTimerInterval) {
-            clearInterval(detailingTimerInterval);
-            detailingTimerInterval = null;
-          }
-          timerSubtext.textContent = 'Detailing session completed.';
-          timerSubtext.className = 'text-xs text-[#C59B27] font-semibold mt-0.5';
+        const timerDisplay = document.getElementById('ovTimerDisplay');
+        const timerSubtext = document.getElementById('ovTimerSubtext');
+
+        if (liveTrackerInterval) {
+          clearInterval(liveTrackerInterval);
+          liveTrackerInterval = null;
+        }
+
+        if (booking.started_at && activeStep === 3) {
+          const startMs = new Date(booking.started_at).getTime();
+          timerSubtext.textContent = 'Live detailing timer running now...';
+          const tick = () => {
+            const elapsedSec = (Date.now() - startMs) / 1000;
+            timerDisplay.textContent = formatDurationHMS(elapsedSec);
+          };
+          tick();
+          liveTrackerInterval = setInterval(tick, 1000);
+        } else if (booking.started_at && activeStep === 4) {
+          const startMs = new Date(booking.started_at).getTime();
+          const endMs = booking.completed_at ? new Date(booking.completed_at).getTime() : Date.now();
+          timerDisplay.textContent = formatDurationHMS((endMs - startMs) / 1000);
+          timerSubtext.textContent = 'Final service duration recorded.';
+        } else if (activeStep === 4) {
+          timerDisplay.textContent = 'COMPLETED';
+          timerSubtext.textContent = 'Detailing service finished.';
+        } else {
+          timerDisplay.textContent = '00:00:00';
+          timerSubtext.textContent = 'Timer starts automatically once our crew begins detailing.';
         }
       }
 
-      function updateDetailingTimerDisplay() {
-        if (!detailingStartTime) return;
-        const elapsedSec = Math.max(0, Math.floor((Date.now() - detailingStartTime) / 1000));
-        const hrs = String(Math.floor(elapsedSec / 3600)).padStart(2, '0');
-        const mins = String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0');
-        const secs = String(elapsedSec % 60).padStart(2, '0');
-        document.getElementById('ovTimerDisplay').textContent = `${hrs}:${mins}:${secs}`;
+      function loadOrderIntoTrackerModal(booking) {
+        if (!booking) return;
+
+        document.getElementById('activeOrderTrackerBody').classList.remove('hidden');
+
+        if (booking.id) {
+          document.getElementById('ovOrderNumber').textContent = `#${String(booking.id).slice(0, 8).toUpperCase()}`;
+        } else {
+          document.getElementById('ovOrderNumber').textContent = '';
+        }
+
+        document.getElementById('ovScheduleText').textContent = `${booking.service_date} (${booking.time_slot})`;
+        document.getElementById('ovAddressText').textContent = booking.service_address || 'Your Location';
+        document.getElementById('ovServiceSummary').textContent = booking.service_type || '';
+        document.getElementById('ovAmountSummary').textContent = `$${booking.amount_paid || 0} (${booking.payment_status || 'Confirmed'})`;
+
+        const addonsRow = document.getElementById('ovAddonsRow');
+        const addonsSummaryEl = document.getElementById('ovAddonsSummary');
+        if (booking.add_ons && String(booking.add_ons).trim()) {
+          addonsSummaryEl.textContent = booking.add_ons;
+          addonsRow.classList.remove('hidden');
+        } else {
+          addonsRow.classList.add('hidden');
+        }
+
+        applyBookingStatusToUI(booking);
+
+        if (realtimeBookingChannel) {
+          supabaseClient.removeChannel(realtimeBookingChannel);
+        }
+
+        if (booking.id) {
+          realtimeBookingChannel = supabaseClient
+            .channel(`live-order-${booking.id}`)
+            .on(
+              'postgres_changes',
+              { event: 'UPDATE', schema: 'public', table: 'bookings', filter: `id=eq.${booking.id}` },
+              (payload) => {
+                if (payload && payload.new) {
+                  applyBookingStatusToUI(payload.new);
+                  if (currentUser) loadMemberVipAndLoyalty(currentUser);
+                }
+              }
+            )
+            .subscribe();
+        }
       }
 
-      // Restore Active Client Session on Page Load
-      (async function restoreClientSession() {
-        const { data } = await supabaseClient.auth.getSession();
-        if (data && data.session && data.session.user) {
-          await onClientAuthenticated(data.session.user);
-        }
+      // Restore Existing Client Session on Page Load (Strictly Isolated from KW Portal)
+      (async () => {
+        try {
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          if (session && session.user) {
+            if (isPortalStaffAccount(session.user)) {
+              await supabaseClient.auth.signOut({ scope: 'local' });
+            } else {
+              await onClientAuthenticated(session.user);
+            }
+          }
+        } catch (_) {}
       })();
     });
   </script>
