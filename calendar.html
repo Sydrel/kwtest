@@ -2670,7 +2670,7 @@
                 <div>
                   <label class="block text-xs font-semibold mb-1 text-zinc-300">1. Choose Your Service</label>
                   <select id="planTierSelect" onchange="handlePlanOrVehicleChange()" class="w-full bg-zinc-950 border border-[#8A6814]/50 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#C59B27] font-bold transition">
-                    <option value="KW Signature Wash 365" selected>KW Signature Wash 365</option>
+                    <option value="KW Signature Wash 365" selected>KW Signature Premium 365</option>
                     <option value="365 AutoCare">365 AutoCare</option>
                     <option value="Black Label 365">Black Label 365 (Unlocks Black Label VIP Status)</option>
                   </select>
@@ -2679,9 +2679,20 @@
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
                     <label class="text-xs font-semibold text-zinc-300">2. Tap Your Vehicle Type</label>
-                    <span id="selectedVehicleTypePriceBadge" class="text-[11px] font-bold text-[#C59B27]">Coupe &bull; $220</span>
+                    <span id="selectedVehicleTypePriceBadge" class="text-[11px] font-bold text-[#C59B27]">Coupe &bull; $260</span>
                   </div>
                   <div id="visualVehicleTypeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+                </div>
+
+                <div id="billingFrequencyWrap" class="pt-0.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="text-xs font-semibold text-zinc-300">3. Billing Frequency</label>
+                    <span id="billingFrequencyHint" class="text-[10px] font-bold text-zinc-400">One-time visit</span>
+                  </div>
+                  <div id="billingFrequencySelector" class="p-1 bg-zinc-950 border border-zinc-800 rounded-xl grid grid-cols-2 gap-1" role="group" aria-label="Billing frequency">
+                    <button type="button" id="freqOneTimeBtn" onclick="setBillingFrequency('one_time')" aria-pressed="true" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition">One-Time</button>
+                    <button type="button" id="freqMonthlyBtn" onclick="setBillingFrequency('monthly')" aria-pressed="false" class="py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition inline-flex items-center justify-center gap-1.5"><span>Month-to-Month</span><span id="freqMonthlyBadge" class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 whitespace-nowrap">5% OFF</span></button>
+                  </div>
                 </div>
 
                 <div class="flex items-center justify-end text-[11px] text-zinc-300 px-0.5 pt-0.5">
@@ -2917,8 +2928,12 @@
           </div>
           <div class="space-y-1 text-[11px]">
             <div id="summaryServiceRow" class="flex items-center justify-between gap-2 text-zinc-200">
-              <span id="summaryServiceLabel" class="truncate">KW Signature Wash 365 &bull; Coupe</span>
-              <span id="summaryServiceAmount" class="font-bold text-white flex-shrink-0 tabular-nums">$180.00</span>
+              <span id="summaryServiceLabel" class="truncate">KW Signature Premium 365 &bull; Coupe</span>
+              <span id="summaryServiceAmount" class="font-bold text-white flex-shrink-0 tabular-nums">$260.00</span>
+            </div>
+            <div id="summaryPlanDiscountRow" class="hidden flex items-center justify-between gap-2 text-emerald-400">
+              <span>Month-to-Month Plan (5% off)</span>
+              <span id="summaryPlanDiscountAmount" class="font-bold flex-shrink-0 tabular-nums">-$0.00</span>
             </div>
             <div id="summaryAddonsSection" class="hidden pt-1 mt-1 border-t border-zinc-800/70 space-y-1">
               <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
@@ -2934,13 +2949,13 @@
           </div>
           <div class="pt-1.5 border-t border-zinc-800/90 flex items-center justify-between">
             <span class="text-xs font-bold text-white">Total Due Today</span>
-            <span id="summaryTotalDue" class="text-base font-extrabold text-[#C59B27] tabular-nums">$230.00</span>
+            <span id="summaryTotalDue" class="text-base font-extrabold text-[#C59B27] tabular-nums">$260.00</span>
           </div>
         </div>
 
         <div id="guestCheckoutCtaWrap" class="pt-0.5">
           <button type="button" id="guestContinuePayBtn" onclick="openClientAuthModal()" class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition shadow-lg shadow-red-950/50">
-            Continue to Sign In &amp; Pay ($230.00)
+            Continue to Sign In &amp; Pay ($260.00)
           </button>
         </div>
 
@@ -2993,7 +3008,7 @@
             <div class="p-3.5 bg-black border border-zinc-800 rounded-2xl space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-semibold text-zinc-300">Payment Method</label>
-                <span id="checkoutTotalBreakdown" class="text-[11px] font-bold text-[#C59B27] text-right">Service $180 = $180</span>
+                <span id="checkoutTotalBreakdown" class="text-[11px] font-bold text-[#C59B27] text-right">Service $260 = $260</span>
               </div>
 
               <div class="grid grid-cols-2 gap-2">
@@ -3032,6 +3047,10 @@
                     </div>
                     <button type="button" id="copyZelleBtn" onclick="copyZelleEmail()" class="px-2.5 py-1 rounded-lg bg-[#C59B27]/15 hover:bg-[#C59B27]/25 border border-[#C59B27]/50 text-[#C59B27] text-[10px] font-bold whitespace-nowrap flex-shrink-0 transition">Copy</button>
                   </div>
+                  <div class="flex items-center justify-between gap-2 pt-1 border-t border-zinc-800/80">
+                    <span class="text-zinc-400">Amount to Send</span>
+                    <span id="zelleAmountDisplay" class="font-extrabold text-[#C59B27] tabular-nums">$260.00</span>
+                  </div>
                   <p class="pt-1 border-t border-zinc-800/80 text-zinc-300 leading-snug">
                     <strong class="text-white">Memo:</strong> Include your name + appointment date in the Zelle memo.
                   </p>
@@ -3058,7 +3077,7 @@
             <div class="flex gap-2">
               <button type="button" onclick="goToStep(1)" class="lg:hidden w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-bold py-3 px-3 rounded-xl text-xs border border-zinc-800 transition">&larr; Back</button>
               <button type="submit" id="submitBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition duration-200 shadow-lg shadow-red-950/50">
-                Confirm One-Time Booking (<span id="payBtnAmount">$180</span>)
+                Confirm One-Time Booking (<span id="payBtnAmount">$260</span>)
               </button>
             </div>
           </form>
@@ -3126,41 +3145,50 @@
         window.__kwToastTimer = setTimeout(() => { if (toast) toast.style.display = 'none'; }, 5500);
       }
 
+      const PLAN_DISPLAY_NAMES = {
+        'KW Signature Wash 365': 'KW Signature Premium 365',
+        '365 AutoCare': '365 AutoCare',
+        'Black Label 365': 'Black Label 365'
+      };
+      function getPlanDisplayName(planId) {
+        return PLAN_DISPLAY_NAMES[planId] || planId;
+      }
+
       const VEHICLE_TYPES_CONFIG = [
         {
           id: 'Coupe', label: 'Coupe',
-          prices: { 'KW Signature Wash 365': 180, '365 AutoCare': 280, 'Black Label 365': 449 },
-          packageNames: { 'KW Signature Wash 365': 'KW Signature Wash 365 - Coupe', '365 AutoCare': '365 AutoCare - Coupe', 'Black Label 365': 'Black Label 365 ($449) - Coupe' },
+          prices: { 'KW Signature Wash 365': 260, '365 AutoCare': 330, 'Black Label 365': 500 },
+          packageNames: { 'KW Signature Wash 365': 'KW Signature Premium 365 - Coupe', '365 AutoCare': '365 AutoCare - Coupe', 'Black Label 365': 'Black Label 365 ($500) - Coupe' },
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21.5H13.5M22.5 21.5H41.5M50.5 21.5H55L54 16L44 14.5L36 9.5H25L15 15L9.5 16.5L9 21.5Z"/><path d="M18.5 14.8H41"/><circle cx="18" cy="21.5" r="4.5"/><circle cx="18" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="46" cy="21.5" r="4.5"/><circle cx="46" cy="21.5" r="0.9" fill="currentColor" stroke="none"/></svg>`
         },
         {
           id: 'Sedan', label: 'Sedan',
-          prices: { 'KW Signature Wash 365': 200, '365 AutoCare': 330, 'Black Label 365': 499 },
-          packageNames: { 'KW Signature Wash 365': 'KW Signature Wash 365 - Sedan', '365 AutoCare': '365 AutoCare - Sedan', 'Black Label 365': 'Black Label 365 ($499) - Sedan' },
+          prices: { 'KW Signature Wash 365': 280, '365 AutoCare': 350, 'Black Label 365': 550 },
+          packageNames: { 'KW Signature Wash 365': 'KW Signature Premium 365 - Sedan', '365 AutoCare': '365 AutoCare - Sedan', 'Black Label 365': 'Black Label 365 ($550) - Sedan' },
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 21.5H12.5M21.5 21.5H42.5M51.5 21.5H57.5L56.5 16L46 14.8L39.5 9H22.5L16.5 14.8L7.5 16L6.5 21.5Z"/><path d="M16.5 14.8H46"/><path d="M31 9V14.8"/><circle cx="17" cy="21.5" r="4.5"/><circle cx="17" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="47" cy="21.5" r="4.5"/><circle cx="47" cy="21.5" r="0.9" fill="currentColor" stroke="none"/></svg>`
         },
         {
           id: 'Crossover', label: 'Crossover',
           prices: { 'KW Signature Wash 365': 220, '365 AutoCare': 350, 'Black Label 365': 549 },
-          packageNames: { 'KW Signature Wash 365': 'KW Signature Wash 365 - Crossover', '365 AutoCare': '365 AutoCare - Crossover', 'Black Label 365': 'Black Label 365 ($549) - Crossover' },
+          packageNames: { 'KW Signature Wash 365': 'KW Signature Premium 365 - Crossover', '365 AutoCare': '365 AutoCare - Crossover', 'Black Label 365': 'Black Label 365 ($549) - Crossover' },
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 21.5H13.5M22.5 21.5H41.5M50.5 21.5H55.5L54.5 15L45 13.5L38 8H19L12.5 14.5L9 16.5L8.5 21.5Z"/><path d="M14.5 14.2H43.5"/><path d="M29.5 8V14.2"/><circle cx="18" cy="21.5" r="4.5"/><circle cx="18" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="46" cy="21.5" r="4.5"/><circle cx="46" cy="21.5" r="0.9" fill="currentColor" stroke="none"/></svg>`
         },
         {
           id: 'Midsize SUV / Crossover', label: 'Midsize SUV',
-          prices: { 'KW Signature Wash 365': 230, '365 AutoCare': 350, 'Black Label 365': 549 },
-          packageNames: { 'KW Signature Wash 365': 'KW Signature Wash 365 - Midsize SUV', '365 AutoCare': '365 AutoCare - Midsize SUV', 'Black Label 365': 'Black Label 365 ($549) - Midsize SUV' },
+          prices: { 'KW Signature Wash 365': 300, '365 AutoCare': 380, 'Black Label 365': 600 },
+          packageNames: { 'KW Signature Wash 365': 'KW Signature Premium 365 - Midsize SUV', '365 AutoCare': '365 AutoCare - Midsize SUV', 'Black Label 365': 'Black Label 365 ($600) - Midsize SUV' },
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 21.5H12.5M21.5 21.5H42.5M51.5 21.5H56.5L55.5 14L44.5 13L38.5 7H11L9 13.5L7.5 21.5Z"/><path d="M11 13.5H43.5"/><path d="M27.5 7V13.5"/><circle cx="17" cy="21.5" r="4.5"/><circle cx="17" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="47" cy="21.5" r="4.5"/><circle cx="47" cy="21.5" r="0.9" fill="currentColor" stroke="none"/></svg>`
         },
         {
           id: 'Pickup Truck', label: 'Pickup Truck',
-          prices: { 'KW Signature Wash 365': 250, '365 AutoCare': 380, 'Black Label 365': 599 },
-          packageNames: { 'KW Signature Wash 365': 'KW Signature Wash 365 - Pickup Truck', '365 AutoCare': '365 AutoCare - Pickup Truck', 'Black Label 365': 'Black Label 365 ($599) - Pickup Truck' },
+          prices: { 'KW Signature Wash 365': 350, '365 AutoCare': 430, 'Black Label 365': 649 },
+          packageNames: { 'KW Signature Wash 365': 'KW Signature Premium 365 - Pickup Truck', '365 AutoCare': '365 AutoCare - Pickup Truck', 'Black Label 365': 'Black Label 365 ($649) - Pickup Truck' },
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21.5H11M20 21.5H44M53 21.5H58.5L57.5 14.2L45.5 13.2L40 7H24.5V13.8H6L5.5 21.5Z"/><path d="M24.5 13.8H45"/><path d="M32.5 7V13.8"/><circle cx="15.5" cy="21.5" r="4.5"/><circle cx="15.5" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="48.5" cy="21.5" r="4.5"/><circle cx="48.5" cy="21.5" r="0.9" fill="currentColor" stroke="none"/></svg>`
         },
         {
           id: 'Large SUV', label: 'Large SUV',
-          prices: { 'KW Signature Wash 365': 250, '365 AutoCare': 400, 'Black Label 365': 649 },
-          packageNames: { 'KW Signature Wash 365': 'KW Signature Wash 365 - Large SUV', '365 AutoCare': '365 AutoCare - Large SUV', 'Black Label 365': 'Black Label 365 ($649) - Large SUV' },
+          prices: { 'KW Signature Wash 365': 350, '365 AutoCare': 430, 'Black Label 365': 700 },
+          packageNames: { 'KW Signature Wash 365': 'KW Signature Premium 365 - Large SUV', '365 AutoCare': '365 AutoCare - Large SUV', 'Black Label 365': 'Black Label 365 ($700) - Large SUV' },
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21.5H10M19 21.5H45M54 21.5H60L59 13.8L47 12.8L41 6.5H6.5L5 13L4 21.5Z"/><path d="M6.5 13H46.5"/><path d="M20 6.5V13"/><path d="M31.5 6.5V13"/><circle cx="14.5" cy="21.5" r="4.5"/><circle cx="14.5" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="49.5" cy="21.5" r="4.5"/><circle cx="49.5" cy="21.5" r="0.9" fill="currentColor" stroke="none"/></svg>`
         },
         {
@@ -3170,6 +3198,36 @@
           svg: `<svg viewBox="0 0 64 28" class="w-16 h-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21.5H9.5M18.5 21.5H45.5M54.5 21.5H61L60 15.8L47.5 14.6L41 8.8H20L13.8 14.6L4.2 15.8L3 21.5Z"/><path d="M13.8 14.6H47.5"/><path d="M30.5 8.8V14.6"/><circle cx="14" cy="21.5" r="4.5"/><circle cx="14" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="50" cy="21.5" r="4.5"/><circle cx="50" cy="21.5" r="0.9" fill="currentColor" stroke="none"/><polygon points="32,2.2 33.8,4.2 32,6.2 30.2,4.2" fill="#d4af37" stroke="none"/></svg>`
         }
       ];
+
+      let billingFrequency = 'one_time';
+      function getPlanPricingBreakdown(basePriceDollars, freqOverride) {
+        const freq = (freqOverride || billingFrequency) === 'monthly' ? 'monthly' : 'one_time';
+        const isMonthly = freq === 'monthly';
+        const baseCents = Math.max(0, Math.round(Number(basePriceDollars || 0) * 100));
+        const planDiscountCents = isMonthly ? Math.round(baseCents * 0.05) : 0;
+        const netPlanCents = baseCents - planDiscountCents;
+        return { freq, isMonthly, baseCents, planDiscountCents, netPlanCents };
+      }
+      window.setBillingFrequency = function(freq) {
+        billingFrequency = freq === 'monthly' ? 'monthly' : 'one_time';
+        const oneTimeBtn = document.getElementById('freqOneTimeBtn');
+        const monthlyBtn = document.getElementById('freqMonthlyBtn');
+        if (oneTimeBtn && monthlyBtn) {
+          if (billingFrequency === 'monthly') {
+            oneTimeBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition';
+            oneTimeBtn.setAttribute('aria-pressed', 'false');
+            monthlyBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-500/20 border border-emerald-500/60 text-emerald-300 transition inline-flex items-center justify-center gap-1.5';
+            monthlyBtn.setAttribute('aria-pressed', 'true');
+          } else {
+            oneTimeBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-[#C59B27] text-black transition';
+            oneTimeBtn.setAttribute('aria-pressed', 'true');
+            monthlyBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-zinc-300 hover:text-white transition inline-flex items-center justify-center gap-1.5';
+            monthlyBtn.setAttribute('aria-pressed', 'false');
+          }
+        }
+        renderVisualVehicleCards();
+        calculateTotalPrice();
+      };
 
       let selectedVehicleCategory = 'Coupe';
       function renderVisualVehicleCards() {
@@ -3186,8 +3244,25 @@
         }).join('');
         const activeVehObj = visibleVehicles.find(v => v.id === selectedVehicleCategory) || visibleVehicles[0];
         const activePrice = activeVehObj.prices[selectedPlan] || 180;
+        const planPricing = getPlanPricingBreakdown(activePrice);
         const priceBadge = document.getElementById('selectedVehicleTypePriceBadge');
-        if (priceBadge) priceBadge.textContent = `${activeVehObj.label} • $${activePrice}`;
+        if (priceBadge) {
+          if (planPricing.isMonthly) {
+            priceBadge.textContent = `${activeVehObj.label} • $${(planPricing.netPlanCents / 100).toFixed(2)}`;
+          } else {
+            priceBadge.textContent = `${activeVehObj.label} • $${activePrice}`;
+          }
+        }
+        const freqHint = document.getElementById('billingFrequencyHint');
+        if (freqHint) {
+          if (planPricing.isMonthly) {
+            freqHint.textContent = `Saves $${(planPricing.planDiscountCents / 100).toFixed(2)} on plan`;
+            freqHint.className = 'text-[10px] font-bold text-emerald-400';
+          } else {
+            freqHint.textContent = 'One-time visit';
+            freqHint.className = 'text-[10px] font-bold text-zinc-400';
+          }
+        }
       }
       window.selectVisualVehicleType = function(vehicleId) { selectedVehicleCategory = vehicleId; renderVisualVehicleCards(); calculateTotalPrice(); };
       window.handlePlanOrVehicleChange = function() { renderVisualVehicleCards(); calculateTotalPrice(); };
@@ -4341,6 +4416,9 @@
         const sumSvcLabel = document.getElementById('summaryServiceLabel');
         const sumSvcAmt = document.getElementById('summaryServiceAmount');
         const sumAddonsAmt = document.getElementById('summaryAddonsAmount');
+        const sumPlanDiscountRow = document.getElementById('summaryPlanDiscountRow');
+        const sumPlanDiscountAmt = document.getElementById('summaryPlanDiscountAmount');
+        const zelleAmountEl = document.getElementById('zelleAmountDisplay');
         const sumLoyaltyRow = document.getElementById('summaryLoyaltyRow');
         const sumLoyaltyAmt = document.getElementById('summaryLoyaltyAmount');
         const sumTotalDue = document.getElementById('summaryTotalDue');
@@ -4376,8 +4454,10 @@
           if (sumModePill) sumModePill.textContent = 'Add-Ons Only';
           if (sumSvcLabel) sumSvcLabel.textContent = 'One-Time Add-Ons Only (No Base Plan)';
           if (sumSvcAmt) sumSvcAmt.textContent = '$0.00';
+          if (sumPlanDiscountRow) sumPlanDiscountRow.classList.add('hidden');
           document.getElementById('summaryServiceRow')?.classList.toggle('hidden', checkedAddonBoxes.length > 0);
           if (sumTotalDue) sumTotalDue.textContent = `$${finalTotal.toFixed(2)}`;
+          if (zelleAmountEl) zelleAmountEl.textContent = `$${finalTotal.toFixed(2)}`;
           const guestBtnAddons = document.getElementById('guestContinuePayBtn');
           if (guestBtnAddons) guestBtnAddons.textContent = finalAddonsCents > 0 ? `Continue to Sign In & Pay ($${finalTotal.toFixed(2)})` : 'Select Add-On Service Above ($0)';
           if (elements && typeof elements.update === 'function') elements.update({ amount: Math.max(100, finalAddonsCents) });
@@ -4386,22 +4466,34 @@
           return finalTotal;
         }
         const { basePrice, planName, vehicleCategory } = getActivePlanAndVehicleData();
-        const totalCents = (basePrice * 100) + finalAddonsCents;
+        const planPricing = getPlanPricingBreakdown(basePrice);
+        const totalCents = planPricing.netPlanCents + finalAddonsCents;
         const finalTotal = Number((totalCents / 100).toFixed(2));
-        if (sumModePill) sumModePill.textContent = 'One-Time Service';
-        if (sumSvcLabel) sumSvcLabel.textContent = `${planName} • ${vehicleCategory}`;
+        const modeLabel = planPricing.isMonthly ? 'Month-to-Month (5% off)' : 'One-Time Service';
+        if (sumModePill) sumModePill.textContent = modeLabel;
+        if (sumSvcLabel) sumSvcLabel.textContent = `${getPlanDisplayName(planName)} • ${vehicleCategory}`;
         document.getElementById('summaryServiceRow')?.classList.remove('hidden');
         if (sumSvcAmt) sumSvcAmt.textContent = `$${basePrice.toFixed(2)}`;
+        if (sumPlanDiscountRow && sumPlanDiscountAmt) {
+          if (planPricing.isMonthly && planPricing.planDiscountCents > 0) {
+            sumPlanDiscountRow.classList.remove('hidden');
+            sumPlanDiscountAmt.textContent = `-$${(planPricing.planDiscountCents / 100).toFixed(2)}`;
+          } else {
+            sumPlanDiscountRow.classList.add('hidden');
+          }
+        }
         if (sumTotalDue) sumTotalDue.textContent = `$${finalTotal.toFixed(2)}`;
+        if (zelleAmountEl) zelleAmountEl.textContent = `$${finalTotal.toFixed(2)}`;
         const guestBtnOneTime = document.getElementById('guestContinuePayBtn');
         if (guestBtnOneTime) guestBtnOneTime.textContent = `Continue to Sign In & Pay ($${finalTotal.toFixed(2)})`;
         if (elements && typeof elements.update === 'function') elements.update({ amount: Math.max(100, totalCents) });
         if (breakdownEl) {
-          const parts = [`Service $${basePrice}`];
+          const parts = [planPricing.isMonthly ? `Plan $${(planPricing.netPlanCents / 100).toFixed(2)}` : `Service $${basePrice}`];
           if (finalAddonsCents > 0) parts.push(`+ $${(finalAddonsCents / 100).toFixed(2)} Add-Ons`);
           breakdownEl.textContent = `${parts.join(' ')} = $${finalTotal.toFixed(2)}`;
         }
-        if (submitBtn) { if (currentPaymentMethod === 'in_person') submitBtn.innerHTML = `Confirm One-Time Booking ($${finalTotal.toFixed(2)} Pending - ${inPersonSubMethod === 'cash' ? 'Cash on Arrival' : 'Zelle'})`; else submitBtn.innerHTML = `Confirm One-Time Booking (<span id="payBtnAmount">$${finalTotal.toFixed(2)}</span>)`; }
+        const btnPrefix = planPricing.isMonthly ? 'Confirm Month-to-Month' : 'Confirm One-Time Booking';
+        if (submitBtn) { if (currentPaymentMethod === 'in_person') submitBtn.innerHTML = `${btnPrefix} ($${finalTotal.toFixed(2)} Pending - ${inPersonSubMethod === 'cash' ? 'Cash on Arrival' : 'Zelle'})`; else submitBtn.innerHTML = `${btnPrefix} (<span id="payBtnAmount">$${finalTotal.toFixed(2)}</span>)`; }
         return finalTotal;
       };
       calculateTotalPrice();
@@ -4679,13 +4771,15 @@
         if (!isOneTimePlan && finalAddonsCents <= 0) { showAppNotice('Please select at least one add-on service before confirming.'); return; }
         const cardErrors = document.getElementById('card-errors'); submitBtn.disabled = true;
         const planData = getActivePlanAndVehicleData();
-        const baseCents = isOneTimePlan ? planData.basePrice * 100 : 0;
+        const planPricing = getPlanPricingBreakdown(isOneTimePlan ? planData.basePrice : 0, isOneTimePlan ? billingFrequency : 'one_time');
+        const baseCents = planPricing.baseCents;
         const formattedAddOns = getFormattedAddOns();
-        const totalCents = baseCents + finalAddonsCents;
+        const totalCents = planPricing.netPlanCents + finalAddonsCents;
         const totalAmount = Number((totalCents / 100).toFixed(2));
+        const freqLabelForStatus = planPricing.isMonthly ? 'Month-to-Month' : 'One-Time Booking';
         if (currentPaymentMethod === 'in_person') {
           submitBtn.textContent = 'Saving Booking...';
-          await saveBookingToSupabaseWithDetails({ clientName: document.getElementById('clientName').value.trim(), phone: phoneVal, email: currentUser.email, serviceAddress: addrVal, amountPaid: totalAmount, stripePaymentId: 'IN_PERSON_ZELLE', paymentStatus: isOneTimePlan ? (inPersonSubMethod === 'cash' ? 'One-Time Booking (Pending - Cash on Arrival)' : 'One-Time Booking (Pending - Zelle)') : (inPersonSubMethod === 'cash' ? 'One-Time Add-Ons Only (Pending - Cash on Arrival)' : 'One-Time Add-Ons Only (Pending - Zelle)'), isSubscription: false });
+          await saveBookingToSupabaseWithDetails({ clientName: document.getElementById('clientName').value.trim(), phone: phoneVal, email: currentUser.email, serviceAddress: addrVal, amountPaid: totalAmount, stripePaymentId: 'IN_PERSON_ZELLE', paymentStatus: isOneTimePlan ? (inPersonSubMethod === 'cash' ? `${freqLabelForStatus} (Pending - Cash on Arrival)` : `${freqLabelForStatus} (Pending - Zelle)`) : (inPersonSubMethod === 'cash' ? 'One-Time Add-Ons Only (Pending - Cash on Arrival)' : 'One-Time Add-Ons Only (Pending - Zelle)'), isSubscription: false, billingFreq: planPricing.freq, planDiscountCents: planPricing.planDiscountCents });
           return;
         }
         if (totalCents < 100) { if (cardErrors) cardErrors.textContent = 'Online card payments require a minimum total of $1.00.'; submitBtn.disabled = false; calculateTotalPrice(); return; }
@@ -4709,6 +4803,8 @@
               addonsAmount: finalAddonsCents,
               addOns: formattedAddOns || '',
               isSubscription: false,
+              billingFrequency: planPricing.freq,
+              isRecurring: planPricing.isMonthly,
               packageName: isOneTimePlan ? planData.fullPackageName : 'One-Time Add-Ons Only',
               clientName: document.getElementById('clientName').value.trim(),
               email: currentUser.email,
@@ -4720,12 +4816,12 @@
           const paymentResult = await stripe.confirmCardPayment(resData.clientSecret, { payment_method: { card: card, billing_details: { name: document.getElementById('clientName').value.trim(), email: currentUser.email, phone: phoneVal } } });
           if (paymentResult.error) { if (cardErrors) cardErrors.textContent = paymentResult.error.message; submitBtn.disabled = false; calculateTotalPrice(); return; }
           if (paymentResult.paymentIntent.status === 'succeeded') {
-            await saveBookingToSupabaseWithDetails({ clientName: document.getElementById('clientName').value.trim(), phone: phoneVal, email: currentUser.email, serviceAddress: addrVal, amountPaid: totalAmount, stripePaymentId: paymentResult.paymentIntent.id, paymentStatus: isOneTimePlan ? 'Paid One-Time (Stripe)' : 'Paid One-Time Add-Ons (Stripe)', isSubscription: false });
+            await saveBookingToSupabaseWithDetails({ clientName: document.getElementById('clientName').value.trim(), phone: phoneVal, email: currentUser.email, serviceAddress: addrVal, amountPaid: totalAmount, stripePaymentId: paymentResult.paymentIntent.id, paymentStatus: isOneTimePlan ? (planPricing.isMonthly ? 'Paid Month-to-Month (Stripe)' : 'Paid One-Time (Stripe)') : 'Paid One-Time Add-Ons (Stripe)', isSubscription: false, billingFreq: planPricing.freq, planDiscountCents: planPricing.planDiscountCents });
           }
         } catch (err) { if (cardErrors) cardErrors.textContent = err.message || 'Payment processing failed.'; submitBtn.disabled = false; calculateTotalPrice(); }
       });
 
-      async function saveBookingToSupabaseWithDetails({ clientName, phone, email, serviceAddress, amountPaid, stripePaymentId, paymentStatus, isSubscription }) {
+      async function saveBookingToSupabaseWithDetails({ clientName, phone, email, serviceAddress, amountPaid, stripePaymentId, paymentStatus, isSubscription, billingFreq, planDiscountCents }) {
         if (stripePaymentId && stripePaymentId.startsWith('pi_')) {
           const { data: existingRows } = await supabaseClient.from('bookings').select('*').eq('stripe_payment_id', stripePaymentId).limit(1);
           if (existingRows && existingRows.length > 0) { submitBtn.disabled = false; calculateTotalPrice(); openLiveOrderModal(existingRows[0], { isJustBooked: true }); return; }
@@ -4735,7 +4831,8 @@
         const vehicleCategory = selectedVeh ? selectedVeh.category : (isOneTimePlan ? planData.vehicleCategory : 'Existing Member');
         const packageSelected = isOneTimePlan ? planData.fullPackageName : 'One-Time Add-Ons Only';
         const vehicleSummary = getSelectedVehicleSummary(), vehicleTag = vehicleSummary ? ` [Vehicle: ${vehicleSummary}]` : '', formattedAddOns = getFormattedAddOns();
-        const fullServiceDescription = isOneTimePlan ? (`${packageSelected}` + (formattedAddOns ? ` + Addons: ${formattedAddOns}` : '') + vehicleTag) : (`One-Time Add-Ons Only: ${formattedAddOns}` + vehicleTag);
+        const freqTag = (isOneTimePlan && billingFreq === 'monthly') ? ` [Billing: Month-to-Month (5% off plan${planDiscountCents > 0 ? `, -$${(planDiscountCents / 100).toFixed(2)}` : ''})]` : '';
+        const fullServiceDescription = isOneTimePlan ? (`${packageSelected}` + (formattedAddOns ? ` + Addons: ${formattedAddOns}` : '') + freqTag + vehicleTag) : (`One-Time Add-Ons Only: ${formattedAddOns}` + vehicleTag);
         const initialStatus = stripePaymentId === 'IN_PERSON_ZELLE' ? 'Pending' : 'Confirmed';
         const { data: insertedRows, error } = await supabaseClient.from('bookings').insert([{ client_name: clientName, phone: phone, email: email, service_address: serviceAddress, vehicle_type: vehicleCategory, service_type: fullServiceDescription, add_ons: formattedAddOns, service_date: selectedDateStr, time_slot: selectedTimeSlotStr, amount_paid: amountPaid, stripe_payment_id: stripePaymentId, payment_status: paymentStatus, is_subscription: false, status: initialStatus }]).select();
         if (error) { showAppNotice(`Payment/Booking recorded, but database sync failed: ${error.message}`); submitBtn.disabled = false; calculateTotalPrice(); return; }
@@ -4818,7 +4915,8 @@
             zelleCardEl.classList.remove('hidden');
             if (zelleMemoEl) {
               const memoParts = [orderRef, booking.service_date].filter(Boolean).join(' • ');
-              zelleMemoEl.innerHTML = `Send via Zelle with memo: <strong style="color:#ffffff;">${escapeHtml(memoParts || 'Your name + booking date')}</strong>`;
+              const zelleAmtFmt = `$${Number(booking.amount_paid || 0).toFixed(2)}`;
+              zelleMemoEl.innerHTML = `Send <strong style="color:#C59B27;">${zelleAmtFmt}</strong> via Zelle with memo: <strong style="color:#ffffff;">${escapeHtml(memoParts || 'Your name + booking date')}</strong>`;
             }
           } else {
             zelleCardEl.classList.add('hidden');
@@ -4910,7 +5008,8 @@
             annotations: { readOnlyHint: true },
             execute: async () => {
               const plans = validPlans.map((planName) => ({
-                plan: planName,
+                serviceId: planName,
+                plan: getPlanDisplayName(planName),
                 tiers: VEHICLE_TYPES_CONFIG
                   .filter((vt) => vt.prices && typeof vt.prices[planName] === 'number')
                   .map((vt) => ({
@@ -4948,6 +5047,11 @@
                   enum: Object.keys(tierLabelToId),
                   description: 'Vehicle size/category tier. Executive Vehicle is available for Black Label 365 only.'
                 },
+                billing_frequency: {
+                  type: 'string',
+                  enum: ['one_time', 'monthly'],
+                  description: 'Optional billing frequency. monthly applies 5% off base plan price only.'
+                },
                 addons: {
                   type: 'array',
                   items: { type: 'string' },
@@ -4971,6 +5075,8 @@
                 return { content: [{ type: 'text', text: JSON.stringify({ error: `${tierLabel} is not available for ${plan}.` }) }] };
               }
               const basePrice = tierObj.prices[plan];
+              const reqFreq = String(input.billing_frequency || 'one_time').toLowerCase() === 'monthly' ? 'monthly' : 'one_time';
+              const planPricing = getPlanPricingBreakdown(basePrice, reqFreq);
               const catalog = getAddonCatalog();
               const matchedAddons = [];
               const unmatchedAddons = [];
@@ -4981,15 +5087,18 @@
                 else unmatchedAddons.push(rawName);
               });
               const addonsTotal = matchedAddons.reduce((sum, a) => sum + a.price, 0);
-              const total = Number((basePrice + addonsTotal).toFixed(2));
+              const total = Number(((planPricing.netPlanCents / 100) + addonsTotal).toFixed(2));
               return {
                 content: [{
                   type: 'text',
                   text: JSON.stringify({
-                    plan,
+                    plan: getPlanDisplayName(plan),
+                    serviceId: plan,
                     vehicle_tier: tierLabel,
-                    billing_model: '100% one-time payment',
+                    billing_frequency: reqFreq,
+                    billing_model: reqFreq === 'monthly' ? 'Month-to-Month (5% off plan, one-time payment per visit)' : 'One-Time',
                     base_price: basePrice,
+                    plan_discount_usd: Number((planPricing.planDiscountCents / 100).toFixed(2)),
                     addons: matchedAddons,
                     addons_total: addonsTotal,
                     unmatched_addons: unmatchedAddons,
